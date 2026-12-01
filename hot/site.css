@@ -894,14 +894,18 @@ tr.t20-g .t20-tt{color:var(--ink2);font-weight:500}
 .gm-brief li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.55;color:var(--ink2)}
 .gm-brief li::before{content:'';position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:#c3c9d3}
 .gm-brief li.up::before{background:#e5484d}.gm-brief li.down::before{background:#18a058}
-.gm-ind{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.gm-ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
 .gm-i{background:#fbf8f1;border:1px solid #eee3cb;border-radius:12px;padding:11px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .gm-i span{font-size:12px;font-weight:600;color:var(--gold-ink)}
 .gm-i b{font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
 .gm-i em{font-style:normal;font-size:11.5px;color:var(--mute);line-height:1.4}
 .gm-grid{columns:3 300px;column-gap:14px}
-.gm-g{break-inside:avoid;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:6px 14px 8px;margin-bottom:14px}
-.gm-gh{font-size:13.5px;font-weight:700;color:var(--ink);padding:8px 0 6px;border-bottom:1px solid var(--line2)}
+.gm-g{--gc:#64748b;--gt:#f6f7f9;break-inside:avoid;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gc);border-radius:var(--r);padding:0 14px 8px;margin-bottom:14px;overflow:hidden}
+.gm-gh{font-size:13.5px;font-weight:700;color:var(--gc);background:var(--gt);margin:0 -14px;padding:9px 14px 8px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:7px}
+.gm-gh::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--gc);flex:none}
+.gm-us{--gc:#2563eb;--gt:#eff4ff}.gm-fu{--gc:#4f46e5;--gt:#f1f0ff}.gm-ap{--gc:#c2410c;--gt:#fff4ec}
+.gm-eu{--gc:#0369a1;--gt:#ecf6fd}.gm-pm{--gc:#a16207;--gt:#fdf8e8}.gm-em{--gc:#7c3aed;--gt:#f5f0ff}
+.gm-cm{--gc:#78350f;--gt:#f8f1ea}.gm-cr{--gc:#db2777;--gt:#fdf0f6}.gm-fx{--gc:#0f766e;--gt:#ebf7f5}.gm-bd{--gc:#475569;--gt:#f1f4f7}
 .gm-s{width:84px;height:30px;display:block;overflow:visible}
 .gm-s .b{stroke:#c3c9d3;stroke-width:1;stroke-dasharray:2 2;vector-effect:non-scaling-stroke}
 .gm-s .l{fill:none;stroke:#98a2b3;stroke-width:1.4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
