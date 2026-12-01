@@ -31,6 +31,25 @@ nav .tab .n{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;
 main{max-width:1440px;margin:0 auto;padding:18px 24px 60px}
 section[hidden]{display:none}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpis.k6{grid-template-columns:repeat(6,minmax(0,1fr))}
+/* 账号卡片（头像 · 粉丝 · 涨粉 · 粉丝走势线） */
+.acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:16px}
+.acard{background:#fff;border-radius:13px;padding:14px 15px 12px;box-shadow:0 1px 6px rgba(0,0,0,.04);cursor:pointer;position:relative;border:1px solid transparent;min-width:0;transition:.15s}
+.acard:hover{border-color:var(--gold);transform:translateY(-1px)}
+.acard .top{display:flex;gap:10px;align-items:center;min-width:0}
+.acard .an{font-weight:800;font-size:15.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.acard .as{color:var(--mut);font-size:12.5px;margin-top:1px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.acard .nums{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;gap:8px}
+.acard .fb{font-size:21px;font-weight:800;white-space:nowrap}.acard .fl{color:var(--mut);font-size:12.5px;margin-right:4px}
+.acard .fd{font-size:12.5px;margin-top:2px}
+.acard .lk{position:absolute;top:9px;right:11px;color:#C9C1B0;text-decoration:none;font-size:15px}.acard .lk:hover{color:var(--gold2)}
+.acard .ft{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:var(--ink2);font-size:12.5px;gap:6px}
+.spark{width:112px;height:34px;display:block;flex:none}
+.ava.s44{width:44px;height:44px;font-size:17px}
+.rk{display:inline-block;width:18px;height:18px;border-radius:5px;background:var(--line2);color:var(--ink2);font-size:11.5px;font-weight:800;text-align:center;line-height:18px}
+.rk.t3{background:var(--gold);color:#fff}
+.ipd{display:inline-block;min-width:26px;padding:1px 5px;margin:0 1px;border-radius:5px;font-size:12px;font-weight:700;text-align:center}
+.ipd.on{background:var(--redbg);color:var(--red)}.ipd.zero{background:var(--graybg);color:#B9B3A8}.ipd.none{color:#DDD6C8;font-weight:400}
 .kpi{background:var(--card);border-radius:13px;padding:14px 16px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
 .kpi .v{font-size:27px;font-weight:900;white-space:nowrap}.kpi .l{color:var(--ink2);font-size:13.5px;margin-top:2px}
 .kpi .s{color:var(--mut);font-size:12px;margin-top:3px}
@@ -105,8 +124,8 @@ tr.click{cursor:pointer}
 .fun .bad{color:var(--red);font-weight:700}.fun .good{color:var(--grn);font-weight:700}
 .nodata{color:var(--mut);text-align:center;padding:30px;font-size:13.5px}
 .dimmer{position:fixed;inset:0;background:rgba(0,0,0,.18);z-index:55;display:none}.dimmer.on{display:block}
-@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2,.grid32{grid-template-columns:minmax(0,1fr)}.fresh{margin-left:0}}
-@media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hwrap,nav,main{padding-left:12px;padding-right:12px}.mk{grid-template-columns:repeat(2,minmax(0,1fr))}.alerts{grid-template-columns:minmax(0,1fr)}.range{margin-left:0}}
+@media(max-width:1100px){.kpis,.kpis.k6{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2,.grid32{grid-template-columns:minmax(0,1fr)}.fresh{margin-left:0}}
+@media(max-width:640px){.kpis,.kpis.k6{grid-template-columns:repeat(2,minmax(0,1fr))}.hwrap,nav,main{padding-left:12px;padding-right:12px}.mk{grid-template-columns:repeat(2,minmax(0,1fr))}.alerts{grid-template-columns:minmax(0,1fr)}.range{margin-left:0}}
 </style>
 </head>
 <body>
@@ -116,8 +135,9 @@ tr.click{cursor:pointer}
     <div class="fresh" id="fresh" title="各平台数据最后更新到哪天（视频明细由 Hermes 每周导出；粉丝每天建档）"></div>
   </div>
   <nav id="tabs">
-    <div class="tab on" data-tab="check">今日体检<span class="n" id="nAlert" hidden></span></div>
-    <div class="tab" data-tab="accounts">账号</div>
+    <div class="tab on" data-tab="overview">数据总览</div>
+    <div class="tab" data-tab="accounts">账号矩阵</div>
+    <div class="tab" data-tab="check">今日体检<span class="n" id="nAlert" hidden></span></div>
     <div class="tab" data-tab="content">内容</div>
     <div class="tab" data-tab="hot">热点联动</div>
     <div class="tab" data-tab="videos">视频库</div>
@@ -131,7 +151,23 @@ tr.click{cursor:pointer}
 </header>
 <main>
   <!-- ============ 今日体检 ============ -->
-  <section id="tab-check">
+  <!-- ============ 数据总览（首页） ============ -->
+  <section id="tab-overview">
+    <div class="kpis k6" id="ovKpis"></div>
+    <div class="grid2">
+      <div class="card"><h3>每日发布与播放</h3><div class="hint">播放按<b>发布日</b>归到当天（= 当天发的视频到现在的累计播放）；最近 2 天的视频播放还在涨，灰底标出。</div><div id="ovChart" style="height:300px"></div></div>
+      <div class="card"><h3>粉丝走势 · 按平台</h3><div class="hint" id="ovFansHint"></div><div id="ovFans" style="height:300px"></div></div>
+    </div>
+    <div class="card"><h3>平台概览</h3><div class="hint">区间 = 右上角统计区间；「上期」= 紧挨着的前一段同样长度。条均播放是最能横向比较的指标：发得多不等于效果好。</div><div class="twrap"><table id="ovPlat"></table></div></div>
+    <div class="card"><h3>IP 概览</h3><div class="hint">一个 IP 在各平台的分发情况：格内数字 = 区间发布条数，○ = 有号但区间内没发，· = 没开号。点 IP 名看它的账号。</div><div class="twrap"><table id="ovIp"></table></div></div>
+    <div class="grid2">
+      <div class="card"><h3>账号排行 · 区间播放</h3><div class="twrap"><table id="ovRankPlay"></table></div></div>
+      <div class="card"><h3>账号排行 · 区间涨粉</h3><div class="twrap"><table id="ovRankFans"></table></div></div>
+    </div>
+    <div class="card"><h3>区间播放最高的视频</h3><div class="hint">相对表现 = 播放 ÷ 该号自身基准，&gt;3 倍为爆款。</div><div class="twrap"><table id="ovTopV"></table></div></div>
+  </section>
+
+  <section id="tab-check" hidden>
     <div class="kpis" id="kpis"></div>
     <div class="card">
         <h3>IP × 平台 健康地图</h3>
@@ -162,14 +198,16 @@ tr.click{cursor:pointer}
 
   <!-- ============ 账号 ============ -->
   <section id="tab-accounts" hidden>
+    <div class="filters">
+      <select id="fPlat"><option value="">全部平台</option></select>
+      <select id="fIp"><option value="">全部 IP</option></select>
+      <input type="text" id="fQ" placeholder="搜索账号…">
+      <span class="mut" id="accCount"></span>
+    </div>
+    <div class="acards" id="accCards"></div>
     <div class="note"><b>怎么读：</b>「自身基准」= 这个号最近 30 条已成熟视频（发布超过 2 天）的播放中位数；「近期趋势」= 最近 10 条中位数 ÷ 之前 20 条；健康分从 100 起按问题扣分。默认按健康分从低到高排，问题大的在上面。</div>
     <div class="card">
-      <div class="filters">
-        <select id="fPlat"><option value="">全部平台</option></select>
-        <select id="fIp"><option value="">全部 IP</option></select>
-        <input type="text" id="fQ" placeholder="搜索账号…">
-        <span class="mut" id="accCount"></span>
-      </div>
+      <h3>账号明细 · 健康诊断</h3>
       <div class="twrap"><table id="accTbl"></table></div>
     </div>
   </section>
@@ -244,7 +282,7 @@ tr.click{cursor:pointer}
 let ACCOUNTS=[],SERIES={},VIDEOS={},YT=null,ALLVIDS=[],INS=null,HOT=null,BYKEY={};
 const PLAT_CLS={"抖音号":"dy","视频号":"sph","小红书":"xhs","快手号":"ks","头条号":"tt"};
 const LV={red:"紧急",amber:"注意",green:"亮点",gray:"数据"};
-const state={from:"",to:"",tab:"check",al:"all",hotf:"all",sortA:{k:"score",d:1},sortV:{k:"d",d:-1},page:0,pageSize:50,
+const state={from:"",to:"",tab:"overview",al:"all",hotf:"all",sortA:{k:"score",d:1},sortV:{k:"d",d:-1},page:0,pageSize:50,
   fPlat:"",fIp:"",fQ:"",cPlat:"",cIp:"",vPlat:"",vAcc:"",vTag:"",vQ:""};
 const $=s=>document.querySelector(s);
 const fmt=n=>{if(n==null||isNaN(n))return"—";n=Math.round(n);const a=Math.abs(n);if(a>=1e8)return(n/1e8).toFixed(2)+"亿";if(a>=1e4)return(n/1e4).toFixed(a>=1e5?0:1).replace(/\.0$/,"")+"万";return n.toLocaleString();};
@@ -276,7 +314,7 @@ async function boot(){
   const nv=ALLVIDS.length;
   $("#subline").textContent=`${ACCOUNTS.length} 个账号 · ${new Set(ACCOUNTS.map(a=>a.platform)).size} 个平台 · 视频 ${nv.toLocaleString()} 条 · 分析生成 ${INS?INS.generated_at:"—"}`;
   initUi();renderAll();
-  const h=location.hash.slice(1);goTab(h&&document.querySelector(`#tabs .tab[data-tab="${h}"]`)?h:"check");
+  const h=location.hash.slice(1);goTab(h&&document.querySelector(`#tabs .tab[data-tab="${h}"]`)?h:"overview");
 }
 /* 每条视频：相对表现 + 是否成熟 + 抖音留存标签 */
 function enrich(v,a){
@@ -299,7 +337,7 @@ function relHTML(r){if(r==null)return'<span class="mut">—</span>';const c=r>=3
 function tagsHTML(v){let s="";if(v.rel!=null&&v.mature){if(v.rel>=3)s+='<span class="vt r">爆款</span>';else if(v.rel<=1/3)s+='<span class="vt g">扑街</span>';}
   if(!v.mature&&v.d)s+='<span class="vt" style="background:var(--graybg);color:var(--gray)">未成熟</span>';
   return s+(v.tags||[]).map(t=>`<span class="vt">${t}</span>`).join("");}
-function avatarHTML(a){const t=((a.name||"?").replace(/[^一-龥A-Za-z0-9]/g,"").slice(0,1))||"?";return `<span class="ava">${a.avatar?`<img src="${esc(a.avatar)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span>${esc(t)}</span></span>`;}
+function avatarHTML(a,size){const t=((a.name||"?").replace(/[^一-龥A-Za-z0-9]/g,"").slice(0,1))||"?";return `<span class="ava${size?" s"+size:""}">${a.avatar?`<img src="${esc(a.avatar)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span>${esc(t)}</span></span>`;}
 function nameHTML(a){return `<span class="nm">${avatarHTML(a)}<b title="${esc(a.name)}">${esc(a.name)}</b></span>`;}
 function platTag(p){return `<span class="tag ${PLAT_CLS[p]||""}">${esc((p||"").replace("号",""))}</span>`;}
 function scoreHTML(s){if(s==null)return'<span class="pill gray">无数据</span>';const c=s<60?"var(--red)":s<85?"var(--amb)":"var(--grn)";return `<span class="score"><b style="color:${c}">${s}</b><i style="--w:${s}%;--c:${c}"></i></span>`;}
@@ -312,7 +350,7 @@ function setRange(n){const to=state.maxD;let from=n?dayAdd(to,-(n-1)):state.minD
 function goTab(t){state.tab=t;document.querySelectorAll("#tabs .tab").forEach(x=>x.classList.toggle("on",x.dataset.tab===t));
   document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="tab-"+t);
   $("#rangeBox").style.display=(t==="check"||t==="hot"||t==="yt")?"none":"flex";
-  history.replaceState(null,"","#"+t);if(t==="yt")drawYt();}
+  history.replaceState(null,"","#"+t);if(t==="yt")drawYt();if(t==="overview")drawOverview();}
 function initUi(){
   $("#dFrom").onchange=e=>{state.from=e.target.value;document.querySelectorAll("#presets .btn").forEach(b=>b.classList.remove("on"));renderAll();};
   $("#dTo").onchange=e=>{state.to=e.target.value;document.querySelectorAll("#presets .btn").forEach(b=>b.classList.remove("on"));renderAll();};
@@ -336,6 +374,132 @@ function initUi(){
 }
 function thClick(which,k){const s=state[which];s.d=(s.k===k)?-s.d:(k==="score"?1:-1);s.k=k;if(which==="sortA")renderAccounts();else{state.page=0;renderVideos();}}
 const arrow=(w,k)=>state[w].k===k?(state[w].d<0?" ↓":" ↑"):"";
+
+/* ================= 粉丝序列（与分析层同一清洗规则） ================= */
+function fansPts(key){
+  const s=SERIES[key]||{};const fp=Object.keys(s).filter(d=>s[d].fans!=null&&s[d].fans>0).sort().map(d=>[d,s[d].fans]);
+  if(fp.length<3)return fp;
+  return fp.filter((p,i)=>{const nb=[fp[i-1],fp[i+1]].filter(Boolean).map(q=>q[1]);return !nb.every(x=>Math.abs(p[1]-x)>=1000&&Math.abs(p[1]-x)/Math.max(x,1)>0.5);});
+}
+const valAt=(fp,d)=>{let v=null;for(const p of fp){if(p[0]<=d)v=p[1];else break;}return v;};
+/* 区间涨粉：区间末的值 − 区间开始前最后一个值（没有就用区间内第一个值，并标「部分」） */
+function fansDeltaW(a,from,to){
+  const fp=fansPts(a.key);if(fp.length<2)return null;
+  const end=valAt(fp,to);if(end==null)return null;
+  let start=valAt(fp,dayAdd(from,-1)),partial=false;
+  if(start==null){const f=fp.find(p=>p[0]>=from&&p[0]<=to);if(!f)return null;start=f[1];partial=true;}
+  const inW=fp.filter(p=>p[0]>=from&&p[0]<=to).length;if(!inW&&!partial)return null;
+  return {v:end-start,partial};
+}
+function spark(key){
+  const fp=fansPts(key).filter(p=>p[0]<=state.to).slice(-30);if(fp.length<2)return '<span class="mut" style="font-size:11.5px">走势积累中</span>';
+  const vals=fp.map(p=>p[1]),mn=Math.min(...vals),mx=Math.max(...vals),w=112,h=34,pd=3;
+  const pts=vals.map((v,i)=>[pd+i*(w-2*pd)/(vals.length-1),h-pd-((v-mn)/((mx-mn)||1))*(h-2*pd)]);
+  const up=vals[vals.length-1]>=vals[0];
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ")}" fill="none" stroke="${up?"#D6392F":"#1E9E5A"}" stroke-width="1.8"/></svg>`;
+}
+
+/* ================= 数据总览 ================= */
+function winOf(from,to){return ALLVIDS.filter(v=>v.d&&from<=v.d&&v.d<=to);}
+function prevRange(){const len=ddiff(state.from,state.to)+1;const pt=dayAdd(state.from,-1);return [dayAdd(pt,-(len-1)),pt,len];}
+const sumP=vs=>vs.reduce((s,v)=>s+(v.p||0),0),sumE=vs=>vs.reduce((s,v)=>s+(v.e||0),0);
+const hitsOf=vs=>vs.filter(v=>v.mature&&v.rel!=null&&v.rel>=3).length;
+function chgHTML(cur,prev){if(!prev||cur==null)return'<span class="mut">—</span>';const r=(cur-prev)/prev*100;return `<span class="${r>=0?"up":"down"}">${r>=0?"+":""}${r.toFixed(0)}%</span>`;}
+function renderOverview(){
+  const vs=winOf(state.from,state.to),[pf,pt,len]=prevRange(),pvs=winOf(pf,pt);
+  const pub=vs.length,ppub=pvs.length,play=sumP(vs),pplay=sumP(pvs),avg=pub?play/pub:null,pavg=ppub?pplay/ppub:null;
+  const active=new Set(vs.map(v=>v.key)).size,totalFans=ACCOUNTS.reduce((s,a)=>s+(a.fans||0),0);
+  let fs=0,fc=0;ACCOUNTS.forEach(a=>{const d=fansDeltaW(a,state.from,state.to);if(d){fs+=d.v;fc++;}});
+  const eng=sumE(vs),peng=sumE(pvs),hits=hitsOf(vs),phits=hitsOf(pvs);
+  $("#ovKpis").innerHTML=[
+    [`${active}<span class="mut" style="font-size:16px"> / ${ACCOUNTS.length}</span>`,"区间内在更的账号",`${state.from.slice(5)} ~ ${state.to.slice(5)} · ${len} 天`],
+    [fmt(totalFans),"总粉丝",`区间 <span class="${fs>=0?"up":"down"}">${sfmt(fs)}</span>（${fc} 个号有数据）`],
+    [pub.toLocaleString(),"区间发布",`上期 ${ppub} 条 ${chgHTML(pub,ppub)}`],
+    [fmt(play),"区间播放",`上期 ${fmt(pplay)} ${chgHTML(play,pplay)}`],
+    [fmt(avg),"条均播放",`上期 ${fmt(pavg)} ${chgHTML(avg,pavg)}`],
+    [`${hits}<span class="mut" style="font-size:16px"> 条</span>`,"区间爆款",`互动 ${fmt(eng)} ${chgHTML(eng,peng)}`]
+  ].map(([v,l,s])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div><div class="s">${s}</div></div>`).join("");
+  // 平台概览
+  const order=["抖音号","视频号","小红书","快手号","头条号"].filter(p=>ACCOUNTS.some(a=>a.platform===p));
+  const P=p=>{const ac=ACCOUNTS.filter(a=>a.platform===p),ks=new Set(ac.map(a=>a.key));const v=vs.filter(x=>ks.has(x.key)),pv=pvs.filter(x=>ks.has(x.key));
+    let f=0,c=0;ac.forEach(a=>{const d=fansDeltaW(a,state.from,state.to);if(d){f+=d.v;c++;}});
+    const pl=sumP(v),ppl=sumP(pv);const er=v.filter(x=>x.e!=null&&x.p>0);
+    return {n:ac.length,act:new Set(v.map(x=>x.key)).size,fans:ac.reduce((s,a)=>s+(a.fans||0),0),f,c,pub:v.length,play:pl,avg:v.length?pl/v.length:null,pavg:pv.length?ppl/pv.length:null,
+      er:er.length?sumE(er)/sumP(er):null,hit:hitsOf(v)};};
+  const rows=order.map(p=>[p,P(p)]);const T={n:0,act:0,fans:0,f:0,c:0,pub:0,play:0,hit:0};rows.forEach(([_,x])=>{for(const k in T)T[k]+=x[k]||0;});
+  const erAll=(()=>{const er=vs.filter(x=>x.e!=null&&x.p>0);return er.length?sumE(er)/sumP(er):null;})();
+  $("#ovPlat").innerHTML=`<tr><th class="l">平台</th><th>账号</th><th>区间在更</th><th>粉丝</th><th>区间涨粉</th><th>发布</th><th>播放</th><th>条均播放</th><th>条均 vs 上期</th><th>互动率</th><th>爆款</th></tr>`+
+    rows.map(([p,x])=>`<tr><td class="l">${platTag(p)}</td><td>${x.n}</td><td>${x.act}</td><td>${fmt(x.fans)}</td><td>${x.c?`<span class="${x.f>=0?"up":"down"}">${sfmt(x.f)}</span> <span class="mut">(${x.c})</span>`:'<span class="mut">—</span>'}</td>
+      <td>${x.pub}</td><td>${fmt(x.play)}</td><td><b>${fmt(x.avg)}</b></td><td>${chgHTML(x.avg,x.pavg)}</td><td>${x.er==null?"—":pct(x.er,2)}</td><td>${x.hit||'<span class="mut">0</span>'}</td></tr>`).join("")+
+    `<tr style="background:#FBF7EF;font-weight:700"><td class="l">合计</td><td>${T.n}</td><td>${T.act}</td><td>${fmt(T.fans)}</td><td><span class="${T.f>=0?"up":"down"}">${sfmt(T.f)}</span></td><td>${T.pub}</td><td>${fmt(T.play)}</td><td>${fmt(avg)}</td><td>${chgHTML(avg,pavg)}</td><td>${erAll==null?"—":pct(erAll,2)}</td><td>${T.hit}</td></tr>`+
+    (YT&&YT.channels?`<tr><td class="l mut" colspan="11" style="white-space:normal;font-size:12.5px">海外 YouTube：${YT.channels.length} 个频道 · 订阅 ${fmt(YT.channels.reduce((s,c)=>s+(c.subs||0),0))}（独立口径，见「海外 YouTube」页）</td></tr>`:"");
+  // IP 概览
+  const ips={};ACCOUNTS.forEach(a=>(ips[a.ip]=ips[a.ip]||[]).push(a));
+  const ipRows=Object.entries(ips).map(([ip,L])=>{const ks=new Set(L.map(a=>a.key));const v=vs.filter(x=>ks.has(x.key)),pv=pvs.filter(x=>ks.has(x.key));
+    let f=0,c=0;L.forEach(a=>{const d=fansDeltaW(a,state.from,state.to);if(d){f+=d.v;c++;}});const pl=sumP(v),ppl=sumP(pv);
+    return {ip,L,fans:L.reduce((s,a)=>s+(a.fans||0),0),f,c,pub:v.length,play:pl,avg:v.length?pl/v.length:null,pavg:pv.length?ppl/pv.length:null};}).sort((a,b)=>b.fans-a.fans);
+  $("#ovIp").innerHTML=`<tr><th class="l">IP</th>${order.map(p=>`<th>${p==="视频号"?p:p.replace("号","")}</th>`).join("")}<th>粉丝</th><th>区间涨粉</th><th>发布</th><th>播放</th><th>条均播放</th><th>条均 vs 上期</th></tr>`+
+    ipRows.map(r=>`<tr><td class="l"><a href="javascript:void 0" onclick="ipJump('${esc(r.ip)}')"><b>${esc(r.ip)}</b></a></td>${order.map(p=>{const as=r.L.filter(a=>a.platform===p);
+      if(!as.length)return'<td><span class="ipd none">·</span></td>';return `<td>${as.map(a=>{const n=vs.filter(x=>x.key===a.key).length;return `<span class="ipd ${n?"on":"zero"}" title="${esc(a.name)}">${n||"○"}</span>`;}).join("")}</td>`;}).join("")}
+      <td>${fmt(r.fans)}</td><td>${r.c?`<span class="${r.f>=0?"up":"down"}">${sfmt(r.f)}</span>`:'<span class="mut">—</span>'}</td><td>${r.pub}</td><td>${fmt(r.play)}</td><td><b>${fmt(r.avg)}</b></td><td>${chgHTML(r.avg,r.pavg)}</td></tr>`).join("");
+  // 排行
+  const accW=ACCOUNTS.map(a=>{const v=vs.filter(x=>x.key===a.key);return {a,pub:v.length,play:sumP(v),fd:fansDeltaW(a,state.from,state.to)};});
+  const rp=accW.filter(x=>x.play>0).sort((x,y)=>y.play-x.play).slice(0,10),mxp=rp.length?rp[0].play:1;
+  $("#ovRankPlay").innerHTML=`<tr><th></th><th class="l">账号</th><th>发布</th><th style="width:42%">区间播放</th><th>条均</th></tr>`+rp.map((x,i)=>`<tr class="click" onclick="openDrawer('${esc(x.a.key)}')"><td><span class="rk ${i<3?"t3":""}">${i+1}</span></td><td class="l">${nameHTML(x.a)} ${platTag(x.a.platform)}</td><td>${x.pub}</td>
+    <td><span class="barw"><span class="bar" style="width:${Math.round(x.play/mxp*140)}px"></span><b>${fmt(x.play)}</b></span></td><td class="mut">${fmt(x.play/x.pub)}</td></tr>`).join("")||'<tr><td class="nodata">区间内无数据</td></tr>';
+  const rf=accW.filter(x=>x.fd).sort((x,y)=>y.fd.v-x.fd.v);const top=rf.slice(0,8),bot=rf.filter(x=>x.fd.v<0).slice(-3).reverse();
+  const mxf=Math.max(1,...rf.map(x=>Math.abs(x.fd.v)));
+  const frow=(x,i,lab)=>`<tr class="click" onclick="openDrawer('${esc(x.a.key)}')"><td>${lab}</td><td class="l">${nameHTML(x.a)} ${platTag(x.a.platform)}</td><td class="mut">${fmt(x.a.fans)}</td>
+    <td><span class="barw"><span class="bar" style="width:${Math.round(Math.abs(x.fd.v)/mxf*140)}px;background:${x.fd.v>=0?"var(--red)":"var(--grn)"}"></span><b class="${x.fd.v>=0?"up":"down"}">${sfmt(x.fd.v)}</b></span></td><td class="mut">${x.fd.partial?"部分":""}</td></tr>`;
+  $("#ovRankFans").innerHTML=`<tr><th></th><th class="l">账号</th><th>粉丝</th><th style="width:42%">区间涨粉</th><th></th></tr>`+top.map((x,i)=>frow(x,i,`<span class="rk ${i<3?"t3":""}">${i+1}</span>`)).join("")+
+    (bot.length?`<tr><td colspan="5" class="l mut" style="font-size:12px;padding-top:10px">掉粉最多</td></tr>`+bot.map(x=>frow(x,0,'<span class="rk">↓</span>')).join(""):"")+
+    `<tr><td colspan="5" class="l mut" style="white-space:normal;font-size:12px">「部分」= 区间开始前没有粉丝记录，从区间内第一次记录算起。小红书、快手的粉丝历史从 11-27 才开始每天记录。</td></tr>`;
+  const tv=vs.slice().sort((x,y)=>(y.p||0)-(x.p||0)).slice(0,10);
+  $("#ovTopV").innerHTML=`<tr><th></th><th class="l">标题</th><th class="l">账号</th><th>日期</th><th>播放</th><th>互动</th><th>相对表现</th></tr>`+tv.map((v,i)=>`<tr class="click" onclick="openDrawer('${esc(v.key)}')"><td><span class="rk ${i<3?"t3":""}">${i+1}</span></td>
+    <td class="l"><span class="ttl" title="${esc(v.t)}">${esc(clean(v.t).slice(0,34)||"（无标题）")}</span></td><td class="l">${platTag(v.plat)} <span class="mut">${esc(v.acc.slice(0,8))}</span></td><td class="mut">${(v.d||"").slice(5)}</td>
+    <td><b>${fmt(v.p)}</b></td><td>${fmt(v.e)}</td><td>${v.mature?relHTML(v.rel):'<span class="mut">未成熟</span>'}</td></tr>`).join("");
+  if(state.tab==="overview")drawOverview();
+}
+function ipJump(ip){state.fIp=ip;$("#fIp").value=ip;goTab("accounts");renderAccounts();}
+let ovChart=null,ovFans=null;
+function drawOverview(){
+  if(!window.echarts)return;
+  const vs=winOf(state.from,state.to),byDay={};let d=state.from,g=0;while(d<=state.to&&g++<4000){byDay[d]={pub:0,play:0};d=dayAdd(d,1);}
+  vs.forEach(v=>{if(byDay[v.d]){byDay[v.d].pub++;byDay[v.d].play+=v.p||0;}});const days=Object.keys(byDay);
+  const cut=dayAdd(state.maxD,-((INS&&INS.rule.mature_days)||2));const imm=days.filter(x=>x>cut);
+  if(!ovChart)ovChart=echarts.init($("#ovChart"));
+  ovChart.setOption({tooltip:{trigger:"axis",valueFormatter:v=>fmt(v)},legend:{data:["发布条数","播放量"],right:8,textStyle:{color:"#57524A"}},grid:{left:44,right:56,top:36,bottom:28},
+    xAxis:{type:"category",data:days.map(x=>x.slice(5)),axisLabel:{color:"#948C7E",interval:Math.max(0,Math.floor(days.length/10))},axisLine:{lineStyle:{color:"#ECE6DA"}}},
+    yAxis:[{type:"value",name:"条",minInterval:1,axisLabel:{color:"#948C7E"},splitLine:{lineStyle:{color:"#F3EEE3"}}},{type:"value",name:"播放",axisLabel:{color:"#948C7E",formatter:v=>fmt(v)},splitLine:{show:false}}],
+    series:[{name:"发布条数",type:"bar",data:days.map(x=>byDay[x].pub),itemStyle:{color:"#C9A96E",borderRadius:[3,3,0,0]},barMaxWidth:22,
+        markArea:imm.length?{silent:true,itemStyle:{color:"rgba(150,150,150,.10)"},label:{show:true,position:"insideTop",color:"#9A9285",fontSize:11,formatter:"播放未稳定"},data:[[{xAxis:imm[0].slice(5)},{xAxis:imm[imm.length-1].slice(5)}]]}:undefined},
+      {name:"播放量",type:"line",yAxisIndex:1,data:days.map(x=>byDay[x].play),smooth:true,itemStyle:{color:"#D6392F"},lineStyle:{width:2.2},symbolSize:4}]},true);
+  ovChart.resize();
+  // 粉丝走势：每个平台把「区间开始前已有记录」的号逐日前向填充后求和，号数不变，避免缺数造成的跳变
+  const order=["抖音号","视频号","小红书","快手号"],colors={"抖音号":"#C0392B","视频号":"#1E7A43","小红书":"#E0607E","快手号":"#C77700"};
+  const fdays=days.filter(x=>x<=state.maxD);const series=[],cov=[];
+  order.forEach(p=>{const ac=ACCOUNTS.filter(a=>a.platform===p).map(a=>({a,fp:fansPts(a.key)})).filter(x=>x.fp.length&&x.fp[0][0]<=state.from);
+    const all=ACCOUNTS.filter(a=>a.platform===p).length;cov.push(`${p.replace("号","")} ${ac.length}/${all}`);
+    if(!ac.length)return;const base=ac.reduce((s,x)=>s+valAt(x.fp,state.from),0);
+    series.push({name:`${p.replace("号","")}（${ac.length}号）`,type:"line",smooth:true,symbolSize:3,itemStyle:{color:colors[p]},data:fdays.map(d=>ac.reduce((s,x)=>s+valAt(x.fp,d),0)-base)});});
+  $("#ovFansHint").innerHTML=`纵轴 = 相对区间第一天的<b>累计涨粉</b>。只统计区间开始前就有粉丝记录的号（${cov.join("、")}），缺记录的天沿用前一天的值。${series.length<2?"区间太早时多数号还没有记录，可缩短区间。":""}`;
+  if(!ovFans)ovFans=echarts.init($("#ovFans"));
+  ovFans.setOption({tooltip:{trigger:"axis",valueFormatter:v=>sfmt(v)},legend:{right:8,textStyle:{color:"#57524A"}},grid:{left:56,right:20,top:36,bottom:28},
+    xAxis:{type:"category",data:fdays.map(x=>x.slice(5)),axisLabel:{color:"#948C7E",interval:Math.max(0,Math.floor(fdays.length/10))}},
+    yAxis:{type:"value",axisLabel:{color:"#948C7E",formatter:v=>sfmt(v)},splitLine:{lineStyle:{color:"#F3EEE3"}}},series},true);
+  ovFans.resize();
+}
+/* ================= 账号卡片（粉丝走势总览） ================= */
+function renderCards(rows){
+  const ia=INS?INS.accounts:{};const vs=winOf(state.from,state.to);
+  $("#accCards").innerHTML=rows.slice().sort((a,b)=>(b.fans||0)-(a.fans||0)).map(a=>{const x=ia[a.key]||{};const v=vs.filter(z=>z.key===a.key);const fd=fansDeltaW(a,state.from,state.to);
+    const dT=fd?`<span class="${fd.v>=0?"up":"down"}">${fd.v>=0?"↑":"↓"} ${fmt(Math.abs(fd.v))}</span> <span class="mut">区间${fd.partial?"（部分）":""}</span>`:'<span class="mut">涨粉 —</span>';
+    const pill=x.status==="停更"?'<span class="pill gray">已停更</span>':x.score==null?"":`<span class="pill ${lvOf(x.score)}">健康 ${x.score}</span>`;
+    return `<div class="acard" onclick="openDrawer('${esc(a.key)}')">${a.link?`<a class="lk" href="${esc(a.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="打开主页">↗</a>`:""}
+      <div class="top">${avatarHTML(a,44)}<div style="min-width:0"><div class="an">${esc(a.name)}</div><div class="as">${esc(a.ip)} · ${esc(a.platform)}</div></div></div>
+      <div class="nums"><div><div><span class="fl">粉丝</span><span class="fb">${fmt(a.fans)}</span></div><div class="fd">${dT}</div></div>${spark(a.key)}</div>
+      <div class="ft"><span>区间发布 ${v.length} · 播放 ${fmt(sumP(v))}</span>${pill}</div></div>`;}).join("")||'<div class="nodata">无匹配账号</div>';
+}
 
 /* ================= 体检 ================= */
 function fans7(a){const ia=INS&&INS.accounts[a.key];return ia?ia.fans7:null;}
@@ -404,7 +568,8 @@ function renderAccounts(){
   const win=k=>ALLVIDS.filter(v=>v.key===k&&inRange(v.d));
   const M=a=>{const x=ia[a.key]||{},vs=win(a.key);return{score:x.score==null?999:x.score,fans:a.fans||0,f7:x.fans7==null?-1e12:x.fans7,pub:vs.length,base:x.base||0,trend:x.trend==null?-1:x.trend,idle:x.idle==null?-1:x.idle,hit:x.hit||0};};
   const s=state.sortA;rows.sort((a,b)=>{if(s.k==="name")return s.d*a.name.localeCompare(b.name,"zh");return s.d*(M(a)[s.k]-M(b)[s.k]);});
-  $("#accCount").textContent=`共 ${rows.length} 个账号 · 「区间发布」随右上角统计区间变化`;
+  $("#accCount").textContent=`共 ${rows.length} 个账号 · 卡片按粉丝排序，下方明细按健康分排序 · 「区间」= 右上角统计区间`;
+  renderCards(rows);
   const th=(k,l,cls)=>`<th class="s ${cls||""}" onclick="thClick('sortA','${k}')">${l}${arrow("sortA",k)}</th>`;
   $("#accTbl").innerHTML=`<thead><tr>${th("name","账号","l")}<th>平台</th><th class="l">IP</th>${th("score","健康分")}${th("fans","粉丝")}${th("f7","近7天涨粉")}${th("idle","距上次发布")}<th>平时节奏</th>${th("pub","区间发布")}${th("base","自身基准播放")}${th("trend","近期趋势")}${th("hit","近30条爆款/扑街")}<th class="l">主要问题</th></tr></thead><tbody>`+
     rows.map(a=>{const x=ia[a.key]||{},vs=win(a.key);const top=(x.issues||[]).find(i=>i.level==="red")||(x.issues||[]).find(i=>i.level==="amber")||(x.issues||[]).find(i=>i.level==="gray");
@@ -562,8 +727,8 @@ function drawYt(){if(!YT||!window.echarts)return;const hist=YT.history||{},chs=Y
     series:chs.map((c,i)=>{const mp={};(hist[c.id]||[]).forEach(r=>mp[r.date]=r.subs);return{name:c.title,type:"line",smooth:true,symbolSize:4,itemStyle:{color:colors[i%5]},data:days.map(d=>mp[d]??null)};})},true);ytChart.resize();}
 
 /* ================= 启动 ================= */
-function renderAll(){renderCheck();renderAccounts();renderContent();renderHot();renderVideos();renderYt();}
-window.addEventListener("resize",()=>{drCharts.forEach(c=>c.resize());ytChart&&ytChart.resize();});
+function renderAll(){renderOverview();renderCheck();renderAccounts();renderContent();renderHot();renderVideos();renderYt();}
+window.addEventListener("resize",()=>{drCharts.forEach(c=>c.resize());ovChart&&ovChart.resize();ovFans&&ovFans.resize();ytChart&&ytChart.resize();});
 boot().catch(e=>{$("#subline").textContent="数据加载失败："+e;console.error(e);});
 </script>
 </body>
