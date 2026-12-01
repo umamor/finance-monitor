@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1'>
-<title>热点宝·视频榜 · 每日财经热榜 · 2026-12-01</title><link rel='stylesheet' href='site.css?v=23ad63bc3d'></head><body class='pg-dhvideo'>
+<title>热点宝·视频榜 · 每日财经热榜 · 2026-12-01</title><link rel='stylesheet' href='site.css?v=a6e2b1ab66'></head><body class='pg-dhvideo'>
 <header class='tb'><div class='tb-in'>
 <a class='brand' href='2026-12-01.html'><span class='logo'>热</span><span class='bt'>每日财经热榜</span></a>
 <div class='dpick'><a class='dp-btn' href='2026-11-30.html' title='前一天 2026-11-30' aria-label='前一天'>‹</a><label class='dp-sel'><span class='dp-cur'>2026-12-01<em>周二</em></span><select aria-label='选择日期' onchange='location.href=this.value'><option value='2026-12-01-dhvideo.html' selected>2026-12-01 周二 · 最新</option><option value='2026-11-30.html'>2026-11-30 周一</option><option value='2026-11-29.html'>2026-11-29 周日</option><option value='2026-11-28.html'>2026-11-28 周六</option><option value='2026-11-27.html'>2026-11-27 周五</option><option value='2026-11-26.html'>2026-11-26 周四</option><option value='2026-11-25.html'>2026-11-25 周三</option><option value='2026-11-24.html'>2026-11-24 周二</option><option value='2026-11-20.html'>2026-11-20 周五</option><option value='2026-11-19.html'>2026-11-19 周四</option><option value='2026-11-18.html'>2026-11-18 周三</option><option value='2026-11-17.html'>2026-11-17 周二</option><option value='2026-11-16.html'>2026-11-16 周一</option><option value='2026-11-15.html'>2026-11-15 周日</option><option value='2026-11-14.html'>2026-11-14 周六</option><option value='2026-11-13.html'>2026-11-13 周五</option><option value='2026-11-12.html'>2026-11-12 周四</option><option value='2026-11-11.html'>2026-11-11 周三</option><option value='2026-11-10.html'>2026-11-10 周二</option><option value='2026-11-09.html'>2026-11-09 周一</option><option value='2026-11-08.html'>2026-11-08 周日</option><option value='2026-11-07.html'>2026-11-07 周六</option><option value='2026-11-06.html'>2026-11-06 周五</option><option value='2026-11-05.html'>2026-11-05 周四</option><option value='2026-11-04.html'>2026-11-04 周三</option><option value='2026-11-03.html'>2026-11-03 周二</option><option value='2026-11-02.html'>2026-11-02 周一</option><option value='2026-10-30.html'>2026-10-30 周五</option><option value='2026-10-29.html'>2026-10-29 周四</option></select></label><span class='dp-btn off'>›</span></div>
@@ -114,10 +114,13 @@
     hits.slice(0, 150).forEach(function(r){
       if (r[0] !== cur) { cur = r[0]; html += "<div class='sq-gh'>" + data.d[cur] + "</div>"; }
       var t = esc(r[2]).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig'), function(m){ return '<mark>' + m + '</mark>'; });
-      var page = data.d[r[0]] + '-' + (PAGE[r[4]] || 'home') + '.html';
+      // 版块页 + #hl=标题前 16 字：落地后自动展开所在标签/折叠并滚动高亮
+      var page = r[4] ? data.d[r[0]] + '-' + (PAGE[r[4]] || 'home') + '.html#hl=' + encodeURIComponent(r[2].slice(0, 16)) : '';
       html += "<div class='sq-r'><span class='sq-s'>" + esc(data.s[r[1]]) + "</span>" +
-        (r[3] ? "<a href='" + esc(r[3]) + "' target='_blank' rel='noopener'>" + t + "</a>" : "<span>" + t + "</span>") +
-        "<a class='sq-go' href='" + page + "'>版块 →</a></div>";
+        (r[3] ? "<a class='sq-t' href='" + esc(r[3]) + "' target='_blank' rel='noopener' title='打开原文（新窗口）'>" + t + " <i>↗</i></a>"
+              : (page ? "<a class='sq-t' href='" + page + "' title='到版块里定位这一条'>" + t + "</a>" : "<span>" + t + "</span>")) +
+        (page ? "<a class='sq-go' href='" + page + "' title='到版块里定位这一条'>定位 →</a>"
+              : "<span class='sq-go off' title='非财经条目，版块里没有收录，只能看原文'>非财经</span>") + "</div>";
     });
     if (hits.length > 150) html += "<div class='sq-tip'>只显示前 150 条，请输入更具体的关键词</div>";
     res.innerHTML = html;
@@ -130,5 +133,43 @@
     if (e.key === '/' && mask.hidden && !/input|textarea/i.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); open(); }
   });
   inp.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(run, 120); });
+
+  /* 从搜索结果跳过来（#hl=标题开头）：找到这一条 → 展开它所在的标签页/折叠/详情 → 滚到屏幕中间并闪烁高亮 */
+  var TABS = {'dh-panel': '.dh-tab', 'dyv-panel': '.dyv-tab', 'vt-panel': '.vt-tab', 'rz-panel': '.rz-hr'};
+  function norm(s){ return String(s || '').replace(/\s+/g, ''); }
+  function reveal(el){
+    for (var p = el; p && p !== document.body; p = p.parentElement) {
+      if (p.tagName === 'DETAILS') p.open = true;
+      if (p.classList.contains('xr')) { var box = p.closest('.fold'), b = box && box.querySelector('.more-btn'); if (b && !box.classList.contains('open')) b.click(); }
+      if (getComputedStyle(p).display === 'none') {
+        var done = false;
+        for (var cls in TABS) {
+          if (!p.classList.contains(cls)) continue;
+          var sec = p.closest('section') || document, panels = [].filter.call(p.parentElement.children, function(x){ return x.classList.contains(cls); });
+          var tab = sec.querySelectorAll(TABS[cls])[panels.indexOf(p)];
+          if (tab) { tab.click(); done = true; }
+        }
+        if (!done || getComputedStyle(p).display === 'none') p.style.display = '';
+      }
+    }
+  }
+  function locate(){
+    var m = location.hash.match(/^#hl=(.+)$/); if (!m) return;
+    var key = norm(decodeURIComponent(m[1])).slice(0, 14); if (key.length < 2) return;
+    var root = document.querySelector('main') || document.body, w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, hit = null;
+    // 先找单个文本节点，找不到再按元素整段文字找（标题被拆成多段时）
+    while ((n = w.nextNode())) { if (norm(n.nodeValue).indexOf(key) >= 0) { hit = n.parentElement; break; } }
+    if (!hit) { var els = root.querySelectorAll('a, span, div, td, li, b'); for (var i = 0; i < els.length; i++) { if (els[i].children.length < 6 && norm(els[i].textContent).indexOf(key) >= 0) { hit = els[i]; } } }
+    if (!hit) { var t = document.createElement('div'); t.className = 'sq-miss'; t.textContent = '这一条在当前版块里已不在榜（榜单随时间变化）'; document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 4000); return; }
+    reveal(hit);
+    var row = hit.closest('.it, tr, .dyv-card, .mr, .lb-row, .dh-w, li, .rz-card, .rz-row, .fg-w, .gm-r') || hit;
+    setTimeout(function(){
+      var r = row.getBoundingClientRect(); window.scrollTo({top: r.top + scrollY - innerHeight / 2 + r.height / 2, behavior: 'instant'});
+      row.classList.add('sq-flash'); setTimeout(function(){ row.classList.remove('sq-flash'); }, 4200);
+      if (row.classList.contains('lb-row')) row.click();
+    }, 150);
+  }
+  if (document.readyState === 'complete') locate(); else window.addEventListener('load', locate);
+  window.addEventListener('hashchange', locate);
 })();
 </script></body></html>
