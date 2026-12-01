@@ -744,6 +744,25 @@ a.hx-t:hover{color:var(--blue)}
 .vh-go{font-size:13px;font-weight:600;white-space:nowrap;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
 .vh-go:hover{border-color:#cfd5de;color:var(--ink)}
 body.pg-video .dyv-grid.vh-row{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* ---------- v14 信源配色（各平台热点 / 财经垂直源） ---------- */
+.srccard.sc{border-top:3px solid var(--sc)}
+.srccard.sc .sh{background:var(--st);align-items:center}
+.sav{flex:0 0 auto;min-width:24px;height:24px;padding:0 5px;border-radius:7px;display:inline-grid;place-items:center;background:var(--sc);color:#fff;font-size:12px;font-weight:700;line-height:1}
+.srccard.sc .sh b{color:var(--ink)}
+.srccard.sc .sh .cnt{margin-left:auto;color:var(--sc);font-weight:600}
+.srccard.sc .it:nth-of-type(-n+3) .r{color:var(--sc);font-weight:700}
+.srccard.sc .it .tm{color:var(--sc);background:var(--st)}
+.srccard.sc .more-btn{color:var(--sc)}
+.srcjump{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 18px}
+.srcjump a{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--st);border:1px solid transparent;font-size:13px;color:var(--ink);white-space:nowrap}
+.srcjump a:hover{border-color:var(--sc);color:var(--ink)}
+.srcjump a i{width:8px;height:8px;border-radius:50%;background:var(--sc)}
+.srcjump a em{font-style:normal;font-weight:700;color:var(--sc)}
+.srcjump a.e{background:#f4f5f7;color:var(--mute)}.srcjump a.e i{background:#c3c9d3}.srcjump a.e em{color:var(--mute2)}
+.sdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.vlab{display:inline-block;padding:1px 6px;border-radius:5px;background:var(--st);color:var(--sc);font-weight:700;font-size:11.5px;white-space:nowrap}
+.srccard{scroll-margin-top:110px}
+@media (max-width:760px){.srcjump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:14px}.srcjump::-webkit-scrollbar{display:none}}
 /* ---------- v12 隔夜环球 · 全球市场看板 ---------- */
 .gm{margin:4px 0 26px}
 .gm-brief{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin-bottom:14px}
