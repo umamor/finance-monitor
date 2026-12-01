@@ -705,9 +705,32 @@ a.hx-t:hover{color:var(--blue)}
  .lb-tr{grid-template-columns:1fr;gap:2px}.lb-tr em{text-align:left;font-size:12px}
  .run-tabs{display:flex;overflow-x:auto}
 }
+/* ---------- v10 总览：头号选题卡 ---------- */
+.kpi.hl{gap:8px;padding:14px 18px}
+.hl-top{display:flex;align-items:baseline;gap:8px}
+.hl-time{margin-left:auto;font-size:12px;color:var(--mute2)}
+.hl-main{display:flex;gap:12px;align-items:flex-start}
+.hl-l{flex:1;min-width:0}
+.hl .kt{font-size:19px;-webkit-line-clamp:2}
+.hl-tags{display:flex;gap:6px;margin-top:6px}
+.hl-score{flex:0 0 auto;text-align:center;background:var(--ink);color:#fff;border-radius:11px;padding:5px 11px}
+.hl-score b{display:block;font-size:22px;line-height:1.1;color:var(--gold)}
+.hl-score span{font-size:12px;opacity:.8}
+.hl-bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hl-b{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mute)}
+.hl-b em{font-style:normal;flex:0 0 auto}
+.hl-b i{flex:1;height:5px;background:#efe7d6;border-radius:4px;overflow:hidden}
+.hl-b i b{display:block;height:100%;background:var(--gold);border-radius:4px}
+.hl-why{margin:0;font-size:13px;color:var(--ink2);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hl-t1{margin:0;font-size:13px;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-t1 span,.hl-next>span{font-size:12px;font-weight:700;color:var(--gold-ink);margin-right:8px}
+.hl-next{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:12.5px;color:var(--ink2);padding-top:8px;border-top:1px dashed #e8dcc2}
+.hl-n em{font-style:normal;font-weight:700;color:var(--mute);margin-left:5px}
+.hl-go{margin-top:auto;font-size:12.5px;font-weight:600;color:var(--gold-ink)}
+@media (max-width:760px){.hl-bars{grid-template-columns:repeat(2,minmax(0,1fr))}.hl .kt{font-size:17px}}
 /* ---------- v9 总览：全球市场 · 实时 ---------- */
 .kpis.kmkt{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
-.kpi.mkt{padding:12px 16px;gap:8px}
+.kpi.mkt{padding:14px 16px;gap:10px;justify-content:space-between}.kmkt .mq{padding:8px 10px}.kmkt .mq .mp{font-size:16px}
 .mkt-h{display:flex;align-items:baseline;gap:10px}
 .mkt-st{margin-left:auto;font-size:12px;color:var(--mute2)}
 .mkt-st.live::before{content:'●';color:#e5484d;font-size:9px;margin-right:4px;vertical-align:2px}
@@ -843,7 +866,7 @@ a.hx-t:hover{color:var(--blue)}
 <nav class='secnav' aria-label='版块'><div class='secnav-in'>
 <a href='2026-12-01.html' class=on aria-current=page>总览</a><a href='2026-12-01-douhot.html'>抖音热点宝</a><a href='2026-12-01-feigua.html'>飞瓜·财经热门</a><a href='2026-12-01-rivals.html'>对标爆款</a><a href='2026-12-01-hourly.html'>实时监测</a><a href='2026-12-01-videos.html'>财经视频精选</a><a href='2026-12-01-topics.html'>今日选题</a><a href='2026-12-01-top20.html'>综合最热</a><a href='2026-12-01-social.html'>各平台热点</a><a href='2026-12-01-vertical.html'>财经垂直源</a><a href='2026-12-01-overseas.html'>隔夜环球</a><a href='2026-12-01-status.html'>采集状态</a>
 </div></nav></header>
-<main class='wrap'><div class='kpis kmkt'><a class='kpi lead' href='2026-12-01-topics.html'><span class='kl'>AI 推荐 · 今日头号选题</span><b class='kt'>银行理财回撤怎么理解</b><span class='ks'>综合 64 分 · 流量 4 · 增粉 8 · 合规 9 · 风险中</span></a><div class='kpi mkt' id='mkt'><div class='mkt-h'><span class='kl'>全球市场 · 实时</span><span class='mkt-st' id='mkt-st'>建站时数据</span></div><div class='mkt-g'><span class='mkt-gl'>A股</span><div class='mkt-row'><div class='mq down' data-c='sh000001'><span class='mn'>上证指数</span><b class='mp'>3,651.36</b><span class='mc'>-0.63%</span></div><div class='mq down' data-c='sz399001'><span class='mn'>深证成指</span><b class='mp'>11,077.01</b><span class='mc'>-0.69%</span></div><div class='mq down' data-c='sz399006'><span class='mn'>创业板指</span><b class='mp'>2,513.68</b><span class='mc'>-1.12%</span></div><div class='mq down' data-c='sh000688'><span class='mn'>科创50</span><b class='mp'>1,403.99</b><span class='mc'>-1.27%</span></div><div class='mq down' data-c='sh000300'><span class='mn'>沪深300</span><b class='mp'>4,081.17</b><span class='mc'>-0.81%</span></div></div></div><div class='mkt-g'><span class='mkt-gl'>全球</span><div class='mkt-row'><div class='mq flat' data-c='hkHSI'><span class='mn'>恒生指数</span><b class='mp'>22,902.43</b><span class='mc'>0.00%</span></div><div class='mq flat' data-c='hkHSTECH'><span class='mn'>恒生科技</span><b class='mp'>3,671.79</b><span class='mc'>0.00%</span></div><div class='mq up' data-c='usDJI'><span class='mn'>道琼斯</span><b class='mp'>50,823.73</b><span class='mc'>+0.10%</span></div><div class='mq up' data-c='usIXIC'><span class='mn'>纳斯达克</span><b class='mp'>24,479.21</b><span class='mc'>+1.45%</span></div><div class='mq up' data-c='usINX'><span class='mn'>标普500</span><b class='mp'>7,344.73</b><span class='mc'>+0.65%</span></div></div></div></div><script>
+<main class='wrap'><div class='kpis kmkt'><a class='kpi lead hl' href='2026-12-01-topics.html'><div class='hl-top'><span class='kl'>AI 推荐 · 今日头号选题</span><span class='hl-time'>早 07:51</span></div><div class='hl-main'><div class='hl-l'><b class='kt'>银行理财回撤怎么理解</b><div class='hl-tags'><span class='ai-fmt'>热点解读</span><span class='ai-risk mid'>合规风险 中</span></div></div><div class='hl-score'><b>64</b><span>综合分</span></div></div><div class='hl-bars'><span class='hl-b'><em>流量</em><i><b style='width:40%'></b></i></span><span class='hl-b'><em>增粉</em><i><b style='width:80%'></b></i></span><span class='hl-b'><em>合规</em><i><b style='width:90%'></b></i></span><span class='hl-b'><em>契合</em><i><b style='width:90%'></b></i></span></div><p class='hl-why'>流量38居前，抖音社会榜#22；理财回撤直接触及普通投资者关切。</p><p class='hl-t1'><span>推荐标题</span>银行理财也亏了？三句话讲清回撤从哪来</p><div class='hl-next'><span>其次</span><span class='hl-n'>2. 生物制造十五五规划解读<em>62</em></span><span class='hl-n'>3. 金价刷屏，普通人该懂什么<em>59</em></span></div><span class='hl-go'>查看完整执行方案 →</span></a><div class='kpi mkt' id='mkt'><div class='mkt-h'><span class='kl'>全球市场 · 实时</span><span class='mkt-st' id='mkt-st'>建站时数据</span></div><div class='mkt-g'><span class='mkt-gl'>A股</span><div class='mkt-row'><div class='mq down' data-c='sh000001'><span class='mn'>上证指数</span><b class='mp'>3,657.55</b><span class='mc'>-0.46%</span></div><div class='mq down' data-c='sz399001'><span class='mn'>深证成指</span><b class='mp'>11,107.24</b><span class='mc'>-0.42%</span></div><div class='mq down' data-c='sz399006'><span class='mn'>创业板指</span><b class='mp'>2,518.23</b><span class='mc'>-0.94%</span></div><div class='mq down' data-c='sh000688'><span class='mn'>科创50</span><b class='mp'>1,398.16</b><span class='mc'>-1.68%</span></div><div class='mq down' data-c='sh000300'><span class='mn'>沪深300</span><b class='mp'>4,092.65</b><span class='mc'>-0.53%</span></div></div></div><div class='mkt-g'><span class='mkt-gl'>全球</span><div class='mkt-row'><div class='mq down' data-c='hkHSI'><span class='mn'>恒生指数</span><b class='mp'>22,640.95</b><span class='mc'>-1.14%</span></div><div class='mq down' data-c='hkHSTECH'><span class='mn'>恒生科技</span><b class='mp'>3,601.83</b><span class='mc'>-1.91%</span></div><div class='mq up' data-c='usDJI'><span class='mn'>道琼斯</span><b class='mp'>50,823.73</b><span class='mc'>+0.10%</span></div><div class='mq up' data-c='usIXIC'><span class='mn'>纳斯达克</span><b class='mp'>24,479.21</b><span class='mc'>+1.45%</span></div><div class='mq up' data-c='usINX'><span class='mn'>标普500</span><b class='mp'>7,344.73</b><span class='mc'>+0.65%</span></div></div></div></div><script>
 (function(){
   var box = document.getElementById('mkt'); if(!box || !window.fetch) return;
   var st = document.getElementById('mkt-st');
