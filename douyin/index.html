@@ -144,6 +144,7 @@ tr.click{cursor:pointer}
       <div class="secth"><span class="seg" id="alFilter"><span data-l="all" class="on">全部</span><span data-l="red">紧急</span><span data-l="amber">注意</span></span><span class="mut" id="alCount" style="font-size:12.5px"></span></div>
       <div class="alerts" id="alerts"></div>
       <div style="text-align:center;margin-top:10px"><button class="btn" id="alMore" hidden></button></div>
+      <div class="mut" id="alStop" style="font-size:12.5px;margin-top:10px"></div>
     </div>
     <div class="grid2">
       <div class="card">
@@ -339,16 +340,16 @@ function fans7(a){const ia=INS&&INS.accounts[a.key];return ia?ia.fans7:null;}
 function renderCheck(){
   // 数据新鲜度
   const fr=(INS&&INS.freshness)||[];
-  $("#fresh").innerHTML=fr.map(f=>`<span class="fchip ${f.status}" title="视频明细最新 ${f.video||"无"} · 粉丝最新 ${f.fans||"无"}">${esc(f.platform.replace("号",""))} ${f.video?f.video.slice(5):"无"}${f.video_lag>2?` · 落后${f.video_lag}天`:""}</span>`).join("");
-  $("#freshTbl").innerHTML=`<tr><th class="l">平台</th><th>账号数</th><th>视频明细最新</th><th>落后天数</th><th>粉丝最新</th><th class="l">状态</th></tr>`+
-    fr.map(f=>`<tr><td class="l">${platTag(f.platform)}</td><td>${f.accounts}</td><td>${f.video||"—"}</td><td>${f.video_lag==null?"—":f.video_lag}</td><td>${f.fans||"—"}</td>
+  $("#fresh").innerHTML=fr.map(f=>`<span class="fchip ${f.status}" title="视频明细最新 ${f.video||"无"} · 粉丝最新 ${f.fans||"无"}">${esc(f.platform.replace("号",""))} ${f.video?f.video.slice(5):"无"}${f.video_lag>2?` · 落后${f.video_lag}天`:""}${f.n_fresh!=null&&f.n_fresh<f.accounts?` · ${f.n_fresh}/${f.accounts}号新`:""}</span>`).join("");
+  $("#freshTbl").innerHTML=`<tr><th class="l">平台</th><th>账号数</th><th>视频明细最新</th><th>近 2 天采集的号</th><th>最旧一份</th><th>粉丝最新</th><th class="l">状态</th></tr>`+
+    fr.map(f=>`<tr><td class="l">${platTag(f.platform)}</td><td>${f.accounts}</td><td>${f.video||"—"}</td><td>${f.n_fresh==null?"—":`${f.n_fresh} / ${f.accounts}`}</td><td class="mut">${f.oldest||"—"}</td><td>${f.fans||"—"}</td>
       <td class="l">${f.status==="ok"?'<span class="pill green">正常</span>':f.status==="warn"?'<span class="pill amber">偏旧</span> <span class="mut">本周导出后恢复</span>':f.status==="stale"?'<span class="pill red">过期</span>':'<span class="pill gray">无明细</span>'}</td></tr>`).join("");
   // KPI（以数据最新日为准）
   const D=state.maxD,w1=dayAdd(D,-6),w0=dayAdd(D,-13);
   const pubNow=ALLVIDS.filter(v=>v.d>=w1&&v.d<=D).length,pubPrev=ALLVIDS.filter(v=>v.d>=w0&&v.d<w1).length;
   const ia=INS?INS.accounts:{};
   const active=ACCOUNTS.filter(a=>ia[a.key]&&ia[a.key].idle!=null&&ia[a.key].idle<=7).length;
-  const stopped=INS?INS.alerts.filter(x=>x.code==="stopped").length:0;
+  const stopped=INS?INS.alerts.filter(x=>x.code==="stopped").length+((INS.stopped||[]).length):0;
   const totalFans=ACCOUNTS.reduce((s,a)=>s+(a.fans||0),0);
   let fs=0,fc=0;ACCOUNTS.forEach(a=>{const f=fans7(a);if(f!=null){fs+=f;fc++;}});
   const hits=ALLVIDS.filter(v=>v.d>=dayAdd(D,-29)&&v.mature&&v.rel>=3).length;
@@ -375,6 +376,8 @@ function renderAlerts(){
   $("#alerts").innerHTML=show.map(({L,lv})=>{const x=L[0],top=L.find(i=>i.level==="red")||L[0];return `<div class="al ${lv}" onclick="openDrawer('${esc(x.key)}')">
     <div class="h"><span class="pill ${lv}">${LV[lv]}</span>${platTag(x.platform)}<b>${esc(x.name)}</b><span class="mut" style="margin-left:auto;font-size:12px">${fmt(x.fans)} 粉</span></div>
     ${L.map(i=>`<div class="t">${i.level==="red"?"● ":"○ "}${esc(i.text)}</div>`).join("")}<div class="a">${esc(top.advice)}</div></div>`;}).join("")||'<div class="nodata">没有需要处理的问题</div>';
+  const st=(INS&&INS.stopped)||[];
+  $("#alStop").innerHTML=st.length?`另有 <b>${st.length}</b> 个号<b>已确认停更</b>（不再每天报警）：`+st.map(x=>`<a href="javascript:void 0" onclick="openDrawer('${esc(x.key)}')">${esc(x.name)}<span class="mut">·${esc(x.platform.replace("号",""))}</span></a>`).join("、")+`。需要决定是恢复更新还是归档。`:"";
   const mb=$("#alMore");mb.hidden=cards.length<=LIM;mb.textContent=state.alAll?"收起":`展开其余 ${cards.length-LIM} 个号`;
   mb.onclick=()=>{state.alAll=!state.alAll;renderAlerts();};
 }
@@ -385,7 +388,7 @@ function renderMatrix(){
   const rows=Object.keys(ips).sort((x,y)=>ipFans(y)-ipFans(x));
   $("#mxTbl").innerHTML=`<tr><th class="l">IP</th>${porder.map(p=>`<th>${p==="视频号"?p:p.replace("号","")}</th>`).join("")}<th>粉丝</th></tr>`+rows.map(ip=>`<tr><td class="l"><b>${esc(ip)}</b></td>${porder.map(p=>{
       const L=ips[ip][p];if(!L)return'<td><span class="empty">·</span></td>';
-      return `<td>${L.map(a=>{const x=ia[a.key]||{};const lv=lvOf(x.score);return `<span class="cell ${lv}" title="${esc(a.name)}" onclick="openDrawer('${esc(a.key)}')"><b>${x.score==null?"—":x.score}</b><small>${x.idle==null?"无明细":x.idle===0?"今天发":x.idle+"天未发"}${L.length>1?" · "+esc(a.name.slice(0,4)):""}</small></span>`;}).join(" ")}</td>`;}).join("")}<td>${fmt(ipFans(ip))}</td></tr>`).join("");
+      return `<td>${L.map(a=>{const x=ia[a.key]||{};const stop=x.status==="停更",lv=stop?"gray":lvOf(x.score);return `<span class="cell ${lv}" title="${esc(a.name)}${stop?" · 已确认停更":""}" onclick="openDrawer('${esc(a.key)}')"><b>${stop?"停更":x.score==null?"—":x.score}</b><small>${x.idle==null?"无明细":x.idle===0?"今天发":x.idle+"天未发"}${L.length>1?" · "+esc(a.name.slice(0,4)):""}</small></span>`;}).join(" ")}</td>`;}).join("")}<td>${fmt(ipFans(ip))}</td></tr>`).join("");
 }
 function renderGoods(){
   const g=((INS&&INS.alerts)||[]).filter(x=>x.level==="green");
@@ -406,7 +409,7 @@ function renderAccounts(){
       const tr=x.trend;const trS=tr==null?'<span class="mut">—</span>':`<span class="${tr>=1?"up":"down"}">${tr>=1?"↑":"↓"} ${Math.round(tr*100)}%</span>`;
       const idle=x.idle==null?"—":(x.idle===0?"当天":x.idle+" 天");const idleC=(x.issues||[]).some(i=>i.code==="stopped")?"up":(x.issues||[]).some(i=>i.code==="slow")?"":"mut";
       return `<tr class="click" onclick="openDrawer('${esc(a.key)}')"><td class="l">${nameHTML(a)}</td><td>${platTag(a.platform)}</td><td class="l mut">${esc(a.ip)}</td>
-      <td>${scoreHTML(x.score)}</td><td>${fmt(a.fans)}</td><td>${x.fans7==null?'<span class="mut">—</span>':`<span class="${x.fans7>=0?"up":"down"}">${sfmt(x.fans7)}</span>`}</td>
+      <td>${x.status==="停更"?'<span class="pill gray">已停更</span>':scoreHTML(x.score)}</td><td>${fmt(a.fans)}</td><td>${x.fans7==null?'<span class="mut">—</span>':`<span class="${x.fans7>=0?"up":"down"}">${sfmt(x.fans7)}</span>`}</td>
       <td class="${idleC}">${idle}</td><td class="mut">${x.gap?`${x.gap} 天一更`:"—"}</td><td>${vs.length}</td><td>${fmt(x.base)}</td><td>${trS}</td>
       <td>${x.nmat?`<span class="up">${x.hit}</span> / <span class="down">${x.flop}</span>`:'<span class="mut">—</span>'}</td>
       <td class="l" style="max-width:300px;overflow:hidden;text-overflow:ellipsis">${top?`<span class="pill ${top.level}">${LV[top.level]}</span> ${esc(top.text)}`:'<span class="pill green">正常</span>'}</td></tr>`;}).join("")+"</tbody>";
@@ -501,7 +504,7 @@ let drCharts=[];
 function openDrawer(key){
   const a=BYKEY[key];if(!a)return;const x=(INS&&INS.accounts[key])||{};const b=(INS&&INS.bench[a.platform])||{};
   $("#drName").innerHTML=nameHTML(a)+(a.link?` <a href="${esc(a.link)}" target="_blank" rel="noopener" class="mut" style="font-size:13px;text-decoration:none">主页 ↗</a>`:"");
-  $("#drPlat").textContent=a.platform;$("#drPlat").className="tag "+(PLAT_CLS[a.platform]||"");$("#drScore").innerHTML=scoreHTML(x.score);
+  $("#drPlat").textContent=a.platform;$("#drPlat").className="tag "+(PLAT_CLS[a.platform]||"");$("#drScore").innerHTML=x.status==="停更"?'<span class="pill gray">已确认停更</span>':scoreHTML(x.score);
   const vs=ALLVIDS.filter(v=>v.key===key).sort((p,q)=>(q.d||"").localeCompare(p.d||""));
   const iss=(x.issues||[]);const f=x.fun||{};
   const FUN=[["2 秒跳出","bounce2s",true,1],["5 秒完播","comp5s",false,1],["完播率","comp",false,1],["互动率","eng",false,2],["封面点击率","ctr",false,1],["千次播放涨粉","fans_per_k",false,-1],["平均观看(秒)","avgsec",false,-1]]
