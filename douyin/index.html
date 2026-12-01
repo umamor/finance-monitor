@@ -254,9 +254,12 @@ const clean=t=>String(t||"").replace(/#\S+/g,"").replace(/\s+/g," ").trim();
 function dayAdd(d,n){const t=new Date(d+"T12:00:00");t.setDate(t.getDate()+n);const p=x=>String(x).padStart(2,"0");return t.getFullYear()+"-"+p(t.getMonth()+1)+"-"+p(t.getDate());}
 function ddiff(a,b){return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);}
 const inRange=d=>d&&state.from<=d&&d<=state.to;
-const J=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json();});
+/* 数据每天更新两次：先不走缓存取 manifest，用它的生成时间给其余数据文件加版本号，避免浏览器拿到旧数据 */
+let VER="";
+const J=u=>fetch(u+(VER?(u.includes("?")?"&":"?")+"v="+VER:"")).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json();});
 
 async function boot(){
+  try{const m=await fetch("data/manifest.json",{cache:"no-store"}).then(r=>r.json());VER=encodeURIComponent((m.generated_at||"").replace(/\D/g,""));}catch(e){}
   const [acc,ser,yt]=await Promise.all([J("data/accounts.json"),J("data/series.json"),J("data/yt.json").catch(()=>null)]);
   ACCOUNTS=acc;SERIES=ser;YT=yt;
   INS=await J("data/insights.json").catch(()=>null);
@@ -526,7 +529,10 @@ function openDrawer(key){
           markLine:{silent:true,symbol:"none",lineStyle:{type:"dashed",color:"#B5AC9C"},label:{formatter:"{c}×",color:"#948C7E"},data:[{yAxis:1},{yAxis:3}]}}]});}
     else $("#drScatter").innerHTML='<div class="nodata">播放基准不足（少于 5 条成熟视频）</div>';
     const s=SERIES[key]||{};const fp=Object.keys(s).filter(d=>s[d].fans!=null).sort().map(d=>[d,s[d].fans]);
-    const m=fp.length?fp.map(p=>p[1]).sort((p,q)=>p-q)[Math.floor(fp.length/2)]:0;const fp2=fp.filter(p=>!m||Math.abs(p[1]-m)/m<=0.5);
+    /* 与分析层同一规则：0 当缺失；和前后相邻点都差 50% 以上且 ≥1000 的突刺剔除 */
+    const fp1=fp.filter(p=>p[1]>0);
+    const fp2=fp1.filter((p,i)=>{if(fp1.length<3)return true;const nb=[fp1[i-1],fp1[i+1]].filter(Boolean).map(q=>q[1]);
+      return !nb.every(x=>Math.abs(p[1]-x)>=1000&&Math.abs(p[1]-x)/Math.max(x,1)>0.5);});
     if(fp2.length>=2){const c=echarts.init($("#drFans"));drCharts.push(c);
       c.setOption({tooltip:{trigger:"axis"},grid:{left:56,right:16,top:16,bottom:26},xAxis:{type:"category",data:fp2.map(p=>p[0].slice(5)),axisLabel:{color:"#948C7E"}},
         yAxis:{type:"value",scale:true,axisLabel:{color:"#948C7E",formatter:v=>fmt(v)},splitLine:{lineStyle:{color:"#F3EEE3"}}},
