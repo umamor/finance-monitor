@@ -263,8 +263,10 @@ async function boot(){
   try{const m=await fetch("data/manifest.json",{cache:"no-store"}).then(r=>r.json());VER=encodeURIComponent((m.generated_at||"").replace(/\D/g,""));}catch(e){}
   const [acc,ser,yt]=await Promise.all([J("data/accounts.json"),J("data/series.json"),J("data/yt.json").catch(()=>null)]);
   ACCOUNTS=acc;SERIES=ser;YT=yt;
-  INS=await J("data/insights.json").catch(()=>null);
-  HOT=await J("data/hotlink.json").catch(()=>null);
+  /* 这两份每小时刷新（热榜站建站时顺带重算），不走缓存 */
+  const NS=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(u);return r.json();});
+  INS=await NS("data/insights.json").catch(()=>null);
+  HOT=await NS("data/hotlink.json").catch(()=>null);
   ACCOUNTS.forEach(a=>BYKEY[a.key]=a);
   const vs=await Promise.all(ACCOUNTS.map(a=>J("data/videos/"+encodeURIComponent(a.key)+".json").catch(()=>[])));
   ACCOUNTS.forEach((a,i)=>{VIDEOS[a.key]=vs[i]||[];VIDEOS[a.key].forEach(v=>ALLVIDS.push(enrich(v,a)));});
@@ -454,8 +456,8 @@ function renderHot(){
     [`${(HOT.today||[]).length-gap}<span class="mut" style="font-size:16px"> / ${(HOT.today||[]).length}</span>`,`${HOT.latest.slice(5)} 热点已跟进`,"前一天起有同题视频即算"],
     [(HOT.today||[]).filter(t=>t.ai).length,"其中 AI 推荐选题","来自热榜站「今日选题」"]]
     .map(([v,l,s])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div><div class="s">${s}</div></div>`).join("");
-  const lagV=ddiff(state.maxD,HOT.latest);
-  $("#hotHint").innerHTML=(lagV>1?`<div class="note" style="margin:0 0 8px"><b>注意：</b>视频明细只更新到 ${state.maxD}（比热榜晚 ${lagV} 天），所以今天的「已跟进」暂时看不到，下表主要用来<b>找选题和适合的 IP</b>。Hermes 每周导出后会自动补上。</div>`:"")+`${HOT.latest} 财经热点前 25（按热榜综合分），对照全矩阵前一天起发布的视频。<b>适合的 IP</b> = 该选题类别下历史相对表现最好的 IP。视频明细若未更新到今天，「已跟进」会偏少。<a href="https://umamor.github.io/finance-monitor/hot/" target="_blank" rel="noopener">打开热榜站 ↗</a>`;
+  const lagV=ddiff(state.maxD,HOT.latest),fd=HOT.feed||{};
+  $("#hotHint").innerHTML=(fd.updated?`<div class="mut" style="margin-bottom:6px">「我们的跟进」含新作品监控的实时流水（更新于 ${esc(fd.updated)}，标「刚发」的是明细还没导出的作品），本表每小时随热榜刷新。</div>`:"")+(lagV>1&&!fd.updated?`<div class="note" style="margin:0 0 8px"><b>注意：</b>视频明细只更新到 ${state.maxD}（比热榜晚 ${lagV} 天），所以今天的「已跟进」暂时看不到，下表主要用来<b>找选题和适合的 IP</b>。Hermes 每周导出后会自动补上。</div>`:"")+`${HOT.latest} 财经热点前 25（按热榜综合分），对照全矩阵前一天起发布的视频。<b>适合的 IP</b> = 该选题类别下历史相对表现最好的 IP。视频明细若未更新到今天，「已跟进」会偏少。<a href="https://umamor.github.io/finance-monitor/hot/" target="_blank" rel="noopener">打开热榜站 ↗</a>`;
   renderToday();
   const M=HOT.matched||[];
   $("#matchTbl").innerHTML=`<tr><th class="l">视频</th><th class="l">对应热点</th><th>日期</th><th>相对表现</th></tr>`+M.slice(0,60).map(m=>`<tr class="click" onclick="openDrawer('${esc(m.key)}')"><td class="l">${platTag(m.platform)} <span class="mut">${esc(m.name.slice(0,6))}</span><br><span class="ttl" style="max-width:300px" title="${esc(m.t)}">${esc(clean(m.t).slice(0,28))}</span></td>
@@ -470,7 +472,7 @@ function renderToday(){
   $("#todayTbl").innerHTML=`<tr><th class="l">热点</th><th>综合分</th><th>平台数</th><th class="l">我们的跟进</th><th class="l">适合的 IP（历史表现）</th></tr>`+T.map(t=>`<tr>
     <td class="l" style="white-space:normal;max-width:330px">${t.url?`<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>`:esc(t.title)} <span class="tag">${esc(t.cat)}</span>${t.ai?` <span class="pill blue" title="${esc(t.ai.angle||"")}">AI 推荐 ${t.ai.total||""}分 · ${esc(t.ai.format||"")}</span>`:""}</td>
     <td>${t.score}</td><td title="${esc(Object.entries(t.plats||{}).map(([k,v])=>k+" #"+v).join("、"))}">${t.nplat}${t.nplat>=5?' <span class="vt">扎堆</span>':t.nplat===2?' <span class="vt g">甜区</span>':""}</td>
-    <td class="l" style="white-space:normal;max-width:280px">${t.n_cov?t.covered.map(c=>`${platTag(c.platform)} ${esc(c.name.slice(0,6))}`).join(" ")+(t.n_cov>4?` 等 ${t.n_cov} 条`:""):'<span class="pill red">还没人做</span>'}</td>
+    <td class="l" style="white-space:normal;max-width:280px">${t.n_cov?t.covered.map(c=>`${platTag(c.platform)} ${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.t)}">${esc(c.name.slice(0,6))}</a>`:`<span title="${esc(c.t)}">${esc(c.name.slice(0,6))}</span>`}${c.live?'<span class="vt g">刚发</span>':""}`).join(" ")+(t.n_cov>4?` 等 ${t.n_cov} 条`:""):'<span class="pill red">还没人做</span>'}</td>
     <td class="l">${(t.fit||[]).length?t.fit.map(f=>`<b>${esc(f.ip)}</b> <span class="mut">${f.med.toFixed(1)}×</span>`).join("　"):'<span class="mut">非核心财经类，按账号定位自行判断</span>'}</td></tr>`).join("")||'<tr><td colspan="5" class="nodata">无</td></tr>';
 }
 
