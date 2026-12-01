@@ -4,131 +4,205 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<title>账号矩阵数据平台</title>
+<title>账号矩阵 · 运营诊断台</title>
 <style>
-:root{--bg:#F7F4EE;--card:#FFFFFF;--ink:#26221C;--ink2:#5B564D;--mut:#948C7E;--gold:#C9A96E;--gold2:#B08A4A;--red:#D6392F;--green:#1E9E5A;--line:#EDE7DA;}
-*{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei","PingFang SC",sans-serif;}
-body{background:var(--bg);color:var(--ink);font-size:15px;}
-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
-.hwrap{max-width:1420px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
-.logo{font-size:22px;font-weight:900;letter-spacing:1px;}
-.logo b{color:var(--gold2);}
-.sub{color:var(--mut);font-size:13px;}
-.range{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap;}
-.range input[type=date]{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;color:var(--ink);font-size:14px;}
-.btns{display:flex;gap:6px;}
-.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px;color:var(--ink2);transition:.15s;}
-.btn:hover{border-color:var(--gold);color:var(--gold2);}
-.btn.on{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700;}
-nav{max-width:1420px;margin:0 auto;padding:0 24px;display:flex;gap:4px;}
-nav .tab{padding:11px 18px;cursor:pointer;color:var(--ink2);font-size:15.5px;border-bottom:3px solid transparent;}
-nav .tab.on{color:var(--gold2);border-bottom-color:var(--gold);font-weight:800;}
-main{max-width:1420px;margin:0 auto;padding:20px 24px 60px;}
-.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:18px;}
-.kpi{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(0,0,0,.04);}
-.kpi .v{font-size:30px;font-weight:900;white-space:nowrap;}
-.kpi .l{color:var(--ink2);font-size:14px;margin-top:4px;}
-.kpi .s{color:var(--mut);font-size:12px;margin-top:3px;min-height:15px;}
-.card{background:var(--card);border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.04);padding:18px 20px;margin-bottom:18px;}
-.card h3{font-size:16px;margin-bottom:10px;color:var(--ink);display:flex;align-items:center;gap:8px;}
-.card h3:before{content:"";width:4px;height:16px;background:var(--gold);border-radius:2px;}
-table{width:100%;border-collapse:collapse;}
-th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-size:14px;}
-th{color:var(--mut);font-weight:600;font-size:13px;border-bottom:2px solid var(--line);cursor:pointer;user-select:none;}
-th.l,td.l{text-align:left;}
-tr:hover td{background:#FBF8F2;}
-.up{color:var(--red);font-weight:700}.down{color:var(--green);font-weight:700}
-.tot td{background:#FBF7EF;font-weight:700}
-.mut{color:var(--mut)}
-/* ---- 账号卡片（头像·可点击·增长） ---- */
-.acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:14px;margin-bottom:16px;}
-.acard{background:#fff;border-radius:14px;padding:16px 16px 14px;box-shadow:0 2px 10px rgba(0,0,0,.04);cursor:pointer;position:relative;transition:.15s;border:1px solid transparent;min-width:0;}
-.acard:hover{border-color:var(--gold);transform:translateY(-1px);}
-.acard .top{display:flex;gap:10px;align-items:center;min-width:0;}
-.ava{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;background:#EFE9DC;flex:none;color:#8C7B57;font-weight:800;}
-.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-.ava.s44{width:44px;height:44px;font-size:17px;}
-.ava.s32{width:32px;height:32px;font-size:13px;}
-.ava.s28{width:28px;height:28px;font-size:12px;}
-.acard .nm{font-weight:800;font-size:16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
-.acard .sub{color:var(--mut);font-size:13.5px;margin-top:3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
-.acard .nums{display:flex;justify-content:space-between;align-items:flex-end;margin-top:11px;gap:8px;min-width:0;}
-.acard .fans{min-width:0;}
-.acard .fans b{font-size:21px;white-space:nowrap;}
-.acard .fans .lbl{color:var(--mut);font-size:13px;margin-right:4px;}
-.acard .d{font-size:13px;margin-top:3px;}
-.acard .lk{position:absolute;top:10px;right:12px;color:#C9C1B0;text-decoration:none;font-size:16px;}
-.acard .lk:hover{color:var(--gold2);}
-.spark{width:118px;height:34px;display:block;}
-.namecell{display:inline-flex;align-items:center;gap:8px;min-width:0;}
-.twrap{overflow-x:auto;}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
-.grid3{display:grid;grid-template-columns:2fr 1fr;gap:18px;}
-#ovChart{width:100%;height:320px;}
-.legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;}
-.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;}
-.filters select,.filters input[type=text]{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:14px;background:#fff;color:var(--ink);}
-.tag{display:inline-block;padding:2px 8px;border-radius:6px;background:#F4EFE4;color:var(--ink2);font-size:12.5px;}
-.tag.dy{background:#FFF0EE;color:#C0392B}.tag.sph{background:#EAF6EC;color:#1E7A43}
-.tag.xhs{background:#FDECEC;color:#B03A3A}.tag.ks{background:#FFF6E5;color:#A66A00}.tag.tt{background:#EEF0F4;color:#556}
-.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;color:var(--mut);font-size:13px;}
-.drawer{position:fixed;top:0;right:-760px;width:740px;max-width:96vw;height:100vh;background:var(--bg);box-shadow:-8px 0 30px rgba(0,0,0,.12);z-index:60;transition:right .25s;overflow-y:auto;}
-.drawer.open{right:0;}
-.drawer .dhead{position:sticky;top:0;background:#fff;padding:16px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;z-index:2;}
-.drawer .dhead .x{margin-left:auto;cursor:pointer;font-size:20px;color:var(--mut);border:none;background:none;}
-.dbody{padding:18px 22px 40px;}
-.minikpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
-.yt-card{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 2px 10px rgba(0,0,0,.04);}
-.nodata{color:var(--mut);text-align:center;padding:40px;font-size:14px;}
-@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2,.grid3{grid-template-columns:1fr}}
+:root{--bg:#F6F4EF;--card:#fff;--ink:#24211C;--ink2:#57524A;--mut:#948C7E;--line:#ECE6DA;--line2:#F3EFE6;
+  --gold:#C9A96E;--gold2:#A9823F;--red:#D6392F;--redbg:#FDEFEE;--amb:#C77700;--ambbg:#FFF5E3;--grn:#1E9E5A;--grnbg:#EAF6EF;--blue:#2F6FD6;--bluebg:#EEF3FC;--gray:#8A8F98;--graybg:#F2F3F5}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+body{background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.5}
+a{color:inherit}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1440px;margin:0 auto;padding:12px 24px 6px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:900;letter-spacing:.5px}.logo b{color:var(--gold2)}
+.sub{color:var(--mut);font-size:12.5px}
+.fresh{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.fchip{font-size:12px;border-radius:999px;padding:3px 10px;background:var(--graybg);color:var(--ink2);white-space:nowrap}
+.fchip i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px;background:var(--gray)}
+.fchip.ok i{background:var(--grn)}.fchip.warn i{background:var(--amb)}.fchip.stale i{background:var(--red)}
+nav{max-width:1440px;margin:0 auto;padding:0 24px;display:flex;gap:2px;align-items:flex-end;flex-wrap:wrap}
+nav .tab{padding:10px 16px;cursor:pointer;color:var(--ink2);font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+nav .tab.on{color:var(--gold2);border-bottom-color:var(--gold);font-weight:800}
+nav .tab .n{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;margin-left:4px;line-height:17px;text-align:center}
+.range{margin-left:auto;display:flex;align-items:center;gap:6px;padding-bottom:6px;flex-wrap:wrap}
+.range input[type=date]{border:1px solid var(--line);border-radius:7px;padding:4px 6px;background:#fff;font-size:13px;color:var(--ink)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 10px;cursor:pointer;font-size:13px;color:var(--ink2)}
+.btn:hover{border-color:var(--gold);color:var(--gold2)}.btn.on{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
+.btn[disabled]{opacity:.4;cursor:default}
+main{max-width:1440px;margin:0 auto;padding:18px 24px 60px}
+section[hidden]{display:none}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border-radius:13px;padding:14px 16px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.kpi .v{font-size:27px;font-weight:900;white-space:nowrap}.kpi .l{color:var(--ink2);font-size:13.5px;margin-top:2px}
+.kpi .s{color:var(--mut);font-size:12px;margin-top:3px}
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 6px rgba(0,0,0,.04);padding:16px 18px;margin-bottom:16px;min-width:0}
+.card h3{font-size:15.5px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card h3:before{content:"";width:4px;height:15px;background:var(--gold);border-radius:2px}
+.card .hint{color:var(--mut);font-size:12.5px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.grid32{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap;font-size:13.5px}
+th{color:var(--mut);font-weight:600;font-size:12.5px;border-bottom:1.5px solid var(--line);cursor:default;user-select:none;background:#FCFBF8;position:sticky;top:0}
+th.s{cursor:pointer}th.s:hover{color:var(--gold2)}
+th.l,td.l{text-align:left}
+tbody tr:hover td{background:#FBF8F1}
+tr.click{cursor:pointer}
+.twrap{overflow-x:auto}
+.up{color:var(--red);font-weight:700}.down{color:var(--grn);font-weight:700}.mut{color:var(--mut)}
+.tag{display:inline-block;padding:1px 7px;border-radius:6px;background:#F4EFE4;color:var(--ink2);font-size:12px;white-space:nowrap}
+.tag.dy{background:#FFF0EE;color:#C0392B}.tag.sph{background:#EAF6EC;color:#1E7A43}.tag.xhs{background:#FDECEC;color:#B03A3A}.tag.ks{background:#FFF6E5;color:#A66A00}.tag.tt{background:#EEF0F4;color:#556}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.red{background:var(--redbg);color:var(--red)}.pill.amber{background:var(--ambbg);color:var(--amb)}.pill.green{background:var(--grnbg);color:var(--grn)}.pill.gray{background:var(--graybg);color:var(--gray)}.pill.blue{background:var(--bluebg);color:var(--blue)}
+.ava{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;background:#EFE9DC;flex:none;color:#8C7B57;font-weight:800;position:relative;width:26px;height:26px;font-size:12px}
+.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nm{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.nm b{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+/* 体检 */
+.alerts{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.al{border:1px solid var(--line);border-left:4px solid var(--gray);border-radius:10px;padding:10px 12px;background:#fff;cursor:pointer;min-width:0}
+.al:hover{border-color:var(--gold)}
+.al.red{border-left-color:var(--red)}.al.amber{border-left-color:var(--amb)}.al.green{border-left-color:var(--grn)}
+.al .h{display:flex;align-items:center;gap:7px;min-width:0}.al .h b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.al .t{margin-top:5px;font-weight:600;font-size:13.5px}
+.al .a{margin-top:3px;color:var(--ink2);font-size:12.5px}.al .a:before{content:"建议："}
+.secth{display:flex;align-items:center;gap:10px;margin:2px 0 10px}.secth b{font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg span{padding:3px 10px;font-size:12.5px;cursor:pointer;color:var(--ink2)}.seg span.on{background:var(--gold);color:#fff;font-weight:700}
+.mx td,.mx th{text-align:center}.mx td.l,.mx th.l{text-align:left}
+.cell{display:inline-flex;flex-direction:column;align-items:center;min-width:58px;margin:1px 0;padding:3px 5px;border-radius:8px;cursor:pointer;line-height:1.25}
+.cell small{font-size:11px;color:var(--ink2);font-weight:400}
+.cell.red{background:var(--redbg);color:var(--red)}.cell.amber{background:var(--ambbg);color:var(--amb)}.cell.green{background:var(--grnbg);color:var(--grn)}.cell.gray{background:var(--graybg);color:var(--gray)}
+.cell b{font-size:14px}
+.empty{color:#D5CEC0}
+/* bars */
+.bar{display:inline-block;height:8px;border-radius:4px;background:var(--gold);vertical-align:middle}
+.barw{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end;width:100%}
+.score{display:inline-flex;align-items:center;gap:6px}
+.score i{display:inline-block;width:46px;height:6px;border-radius:3px;background:var(--line2);position:relative;overflow:hidden}
+.score i:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--c)}
+.rel{font-weight:700}.rel.hi{color:var(--red)}.rel.lo{color:var(--grn)}
+.vt{display:inline-block;font-size:11px;border-radius:5px;padding:0 5px;margin-left:3px;background:var(--ambbg);color:var(--amb);white-space:nowrap}
+.vt.g{background:var(--grnbg);color:var(--grn)}.vt.r{background:var(--redbg);color:var(--red)}
+.ttl{max-width:380px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
+.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.filters select,.filters input[type=text]{border:1px solid var(--line);border-radius:7px;padding:5px 8px;font-size:13px;background:#fff;color:var(--ink)}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;color:var(--mut);font-size:13px}
+.note{background:#FBF8F1;border:1px dashed #E4D9C2;border-radius:10px;padding:9px 12px;color:var(--ink2);font-size:12.5px;margin-bottom:12px}
+.note b{color:var(--ink)}
+.hm td{text-align:center;font-weight:700;font-size:12.5px}.hm td.l{text-align:left;font-weight:400}
+/* drawer */
+.drawer{position:fixed;top:0;right:-820px;width:800px;max-width:97vw;height:100vh;background:var(--bg);box-shadow:-8px 0 30px rgba(0,0,0,.12);z-index:60;transition:right .25s;overflow-y:auto}
+.drawer.open{right:0}
+.dhead{position:sticky;top:0;background:#fff;padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;z-index:2}
+.dhead .x{margin-left:auto;cursor:pointer;font-size:20px;color:var(--mut);border:none;background:none}
+.dbody{padding:16px 20px 40px}
+.mk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.mk .kpi .v{font-size:21px}
+.fun{display:grid;grid-template-columns:110px 1fr 70px 70px;gap:6px 10px;align-items:center;font-size:13px}
+.fun .tr{height:10px;background:var(--line2);border-radius:5px;position:relative}
+.fun .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--gold)}
+.fun .tr em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55}
+.fun .bad{color:var(--red);font-weight:700}.fun .good{color:var(--grn);font-weight:700}
+.nodata{color:var(--mut);text-align:center;padding:30px;font-size:13.5px}
+.dimmer{position:fixed;inset:0;background:rgba(0,0,0,.18);z-index:55;display:none}.dimmer.on{display:block}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2,.grid32{grid-template-columns:minmax(0,1fr)}.fresh{margin-left:0}}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hwrap,nav,main{padding-left:12px;padding-right:12px}.mk{grid-template-columns:repeat(2,minmax(0,1fr))}.alerts{grid-template-columns:minmax(0,1fr)}.range{margin-left:0}}
 </style>
 </head>
 <body>
 <header>
   <div class="hwrap">
-    <div>
-      <div class="logo">账号矩阵 <b>数据平台</b></div>
-      <div class="sub" id="subline">加载中…</div>
-    </div>
-    <div class="range">
-      <input type="date" id="dFrom"> <span class="mut">~</span> <input type="date" id="dTo">
-      <div class="btns" id="presets">
-        <button class="btn" data-d="7">7日</button>
-        <button class="btn on" data-d="15">15日</button>
-        <button class="btn" data-d="30">30日</button>
-        <button class="btn" data-d="90">90日</button>
-        <button class="btn" data-d="0">全部</button>
-      </div>
-    </div>
+    <div><div class="logo">账号矩阵 <b>运营诊断台</b></div><div class="sub" id="subline">加载中…</div></div>
+    <div class="fresh" id="fresh" title="各平台数据最后更新到哪天（视频明细由 Hermes 每周导出；粉丝每天建档）"></div>
   </div>
   <nav id="tabs">
-    <div class="tab on" data-tab="overview">数据总览</div>
-    <div class="tab" data-tab="accounts">账号矩阵</div>
+    <div class="tab on" data-tab="check">今日体检<span class="n" id="nAlert" hidden></span></div>
+    <div class="tab" data-tab="accounts">账号</div>
+    <div class="tab" data-tab="content">内容</div>
+    <div class="tab" data-tab="hot">热点联动</div>
     <div class="tab" data-tab="videos">视频库</div>
     <div class="tab" data-tab="yt">海外 YouTube</div>
+    <div class="range" id="rangeBox">
+      <span class="mut" style="font-size:12.5px">统计区间</span>
+      <input type="date" id="dFrom"><span class="mut">~</span><input type="date" id="dTo">
+      <span id="presets"><button class="btn" data-d="7">7日</button> <button class="btn" data-d="30">30日</button> <button class="btn" data-d="90">90日</button> <button class="btn" data-d="0">全部</button></span>
+    </div>
   </nav>
 </header>
 <main>
-  <!-- ============ 总览 ============ -->
-  <section id="tab-overview">
+  <!-- ============ 今日体检 ============ -->
+  <section id="tab-check">
     <div class="kpis" id="kpis"></div>
-    <div class="grid3">
-      <div class="card"><h3>每日发布与播放 <span class="mut" id="chartRange" style="font-weight:400;font-size:13px"></span></h3><div id="ovChart"></div></div>
-      <div class="card"><h3>平台概览</h3><table id="platTbl"></table></div>
+    <div class="card">
+        <h3>IP × 平台 健康地图</h3>
+        <div class="hint">格内 = 健康分 · 下方小字 = 距上次发布天数。红 &lt;60，黄 60–84，绿 ≥85，灰 = 无数据。</div>
+        <div class="twrap"><table class="mx" id="mxTbl"></table></div>
     </div>
-    <div class="card"><h3>分发矩阵 · IP × 平台（格内 = 窗口发布条数）</h3><table id="matrixTbl"></table><div class="mut" style="font-size:12.5px;margin-top:6px">红字 = 有更新；○ = 有号但窗口内零更新；· = 未开号</div></div>
+    <div class="card">
+      <h3>需要处理</h3>
+      <div class="hint">按每个号<b>自己</b>的平时水平判断：多久没发、播放是否掉到之前的一半以下、是否掉粉、抖音留存哪一环比矩阵差。一个号一张卡，点卡片看详细诊断。</div>
+      <div class="secth"><span class="seg" id="alFilter"><span data-l="all" class="on">全部</span><span data-l="red">紧急</span><span data-l="amber">注意</span></span><span class="mut" id="alCount" style="font-size:12.5px"></span></div>
+      <div class="alerts" id="alerts"></div>
+      <div style="text-align:center;margin-top:10px"><button class="btn" id="alMore" hidden></button></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>做得好</h3>
+        <div class="hint">近 14 天的爆款（播放 ≥ 自身基准 3 倍）和播放明显上升的号。</div>
+        <div id="goods"></div>
+      </div>
+      <div class="card">
+        <h3>数据新鲜度</h3>
+        <div class="hint">诊断只能和数据一样新。视频明细由 Hermes 每周导出（任务 H2，目标每周一），粉丝每天建档（任务 H1）。</div>
+        <div class="twrap"><table id="freshTbl"></table></div>
+      </div>
+    </div>
   </section>
 
   <!-- ============ 账号 ============ -->
   <section id="tab-accounts" hidden>
-    <div class="acards" id="accCards"></div>
+    <div class="note"><b>怎么读：</b>「自身基准」= 这个号最近 30 条已成熟视频（发布超过 2 天）的播放中位数；「近期趋势」= 最近 10 条中位数 ÷ 之前 20 条；健康分从 100 起按问题扣分。默认按健康分从低到高排，问题大的在上面。</div>
     <div class="card">
       <div class="filters">
         <select id="fPlat"><option value="">全部平台</option></select>
-        <input type="text" id="fQ" placeholder="搜索账号 / IP…">
+        <select id="fIp"><option value="">全部 IP</option></select>
+        <input type="text" id="fQ" placeholder="搜索账号…">
         <span class="mut" id="accCount"></span>
       </div>
-      <table id="accTbl"></table>
+      <div class="twrap"><table id="accTbl"></table></div>
+    </div>
+  </section>
+
+  <!-- ============ 内容 ============ -->
+  <section id="tab-content" hidden>
+    <div class="note"><b>口径：</b>每条视频的「相对表现」= 播放 ÷ 本账号自身基准。≥3 倍算爆款，≤1/3 算扑街。这样大号小号可以放在一起比。只统计发布超过 2 天、播放基本稳定的视频。区间用右上角「统计区间」。</div>
+    <div class="filters"><select id="cPlat"><option value="">全部平台</option></select><select id="cIp"><option value="">全部 IP</option></select><span class="mut" id="cCount"></span></div>
+    <div class="grid2">
+      <div class="card"><h3>爆款</h3><div class="hint">区间内相对表现最高的视频：先看它们的选题和开头，再决定是否做续集。</div><div class="twrap"><table id="topTbl"></table></div></div>
+      <div class="card"><h3>扑街</h3><div class="hint">区间内相对表现最低的视频；标签指出抖音留存哪一环比矩阵差。</div><div class="twrap"><table id="flopTbl"></table></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>什么选题跑得好</h3><div class="hint">按标题关键词归类（近 90 天，全矩阵）。条形 = 相对表现中位数，1.0 = 和平时持平。</div><div class="twrap"><table id="catTbl"></table></div></div>
+      <div class="card"><h3>哪个 IP 适合什么选题</h3><div class="hint">各 IP 在各选题上的相对表现中位数（至少 3 条才显示）。深红 = 明显好于该 IP 平时，绿 = 明显差。</div><div class="twrap"><table class="hm" id="ipcatTbl"></table></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>抖音留存问题出在哪</h3><div class="hint">区间内每条抖音视频和矩阵基准比：开头流失（2 秒跳出高）→ 钩子弱（5 秒完播低）→ 中段流失（完播率低）→ 互动弱 → 转粉弱。数字 = 有这个问题的视频占比。</div><div class="twrap"><table id="funTbl"></table></div></div>
+      <div class="card"><h3>标题写法</h3><div class="hint">近 90 天全矩阵。只看相对表现，不代表因果，样本少的组仅供参考。</div><div class="twrap"><table id="styleTbl"></table></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 热点联动 ============ -->
+  <section id="tab-hot" hidden>
+    <div class="kpis" id="hotKpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+    <div class="card">
+      <h3>今日热点 · 我们跟了没有</h3>
+      <div class="hint" id="hotHint"></div>
+      <div class="secth"><span class="seg" id="hotFilter"><span data-f="all" class="on">全部</span><span data-f="gap">还没人做</span><span data-f="ai">AI 推荐的</span></span></div>
+      <div class="twrap"><table id="todayTbl"></table></div>
+    </div>
+    <div class="grid32">
+      <div class="card"><h3>跟了热点的视频</h3><div class="hint">近 30 天标题和当天或前一天财经热点同题的视频。相对表现 &gt;1 = 比这个号平时好。</div><div class="twrap"><table id="matchTbl"></table></div></div>
+      <div class="card"><h3>跟热点有没有用</h3><div class="hint" id="effHint"></div><div class="twrap"><table id="effTbl"></table></div></div>
     </div>
   </section>
 
@@ -138,383 +212,348 @@ tr:hover td{background:#FBF8F2;}
       <div class="filters">
         <select id="vPlat"><option value="">全部平台</option></select>
         <select id="vAcc"><option value="">全部账号</option></select>
+        <select id="vTag"><option value="">全部表现</option><option value="hit">只看爆款</option><option value="flop">只看扑街</option></select>
         <input type="text" id="vQ" placeholder="搜索标题…">
         <select id="vSize"><option value="50">每页 50</option><option value="100">每页 100</option><option value="200">每页 200</option></select>
         <button class="btn" id="vExport">导出 CSV</button>
         <span class="mut" id="vCount"></span>
       </div>
-      <table id="vidTbl"></table>
+      <div class="twrap"><table id="vidTbl"></table></div>
       <div class="pager" id="vPager"></div>
     </div>
   </section>
 
   <!-- ============ YouTube ============ -->
   <section id="tab-yt" hidden>
-    <div class="kpis" id="ytKpis" style="grid-template-columns:repeat(4,1fr)"></div>
+    <div class="kpis" id="ytKpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
     <div class="card"><h3>订阅走势</h3><div id="ytChart" style="height:320px"></div></div>
-    <div class="card"><h3>频道</h3><table id="ytTbl"></table></div>
+    <div class="card"><h3>频道</h3><div class="twrap"><table id="ytTbl"></table></div></div>
   </section>
 </main>
 
-<!-- 账号详情抽屉 -->
+<div class="dimmer" id="dimmer" onclick="closeDrawer()"></div>
 <div class="drawer" id="drawer">
-  <div class="dhead"><b id="drName">—</b><span class="tag" id="drPlat"></span><button class="x" onclick="closeDrawer()">✕</button></div>
+  <div class="dhead"><span id="drName">—</span><span class="tag" id="drPlat"></span><span id="drScore"></span><button class="x" onclick="closeDrawer()">✕</button></div>
   <div class="dbody" id="drBody"></div>
 </div>
 
 <script src="echarts.min.js"></script>
 <script>
-/* ================= 数据加载 ================= */
-let ACCOUNTS=[], SERIES={}, VIDEOS={}, YT=null, ALLVIDS=[];
-const PLAT_CN={"视频号":"视频号","抖音号":"抖音号","小红书":"小红书","快手号":"快手号","头条号":"头条号"};
+/* ================= 数据 ================= */
+let ACCOUNTS=[],SERIES={},VIDEOS={},YT=null,ALLVIDS=[],INS=null,HOT=null,BYKEY={};
 const PLAT_CLS={"抖音号":"dy","视频号":"sph","小红书":"xhs","快手号":"ks","头条号":"tt"};
-const state={from:"",to:"",tab:"overview",sortA:{k:"fans",d:-1},sortV:{k:"d",d:-1},page:0,pageSize:50,fPlat:"",fQ:"",vPlat:"",vAcc:"",vQ:""};
-
+const LV={red:"紧急",amber:"注意",green:"亮点",gray:"数据"};
+const state={from:"",to:"",tab:"check",al:"all",hotf:"all",sortA:{k:"score",d:1},sortV:{k:"d",d:-1},page:0,pageSize:50,
+  fPlat:"",fIp:"",fQ:"",cPlat:"",cIp:"",vPlat:"",vAcc:"",vTag:"",vQ:""};
 const $=s=>document.querySelector(s);
-const fmt=n=>{if(n==null)return"—";n=Math.round(n);if(Math.abs(n)>=1e8)return(n/1e8).toFixed(2)+"亿";if(Math.abs(n)>=1e4)return(n/1e4).toFixed(1).replace(/\.0$/,"")+"万";return n.toLocaleString();};
-const pct=x=>x==null?"—":(x*100).toFixed(1).replace(/\.0$/,"")+"%";
-const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const inRange=d=>d && state.from<=d && d<=state.to;
+const fmt=n=>{if(n==null||isNaN(n))return"—";n=Math.round(n);const a=Math.abs(n);if(a>=1e8)return(n/1e8).toFixed(2)+"亿";if(a>=1e4)return(n/1e4).toFixed(a>=1e5?0:1).replace(/\.0$/,"")+"万";return n.toLocaleString();};
+const sfmt=n=>n==null?"—":(n>0?"+":"")+fmt(n);
+const pct=(x,d)=>x==null?"—":(x*100).toFixed(d==null?1:d).replace(/\.0$/,"")+"%";
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clean=t=>String(t||"").replace(/#\S+/g,"").replace(/\s+/g," ").trim();
+function dayAdd(d,n){const t=new Date(d+"T12:00:00");t.setDate(t.getDate()+n);const p=x=>String(x).padStart(2,"0");return t.getFullYear()+"-"+p(t.getMonth()+1)+"-"+p(t.getDate());}
+function ddiff(a,b){return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);}
+const inRange=d=>d&&state.from<=d&&d<=state.to;
+const J=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json();});
 
 async function boot(){
-  const [acc,ser,yt]=await Promise.all([fetch("data/accounts.json").then(r=>r.json()),
-    fetch("data/series.json").then(r=>r.json()), fetch("data/yt.json").then(r=>r.json())]);
-  ACCOUNTS=acc; SERIES=ser; YT=yt;
-  const vs=await Promise.all(ACCOUNTS.map(a=>fetch("data/videos/"+encodeURIComponent(a.key)+".json").then(r=>r.json()).catch(()=>[])));
-  ACCOUNTS.forEach((a,i)=>{VIDEOS[a.key]=vs[i];(vs[i]||[]).forEach(v=>{ALLVIDS.push(Object.assign({},v,{acc:a.name,plat:a.platform,key:a.key}));});});
-  // 默认范围：数据最大日期前推 14 天
+  const [acc,ser,yt]=await Promise.all([J("data/accounts.json"),J("data/series.json"),J("data/yt.json").catch(()=>null)]);
+  ACCOUNTS=acc;SERIES=ser;YT=yt;
+  INS=await J("data/insights.json").catch(()=>null);
+  HOT=await J("data/hotlink.json").catch(()=>null);
+  ACCOUNTS.forEach(a=>BYKEY[a.key]=a);
+  const vs=await Promise.all(ACCOUNTS.map(a=>J("data/videos/"+encodeURIComponent(a.key)+".json").catch(()=>[])));
+  ACCOUNTS.forEach((a,i)=>{VIDEOS[a.key]=vs[i]||[];VIDEOS[a.key].forEach(v=>ALLVIDS.push(enrich(v,a)));});
   const days=ALLVIDS.map(v=>v.d).filter(Boolean).sort();
-  const maxD=days[days.length-1]||new Date().toISOString().slice(0,10);
-  const minD=days[0]||maxD;
-  state.maxD=maxD; state.minD=minD;
-  setRange(15);
-  $("#subline").textContent=`${ACCOUNTS.length} 账号 × ${new Set(ACCOUNTS.map(a=>a.platform)).size} 平台 + 海外 YouTube · 视频 ${ALLVIDS.length.toLocaleString()} 条 · 数据更新 ${maxD}`;
-  /* 表格统一包一层横向滚动容器：窄屏只滚表格，页面本身不横滚 */
-  document.querySelectorAll("table").forEach(t=>{
-    if(t.parentElement && t.parentElement.classList.contains("twrap")) return;
-    const w=document.createElement("div"); w.className="twrap";
-    t.parentNode.insertBefore(w,t); w.appendChild(t);
-  });
-  initUi();
-  renderAll();
+  state.maxD=days[days.length-1]||new Date().toISOString().slice(0,10);state.minD=days[0]||state.maxD;
+  setRange(30);
+  const nv=ALLVIDS.length;
+  $("#subline").textContent=`${ACCOUNTS.length} 个账号 · ${new Set(ACCOUNTS.map(a=>a.platform)).size} 个平台 · 视频 ${nv.toLocaleString()} 条 · 分析生成 ${INS?INS.generated_at:"—"}`;
+  initUi();renderAll();
+  const h=location.hash.slice(1);goTab(h&&document.querySelector(`#tabs .tab[data-tab="${h}"]`)?h:"check");
 }
+/* 每条视频：相对表现 + 是否成熟 + 抖音留存标签 */
+function enrich(v,a){
+  const ia=INS&&INS.accounts[a.key]||{};const o=Object.assign({},v,{acc:a.name,plat:a.platform,key:a.key,ip:a.ip});
+  const asof=ia.asof||"";o.mature=!!(asof&&v.d&&v.d<=dayAdd(asof,-((INS&&INS.rule.mature_days)||2)));
+  o.rel=(ia.base&&v.p!=null)?v.p/ia.base:null;
+  o.tags=vtags(o);return o;
+}
+function vtags(v){
+  const b=(INS&&INS.bench[v.plat])||{},m=v.m||{},t=[];
+  if(!v.m||!(v.p>=500))return t;
+  if(m["2s跳出"]!=null&&b.bounce2s&&m["2s跳出"]>b.bounce2s*1.15)t.push("开头流失");
+  if(m["5s完播"]!=null&&b.comp5s&&m["5s完播"]<b.comp5s*0.85)t.push("钩子弱");
+  if(m.完播率!=null&&b.comp&&m.完播率<b.comp*0.8)t.push("中段流失");
+  if(v.e!=null&&b.eng&&v.e/v.p<b.eng*0.7)t.push("互动弱");
+  if(m.增粉!=null&&b.fans_per_k&&m.增粉/v.p*1000<b.fans_per_k*0.6)t.push("转粉弱");
+  return t;
+}
+function relHTML(r){if(r==null)return'<span class="mut">—</span>';const c=r>=3?"hi":r<=1/3?"lo":"";return `<span class="rel ${c}">${r>=10?r.toFixed(0):r.toFixed(1)}×</span>`;}
+function tagsHTML(v){let s="";if(v.rel!=null&&v.mature){if(v.rel>=3)s+='<span class="vt r">爆款</span>';else if(v.rel<=1/3)s+='<span class="vt g">扑街</span>';}
+  if(!v.mature&&v.d)s+='<span class="vt" style="background:var(--graybg);color:var(--gray)">未成熟</span>';
+  return s+(v.tags||[]).map(t=>`<span class="vt">${t}</span>`).join("");}
+function avatarHTML(a){const t=((a.name||"?").replace(/[^一-龥A-Za-z0-9]/g,"").slice(0,1))||"?";return `<span class="ava">${a.avatar?`<img src="${esc(a.avatar)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span>${esc(t)}</span></span>`;}
+function nameHTML(a){return `<span class="nm">${avatarHTML(a)}<b title="${esc(a.name)}">${esc(a.name)}</b></span>`;}
+function platTag(p){return `<span class="tag ${PLAT_CLS[p]||""}">${esc((p||"").replace("号",""))}</span>`;}
+function scoreHTML(s){if(s==null)return'<span class="pill gray">无数据</span>';const c=s<60?"var(--red)":s<85?"var(--amb)":"var(--grn)";return `<span class="score"><b style="color:${c}">${s}</b><i style="--w:${s}%;--c:${c}"></i></span>`;}
+const lvOf=s=>s==null?"gray":s<60?"red":s<85?"amber":"green";
 
-/* ================= 范围 & UI ================= */
-function dayAdd(d,n){const t=new Date(d+"T12:00:00");t.setDate(t.getDate()+n);
-  const p=x=>String(x).padStart(2,"0");
-  return t.getFullYear()+"-"+p(t.getMonth()+1)+"-"+p(t.getDate());}
-function setRange(n){
-  const to=state.maxD; let from = n? dayAdd(to,-(n-1)) : state.minD;
-  if(from<state.minD) from=state.minD;
-  state.from=from;state.to=to;
-  $("#dFrom").value=from;$("#dTo").value=to;
-  document.querySelectorAll("#presets .btn").forEach(b=>b.classList.toggle("on",(+b.dataset.d)===n));
-}
+/* ================= UI ================= */
+function setRange(n){const to=state.maxD;let from=n?dayAdd(to,-(n-1)):state.minD;if(from<state.minD)from=state.minD;
+  state.from=from;state.to=to;$("#dFrom").value=from;$("#dTo").value=to;
+  document.querySelectorAll("#presets .btn").forEach(b=>b.classList.toggle("on",(+b.dataset.d)===n));}
+function goTab(t){state.tab=t;document.querySelectorAll("#tabs .tab").forEach(x=>x.classList.toggle("on",x.dataset.tab===t));
+  document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="tab-"+t);
+  $("#rangeBox").style.display=(t==="check"||t==="hot"||t==="yt")?"none":"flex";
+  history.replaceState(null,"","#"+t);if(t==="yt")drawYt();}
 function initUi(){
-  $("#dFrom").value=state.from;$("#dTo").value=state.to;
-  $("#dFrom").onchange=e=>{state.from=e.target.value;renderAll();};
-  $("#dTo").onchange=e=>{state.to=e.target.value;renderAll();};
+  $("#dFrom").onchange=e=>{state.from=e.target.value;document.querySelectorAll("#presets .btn").forEach(b=>b.classList.remove("on"));renderAll();};
+  $("#dTo").onchange=e=>{state.to=e.target.value;document.querySelectorAll("#presets .btn").forEach(b=>b.classList.remove("on"));renderAll();};
   document.querySelectorAll("#presets .btn").forEach(b=>b.onclick=()=>{setRange(+b.dataset.d);renderAll();});
-  document.querySelectorAll("#tabs .tab").forEach(t=>t.onclick=()=>{
-    state.tab=t.dataset.tab;
-    document.querySelectorAll("#tabs .tab").forEach(x=>x.classList.toggle("on",x===t));
-    document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="tab-"+state.tab);
-    if(state.tab==="overview") drawOverviewChart(); if(state.tab==="yt") drawYtChart();
-  });
-  const plats=[...new Set(ACCOUNTS.map(a=>a.platform))];
-  plats.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;$("#fPlat").appendChild(o);
-    const o2=o.cloneNode(true);$("#vPlat").appendChild(o2);});
-  ACCOUNTS.slice().sort((a,b)=>a.name.localeCompare(b.name,"zh")).forEach(a=>{
-    const o=document.createElement("option");o.value=a.key;o.textContent=`${a.name}（${a.platform}）`;$("#vAcc").appendChild(o);});
-  $("#fPlat").onchange=e=>{state.fPlat=e.target.value;renderAccounts();};
+  document.querySelectorAll("#tabs .tab").forEach(t=>t.onclick=()=>goTab(t.dataset.tab));
+  const plats=[...new Set(ACCOUNTS.map(a=>a.platform))],ips=[...new Set(ACCOUNTS.map(a=>a.ip))].sort((a,b)=>a.localeCompare(b,"zh"));
+  ["#fPlat","#cPlat","#vPlat"].forEach(id=>plats.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;$(id).appendChild(o);}));
+  ["#fIp","#cIp"].forEach(id=>ips.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;$(id).appendChild(o);}));
+  ACCOUNTS.slice().sort((a,b)=>a.name.localeCompare(b.name,"zh")).forEach(a=>{const o=document.createElement("option");o.value=a.key;o.textContent=`${a.name}（${a.platform}）`;$("#vAcc").appendChild(o);});
+  $("#fPlat").onchange=e=>{state.fPlat=e.target.value;renderAccounts();};$("#fIp").onchange=e=>{state.fIp=e.target.value;renderAccounts();};
   $("#fQ").oninput=e=>{state.fQ=e.target.value.trim();renderAccounts();};
-  $("#vPlat").onchange=e=>{state.vPlat=e.target.value;state.page=0;renderVideos();};
-  $("#vAcc").onchange=e=>{state.vAcc=e.target.value;state.page=0;renderVideos();};
+  $("#cPlat").onchange=e=>{state.cPlat=e.target.value;renderContent();};$("#cIp").onchange=e=>{state.cIp=e.target.value;renderContent();};
+  $("#vPlat").onchange=e=>{state.vPlat=e.target.value;state.page=0;renderVideos();};$("#vAcc").onchange=e=>{state.vAcc=e.target.value;state.page=0;renderVideos();};
+  $("#vTag").onchange=e=>{state.vTag=e.target.value;state.page=0;renderVideos();};
   $("#vQ").oninput=e=>{state.vQ=e.target.value.trim();state.page=0;renderVideos();};
   $("#vSize").onchange=e=>{state.pageSize=+e.target.value;state.page=0;renderVideos();};
   $("#vExport").onclick=exportCsv;
+  document.querySelectorAll("#alFilter span").forEach(s=>s.onclick=()=>{state.al=s.dataset.l;document.querySelectorAll("#alFilter span").forEach(x=>x.classList.toggle("on",x===s));renderAlerts();});
+  document.querySelectorAll("#hotFilter span").forEach(s=>s.onclick=()=>{state.hotf=s.dataset.f;document.querySelectorAll("#hotFilter span").forEach(x=>x.classList.toggle("on",x===s));renderToday();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer();});
 }
-/* 排序头 */
-function thClick(which,k){const s=state[which];s.d=(s.k===k)?-s.d:(-1);s.k=k;if(which==="sortA")renderAccounts();else{state.page=0;renderVideos();}}
+function thClick(which,k){const s=state[which];s.d=(s.k===k)?-s.d:(k==="score"?1:-1);s.k=k;if(which==="sortA")renderAccounts();else{state.page=0;renderVideos();}}
+const arrow=(w,k)=>state[w].k===k?(state[w].d<0?" ↓":" ↑"):"";
 
-/* ================= 聚合 ================= */
-function winVideos(accKeys,lo,hi){const L=lo||state.from,H=hi||state.to;const ks=accKeys?new Set(accKeys):null;return ALLVIDS.filter(v=>v.d&&L<=v.d&&v.d<=H&&(!ks||ks.has(v.key)));}
-function diffDays(a,b){return Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/864e5)+1;}
-function chg(cur,prev){if(!prev)return"";const r=(cur-prev)/prev*100;const cls=r>=0?"up":"down";return `<span class="${cls}">${r>=0?"+":""}${r.toFixed(1)}%</span>`;}
-function aggBy(arr,fn){const o={};arr.forEach(v=>{const k=fn(v);o[k]=(o[k]||0)+1;});return o;}
-function sumPlay(vs){return vs.reduce((s,v)=>s+(v.p||0),0);}
-function sumEng(vs){return vs.reduce((s,v)=>s+(v.e||0),0);}
-
-/* ================= 总览 ================= */
-function fansDelta(a){
-  // 优先：视频号官方净增序列（fans_net）；其次：粉丝序列首尾差
-  const s=SERIES[a.key]||{}; const days=Object.keys(s).filter(d=>inRange(d)).sort();
-  if(!days.length) return null;
-  let net=0,hasNet=false;
-  days.forEach(d=>{if(s[d].fans_net!=null){net+=s[d].fans_net;hasNet=true;}});
-  if(hasNet) return {v:net,note:"官方净增"};
-  const f=days.map(d=>s[d].fans).filter(x=>x!=null);
-  if(f.length>=2) return {v:f[f.length-1]-f[0],note:"首尾差"};
-  return null;
-}
-function renderOverview(){
-  const vs=winVideos();
-  const pub=vs.length, play=sumPlay(vs), eng=sumEng(vs);
-  const len=diffDays(state.from,state.to);
-  const pTo=dayAdd(state.from,-1), pFrom=dayAdd(pTo,-(len-1));
-  const pvs=winVideos(null,pFrom,pTo);
-  const pPub=pvs.length, pPlay=sumPlay(pvs), pEng=sumEng(pvs);
+/* ================= 体检 ================= */
+function fans7(a){const ia=INS&&INS.accounts[a.key];return ia?ia.fans7:null;}
+function renderCheck(){
+  // 数据新鲜度
+  const fr=(INS&&INS.freshness)||[];
+  $("#fresh").innerHTML=fr.map(f=>`<span class="fchip ${f.status}" title="视频明细最新 ${f.video||"无"} · 粉丝最新 ${f.fans||"无"}">${esc(f.platform.replace("号",""))} ${f.video?f.video.slice(5):"无"}${f.video_lag>2?` · 落后${f.video_lag}天`:""}</span>`).join("");
+  $("#freshTbl").innerHTML=`<tr><th class="l">平台</th><th>账号数</th><th>视频明细最新</th><th>落后天数</th><th>粉丝最新</th><th class="l">状态</th></tr>`+
+    fr.map(f=>`<tr><td class="l">${platTag(f.platform)}</td><td>${f.accounts}</td><td>${f.video||"—"}</td><td>${f.video_lag==null?"—":f.video_lag}</td><td>${f.fans||"—"}</td>
+      <td class="l">${f.status==="ok"?'<span class="pill green">正常</span>':f.status==="warn"?'<span class="pill amber">偏旧</span> <span class="mut">本周导出后恢复</span>':f.status==="stale"?'<span class="pill red">过期</span>':'<span class="pill gray">无明细</span>'}</td></tr>`).join("");
+  // KPI（以数据最新日为准）
+  const D=state.maxD,w1=dayAdd(D,-6),w0=dayAdd(D,-13);
+  const pubNow=ALLVIDS.filter(v=>v.d>=w1&&v.d<=D).length,pubPrev=ALLVIDS.filter(v=>v.d>=w0&&v.d<w1).length;
+  const ia=INS?INS.accounts:{};
+  const active=ACCOUNTS.filter(a=>ia[a.key]&&ia[a.key].idle!=null&&ia[a.key].idle<=7).length;
+  const stopped=INS?INS.alerts.filter(x=>x.code==="stopped").length:0;
   const totalFans=ACCOUNTS.reduce((s,a)=>s+(a.fans||0),0);
-  let fanSum=0,fanCover=0;
-  ACCOUNTS.forEach(a=>{const d=fansDelta(a);if(d){fanSum+=d.v;fanCover++;}});
+  let fs=0,fc=0;ACCOUNTS.forEach(a=>{const f=fans7(a);if(f!=null){fs+=f;fc++;}});
+  const hits=ALLVIDS.filter(v=>v.d>=dayAdd(D,-29)&&v.mature&&v.rel>=3).length;
+  const nRed=INS?INS.alerts.filter(x=>x.level==="red").length:0,nAmb=INS?INS.alerts.filter(x=>x.level==="amber").length:0;
+  const chg=(a,b)=>b?`<span class="${a>=b?"up":"down"}">${a>=b?"+":""}${((a-b)/b*100).toFixed(0)}%</span>`:"";
   $("#kpis").innerHTML=[
-    ["v",ACCOUNTS.length,"矩阵账号","5 平台 + 海外"],
-    ["v",fmt(totalFans),"总粉丝","快照实测"],
-    ["v",pub.toLocaleString(),"窗口发布",`${state.from} 起 ${len} 天 ${chg(pub,pPub)}`],
-    ["v",fmt(play),"窗口播放",`较上期 ${chg(play,pPlay)||"—"}`],
-    ["v",fmt(eng),"窗口互动",`赞+评+转+藏 ${chg(eng,pEng)}`],
-    ["v",(fanSum>=0?"+":"")+fmt(fanSum),"窗口涨粉",`覆盖 ${fanCover}/${ACCOUNTS.length} 号`]
-  ].map(([cls,v,l,s])=>`<div class="kpi"><div class="${cls}">${v}</div><div class="l">${l}</div><div class="s">${s}</div></div>`).join("");
-  $("#chartRange").textContent=`${state.from} ~ ${state.to}`;
-  // 平台表
-  const plats={};ACCOUNTS.forEach(a=>{const p=plats[a.platform]||(plats[a.platform]={n:0,fans:0});p.n++;p.fans+=a.fans||0;});
-  Object.keys(plats).forEach(p=>{const pv=vs.filter(v=>v.plat===p);plats[p].pub=pv.length;plats[p].play=sumPlay(pv);plats[p].eng=sumEng(pv);});
-  const pt=Object.entries(plats).sort((a,b)=>b[1].fans-a[1].fans);
-  const tot={n:0,fans:0,pub:0,play:0,eng:0};
-  pt.forEach(([p,x])=>{tot.n+=x.n;tot.fans+=x.fans;tot.pub+=x.pub;tot.play+=x.play;tot.eng+=x.eng;});
-  const per=x=>x.pub?fmt(Math.round(x.play/x.pub)):"—";
-  $("#platTbl").innerHTML=`<tr><th class="l">平台</th><th>账号</th><th>粉丝</th><th>发布</th><th>播放</th><th>互动</th><th>条均</th></tr>`+
-    pt.map(([p,x])=>`<tr><td class="l"><span class="tag ${PLAT_CLS[p]||""}">${p}</span></td><td>${x.n}</td><td>${fmt(x.fans)}</td><td>${x.pub}</td><td>${fmt(x.play)}</td><td>${fmt(x.eng)}</td><td>${per(x)}</td></tr>`).join("")+
-    `<tr class="tot"><td class="l"><b>合计</b></td><td>${tot.n}</td><td>${fmt(tot.fans)}</td><td>${tot.pub}</td><td>${fmt(tot.play)}</td><td>${fmt(tot.eng)}</td><td>${per(tot)}</td></tr>`;
-  if(YT&&YT.channels){const ys=YT.channels.reduce((s,c)=>s+(c.subs||0),0);const yv=YT.channels.reduce((s,c)=>s+(c.views||0),0);
-    $("#platTbl").innerHTML+=`<tr><td class="l mut" style="font-size:12.5px;white-space:normal" colspan="7">海外 YouTube：${YT.channels.length} 频道 · 订阅 ${fmt(ys)} · 累计播放 ${fmt(yv)}（独立口径，见「海外」页）</td></tr>`;}
-  // 矩阵
-  const ips={};ACCOUNTS.forEach(a=>{const ip=ips[a.ip]||(ips[a.ip]={});ip[a.platform]=ip[a.platform]||{n:0,pub:0,fans:0};ip[a.platform].n++;ip[a.platform].fans+=a.fans||0;});
-  Object.keys(ips).forEach(ip=>Object.keys(ips[ip]).forEach(p=>{ips[ip][p].pub=vs.filter(v=>v.plat===p&&ACCOUNTS.some(a=>a.ip===ip&&a.platform===p&&a.key===v.key)).length;}));
-  const porder=[...new Set(ACCOUNTS.map(a=>a.platform))];
-  const ipRows=Object.entries(ips).map(([ip,row])=>{const fans=Object.values(row).reduce((s,x)=>s+x.fans,0);
-    const cells=porder.map(p=>{const x=row[p];if(!x)return`<td class="mut2" style="color:#ddd">·</td>`;
-      return x.pub?`<td class="up">${x.pub}</td>`:`<td class="mut" style="color:#bbb">○</td>`;}).join("");
-    return `<tr><td class="l"><b>${esc(ip)}</b></td>${cells}<td>${fmt(fans)}</td></tr>`;}).sort((a,b)=>0);
-  const colTot={};porder.forEach(p=>colTot[p]=0);
-  Object.values(ips).forEach(row=>Object.entries(row).forEach(([p,x])=>{colTot[p]+=x.pub||0;}));
-  const grandFans=ACCOUNTS.reduce((s,a)=>s+(a.fans||0),0);
-  $("#matrixTbl").innerHTML=`<tr><th class="l">IP</th>${porder.map(p=>`<th>${p}</th>`).join("")}<th>粉丝合计</th></tr>`+ipRows.join("")+
-    `<tr class="tot"><td class="l"><b>合计</b></td>${porder.map(p=>`<td>${colTot[p]||"—"}</td>`).join("")}<td>${fmt(grandFans)}</td></tr>`;
-  drawOverviewChart();
+    [`${active}<span class="mut" style="font-size:16px"> / ${ACCOUNTS.length}</span>`,"近 7 天在更的账号",stopped?`<span class="up">${stopped} 个号已停更</span>`:"无停更"],
+    [fmt(totalFans),"总粉丝",`近 7 天 ${sfmt(fs)}（${fc} 个号有数据）`],
+    [pubNow,"近 7 天发布",`上周 ${pubPrev} 条 ${chg(pubNow,pubPrev)}`],
+    [hits,"近 30 天爆款","播放 ≥ 自身基准 3 倍"],
+    [`<span style="color:var(--red)">${nRed}</span> <span class="mut" style="font-size:16px">紧急</span> <span style="color:var(--amb)">${nAmb}</span> <span class="mut" style="font-size:16px">注意</span>`,"待处理问题","见下方清单"]
+  ].map(([v,l,s])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div><div class="s">${s}</div></div>`).join("");
+  const n=nRed;const b=$("#nAlert");b.hidden=!n;b.textContent=n;
+  renderAlerts();renderMatrix();renderGoods();
 }
-let ovChart=null;
-function drawOverviewChart(){
-  if(!window.echarts) return;
-  const vs=winVideos(); const byDay={};
-  let d=state.from; const end=state.to; let guard=0;
-  while(d<=end&&guard++<4000){byDay[d]={pub:0,play:0};d=dayAdd(d,1);}
-  vs.forEach(v=>{if(byDay[v.d]){byDay[v.d].pub++;byDay[v.d].play+=v.p||0;}});
-  const days=Object.keys(byDay);
-  if(!ovChart){ovChart=echarts.init($("#ovChart"));}
-  ovChart.setOption({
-    tooltip:{trigger:"axis"},
-    legend:{data:["发布条数","播放量"],right:10,textStyle:{color:"#5B564D"}},
-    grid:{left:50,right:56,top:40,bottom:30},
-    xAxis:{type:"category",data:days.map(x=>x.slice(5)),axisLabel:{color:"#948C7E",interval:Math.max(0,Math.floor(days.length/12))},axisLine:{lineStyle:{color:"#EDE7DA"}}},
-    yAxis:[{type:"value",name:"条",minInterval:1,axisLabel:{color:"#948C7E"},splitLine:{lineStyle:{color:"#F3EEE3"}}},
-           {type:"value",name:"播放",axisLabel:{color:"#948C7E",formatter:v=>fmt(v)},splitLine:{show:false}}],
-    series:[{name:"发布条数",type:"bar",data:days.map(x=>byDay[x].pub),itemStyle:{color:"#C9A96E",borderRadius:[3,3,0,0]},barMaxWidth:26},
-            {name:"播放量",type:"line",yAxisIndex:1,data:days.map(x=>byDay[x].play),smooth:true,itemStyle:{color:"#D6392F"},lineStyle:{width:2.4},symbolSize:5}]
-  },true);
-  ovChart.resize();
+function renderAlerts(){
+  // 一个号一张卡：最严重的问题定颜色，所有问题列出，建议取最严重那条
+  const g={};((INS&&INS.alerts)||[]).filter(x=>x.level!=="green").forEach(x=>{(g[x.key]=g[x.key]||[]).push(x);});
+  let cards=Object.values(g).map(L=>({L,lv:L.some(x=>x.level==="red")?"red":"amber",fans:L[0].fans||0}));
+  if(state.al!=="all")cards=cards.filter(c=>c.lv===state.al);
+  cards.sort((a,b)=>(a.lv===b.lv?0:a.lv==="red"?-1:1)||b.fans-a.fans);
+  const nIss=cards.reduce((s,c)=>s+c.L.length,0),LIM=12,show=state.alAll?cards:cards.slice(0,LIM);
+  $("#alCount").textContent=`${cards.length} 个号 · ${nIss} 个问题 · 先紧急后注意，同级按粉丝量`;
+  $("#alerts").innerHTML=show.map(({L,lv})=>{const x=L[0],top=L.find(i=>i.level==="red")||L[0];return `<div class="al ${lv}" onclick="openDrawer('${esc(x.key)}')">
+    <div class="h"><span class="pill ${lv}">${LV[lv]}</span>${platTag(x.platform)}<b>${esc(x.name)}</b><span class="mut" style="margin-left:auto;font-size:12px">${fmt(x.fans)} 粉</span></div>
+    ${L.map(i=>`<div class="t">${i.level==="red"?"● ":"○ "}${esc(i.text)}</div>`).join("")}<div class="a">${esc(top.advice)}</div></div>`;}).join("")||'<div class="nodata">没有需要处理的问题</div>';
+  const mb=$("#alMore");mb.hidden=cards.length<=LIM;mb.textContent=state.alAll?"收起":`展开其余 ${cards.length-LIM} 个号`;
+  mb.onclick=()=>{state.alAll=!state.alAll;renderAlerts();};
+}
+function renderMatrix(){
+  const ia=INS?INS.accounts:{};const porder=["抖音号","视频号","小红书","快手号","头条号"].filter(p=>ACCOUNTS.some(a=>a.platform===p));
+  const ips={};ACCOUNTS.forEach(a=>{(ips[a.ip]=ips[a.ip]||{})[a.platform]=(ips[a.ip][a.platform]||[]).concat(a);});
+  const ipFans=ip=>Object.values(ips[ip]).flat().reduce((s,a)=>s+(a.fans||0),0);
+  const rows=Object.keys(ips).sort((x,y)=>ipFans(y)-ipFans(x));
+  $("#mxTbl").innerHTML=`<tr><th class="l">IP</th>${porder.map(p=>`<th>${p==="视频号"?p:p.replace("号","")}</th>`).join("")}<th>粉丝</th></tr>`+rows.map(ip=>`<tr><td class="l"><b>${esc(ip)}</b></td>${porder.map(p=>{
+      const L=ips[ip][p];if(!L)return'<td><span class="empty">·</span></td>';
+      return `<td>${L.map(a=>{const x=ia[a.key]||{};const lv=lvOf(x.score);return `<span class="cell ${lv}" title="${esc(a.name)}" onclick="openDrawer('${esc(a.key)}')"><b>${x.score==null?"—":x.score}</b><small>${x.idle==null?"无明细":x.idle===0?"今天发":x.idle+"天未发"}${L.length>1?" · "+esc(a.name.slice(0,4)):""}</small></span>`;}).join(" ")}</td>`;}).join("")}<td>${fmt(ipFans(ip))}</td></tr>`).join("");
+}
+function renderGoods(){
+  const g=((INS&&INS.alerts)||[]).filter(x=>x.level==="green");
+  $("#goods").innerHTML=g.length?`<table>${g.map(x=>`<tr class="click" onclick="openDrawer('${esc(x.key)}')"><td class="l">${platTag(x.platform)} <b>${esc(x.name)}</b><div style="white-space:normal;color:var(--ink2);font-size:12.5px;margin-top:2px">${esc(x.text)}</div></td></tr>`).join("")}</table>`:'<div class="nodata">近 14 天暂无</div>';
 }
 
-/* ================= 账号表 ================= */
-function avatarHTML(a,size){const t=((a.name||"?").replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g,"").slice(0,1))||"?";return `<span class="ava s${size||32}">${a.avatar?`<img src="${esc(a.avatar)}" loading="lazy" onerror="this.remove()">`:""}<span>${esc(t)}</span></span>`;}
-function sparkline(key){
-  const s=SERIES[key]||{};
-  const days=Object.keys(s).filter(d=>s[d].fans!=null&&d<=state.to).sort().slice(-30);
-  if(days.length<2)return "";
-  const vals=days.map(d=>s[d].fans);
-  const min=Math.min(...vals),max=Math.max(...vals),w=104,h=30,pad=3;
-  const pts=vals.map((v,i)=>[pad+i*(w-2*pad)/(vals.length-1), h-pad-((v-min)/((max-min)||1))*(h-2*pad)]);
-  const path=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
-  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="#C9A96E" stroke-width="1.8"/></svg>`;
-}
-function renderCards(byKey,rows){
-  const el=$("#accCards");
-  const cardRows=(rows||[]).slice().sort((a,b)=>(b.fans||0)-(a.fans||0));
-  el.innerHTML=cardRows.map(a=>{
-    const vv=(byKey[a.key]||[]);
-    const pub=vv.length, play=sumPlay(vv);
-    const fd=fansDelta(a);
-    const dTxt=fd?(fd.v>=0?`<span class="up">↑ ${fmt(fd.v)}</span>`:`<span class="down">↓ ${fmt(-fd.v)}</span>`)+` <span class="mut">${fd.note}</span>`:'<span class="mut">涨粉 —</span>';
-    return `<div class="acard" onclick="openDrawer('${a.key}')">
-      ${a.link?`<a class="lk" href="${esc(a.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="打开主页">↗</a>`:""}
-      <div class="top">${avatarHTML(a,44)}
-        <div style="min-width:0"><div class="nm">${esc(a.name)}</div>
-        <div class="sub">${esc(a.ip)} · ${a.platform}</div></div></div>
-      <div class="nums">
-        <div class="fans"><div><span class="lbl">粉丝</span><b>${fmt(a.fans)}</b></div>
-          <div class="d">${dTxt}</div></div>
-        ${sparkline(a.key)}
-      </div>
-      <div class="sub" style="margin-top:6px">窗口发布 ${pub} · 播放 ${fmt(play)}</div>
-    </div>`;}).join("")||'<div class="nodata">无匹配账号</div>';
-}
+/* ================= 账号 ================= */
 function renderAccounts(){
-  const vs=winVideos();
-  const byKey={};vs.forEach(v=>{(byKey[v.key]=byKey[v.key]||[]).push(v);});
-  let rows=ACCOUNTS.filter(a=>(!state.fPlat||a.platform===state.fPlat)&&
-    (!state.fQ||(a.name+a.ip).toLowerCase().includes(state.fQ.toLowerCase())));
-  const metric=a=>{const vv=byKey[a.key]||[];return{pub:vv.length,play:sumPlay(vv),eng:sumEng(vv),fans:a.fans||0,latest:a.latest||""};};
-  const s=state.sortA;
-  rows.sort((a,b)=>{const A=metric(a),B=metric(b);let x,y;
-    if(s.k==="name"){x=a.name;y=b.name;return s.d*(x<y?-1:1);}
-    x=(A[s.k]??A.fans);y=(B[s.k]??B.fans);return s.d*(x-y);});
-  $("#accCount").textContent=`共 ${rows.length} 个账号`;
-  const arrow=k=>state.sortA.k===k?(state.sortA.d<0?" ↓":" ↑"):"";
-  $("#accTbl").innerHTML=`<tr>
-    <th class="l" onclick="thClick('sortA','name')">账号${arrow("name")}</th><th>平台</th><th>IP</th>
-    <th onclick="thClick('sortA','fans')">粉丝${arrow("fans")}</th>
-    <th onclick="thClick('sortA','pub')">窗口发布${arrow("pub")}</th>
-    <th onclick="thClick('sortA','play')">窗口播放${arrow("play")}</th>
-    <th onclick="thClick('sortA','eng')">窗口互动${arrow("eng")}</th>
-    <th>最近更新</th></tr>`+
-    rows.map(a=>{const m=metric(a);return `<tr style="cursor:pointer" onclick="openDrawer('${a.key}')">
-      <td class="l"><span class="namecell">${avatarHTML(a,28)}<b>${esc(a.name)}</b></span></td><td><span class="tag ${PLAT_CLS[a.platform]||""}">${a.platform}</span></td>
-      <td class="mut">${esc(a.ip)}</td><td>${fmt(a.fans)}</td><td>${m.pub}</td><td>${fmt(m.play)}</td><td>${fmt(m.eng)}</td>
-      <td class="mut">${m.latest||"—"}</td></tr>`;}).join("");
-  renderCards(byKey,rows);
+  const ia=INS?INS.accounts:{};
+  let rows=ACCOUNTS.filter(a=>(!state.fPlat||a.platform===state.fPlat)&&(!state.fIp||a.ip===state.fIp)&&(!state.fQ||(a.name+a.ip).toLowerCase().includes(state.fQ.toLowerCase())));
+  const win=k=>ALLVIDS.filter(v=>v.key===k&&inRange(v.d));
+  const M=a=>{const x=ia[a.key]||{},vs=win(a.key);return{score:x.score==null?999:x.score,fans:a.fans||0,f7:x.fans7==null?-1e12:x.fans7,pub:vs.length,base:x.base||0,trend:x.trend==null?-1:x.trend,idle:x.idle==null?-1:x.idle,hit:x.hit||0};};
+  const s=state.sortA;rows.sort((a,b)=>{if(s.k==="name")return s.d*a.name.localeCompare(b.name,"zh");return s.d*(M(a)[s.k]-M(b)[s.k]);});
+  $("#accCount").textContent=`共 ${rows.length} 个账号 · 「区间发布」随右上角统计区间变化`;
+  const th=(k,l,cls)=>`<th class="s ${cls||""}" onclick="thClick('sortA','${k}')">${l}${arrow("sortA",k)}</th>`;
+  $("#accTbl").innerHTML=`<thead><tr>${th("name","账号","l")}<th>平台</th><th class="l">IP</th>${th("score","健康分")}${th("fans","粉丝")}${th("f7","近7天涨粉")}${th("idle","距上次发布")}<th>平时节奏</th>${th("pub","区间发布")}${th("base","自身基准播放")}${th("trend","近期趋势")}${th("hit","近30条爆款/扑街")}<th class="l">主要问题</th></tr></thead><tbody>`+
+    rows.map(a=>{const x=ia[a.key]||{},vs=win(a.key);const top=(x.issues||[]).find(i=>i.level==="red")||(x.issues||[]).find(i=>i.level==="amber")||(x.issues||[]).find(i=>i.level==="gray");
+      const tr=x.trend;const trS=tr==null?'<span class="mut">—</span>':`<span class="${tr>=1?"up":"down"}">${tr>=1?"↑":"↓"} ${Math.round(tr*100)}%</span>`;
+      const idle=x.idle==null?"—":(x.idle===0?"当天":x.idle+" 天");const idleC=(x.issues||[]).some(i=>i.code==="stopped")?"up":(x.issues||[]).some(i=>i.code==="slow")?"":"mut";
+      return `<tr class="click" onclick="openDrawer('${esc(a.key)}')"><td class="l">${nameHTML(a)}</td><td>${platTag(a.platform)}</td><td class="l mut">${esc(a.ip)}</td>
+      <td>${scoreHTML(x.score)}</td><td>${fmt(a.fans)}</td><td>${x.fans7==null?'<span class="mut">—</span>':`<span class="${x.fans7>=0?"up":"down"}">${sfmt(x.fans7)}</span>`}</td>
+      <td class="${idleC}">${idle}</td><td class="mut">${x.gap?`${x.gap} 天一更`:"—"}</td><td>${vs.length}</td><td>${fmt(x.base)}</td><td>${trS}</td>
+      <td>${x.nmat?`<span class="up">${x.hit}</span> / <span class="down">${x.flop}</span>`:'<span class="mut">—</span>'}</td>
+      <td class="l" style="max-width:300px;overflow:hidden;text-overflow:ellipsis">${top?`<span class="pill ${top.level}">${LV[top.level]}</span> ${esc(top.text)}`:'<span class="pill green">正常</span>'}</td></tr>`;}).join("")+"</tbody>";
+}
+
+/* ================= 内容 ================= */
+function cv(){return ALLVIDS.filter(v=>inRange(v.d)&&v.mature&&v.rel!=null&&(!state.cPlat||v.plat===state.cPlat)&&(!state.cIp||v.ip===state.cIp));}
+function vrow(v,showTags){return `<tr class="click" onclick="openDrawer('${esc(v.key)}')"><td class="l"><span class="ttl" title="${esc(v.t)}">${esc(clean(v.t).slice(0,30)||"（无标题）")}</span>${showTags?tagsHTML(v):""}</td>
+  <td class="l">${platTag(v.plat)} <span class="mut">${esc(v.acc.slice(0,8))}</span></td><td class="mut">${(v.d||"").slice(5)}</td><td>${fmt(v.p)}</td><td>${relHTML(v.rel)}</td></tr>`;}
+function renderContent(){
+  const vs=cv();$("#cCount").textContent=`区间内已成熟视频 ${vs.length} 条`;
+  const hd=`<tr><th class="l">标题</th><th class="l">账号</th><th>日期</th><th>播放</th><th>相对表现</th></tr>`;
+  const top=vs.slice().sort((a,b)=>b.rel-a.rel).slice(0,15),flop=vs.filter(v=>v.p>0).sort((a,b)=>a.rel-b.rel).slice(0,15);
+  $("#topTbl").innerHTML=hd+(top.map(v=>vrow(v,false)).join("")||`<tr><td colspan="5" class="nodata">区间内无数据</td></tr>`);
+  $("#flopTbl").innerHTML=hd+(flop.map(v=>vrow(v,true)).join("")||`<tr><td colspan="5" class="nodata">区间内无数据</td></tr>`);
+  const C=(INS&&INS.content)||{cats:[],ip_cat:[],style:{}};
+  const mx=Math.max(1,...C.cats.map(c=>c.med||0));
+  $("#catTbl").innerHTML=`<tr><th class="l">选题</th><th>样本</th><th style="width:40%">相对表现中位数</th><th>爆款率</th><th>扑街率</th></tr>`+C.cats.map(c=>`<tr><td class="l"><b>${esc(c.k)}</b></td><td class="mut">${c.n}</td>
+    <td><span class="barw"><span class="bar" style="width:${Math.round((c.med||0)/mx*120)}px;background:${c.med>=1.15?"var(--red)":c.med<0.9?"var(--grn)":"var(--gold)"}"></span><b>${(c.med||0).toFixed(2)}</b></span></td><td>${pct(c.hit,0)}</td><td>${pct(c.flop,0)}</td></tr>`).join("");
+  const cats=C.cats.map(c=>c.k),ipL=[...new Set(C.ip_cat.map(r=>r.ip))].filter(x=>x&&x!=="未分组");
+  const get=(ip,c)=>C.ip_cat.find(r=>r.ip===ip&&r.cat===c);
+  const col=m=>m==null?"":m>=1.5?"background:#F7D3CF;color:#A3261D":m>=1.15?"background:var(--redbg);color:var(--red)":m<=0.67?"background:#D3EEDD;color:#147344":m<0.9?"background:var(--grnbg);color:var(--grn)":"background:#F7F3EA";
+  $("#ipcatTbl").innerHTML=`<tr><th class="l">IP</th>${cats.map(c=>`<th>${esc(c).replace(/^(..)(..)$/,"$1<br>$2")}</th>`).join("")}</tr>`+ipL.map(ip=>`<tr><td class="l"><b>${esc(ip)}</b></td>${cats.map(c=>{const r=get(ip,c);return r?`<td style="${col(r.med)}" title="${r.n} 条">${r.med.toFixed(1)}</td>`:'<td class="empty">·</td>';}).join("")}</tr>`).join("");
+  // 抖音留存问题分布
+  const dyv=vs.filter(v=>v.plat==="抖音号"&&v.m&&v.p>=500);const T=["开头流失","钩子弱","中段流失","互动弱","转粉弱"];
+  const byAcc={};dyv.forEach(v=>{(byAcc[v.key]=byAcc[v.key]||[]).push(v);});
+  const share=(L,t)=>L.length?L.filter(v=>v.tags.includes(t)).length/L.length:null;
+  const shc=x=>x==null?"":x>=0.5?"color:var(--red);font-weight:700":x>=0.3?"color:var(--amb);font-weight:700":"color:var(--mut)";
+  $("#funTbl").innerHTML=`<tr><th class="l">账号</th><th>样本</th>${T.map(t=>`<th>${t}</th>`).join("")}</tr>`+
+    `<tr style="background:#FBF7EF"><td class="l"><b>抖音全部</b></td><td>${dyv.length}</td>${T.map(t=>{const x=share(dyv,t);return `<td style="${shc(x)}">${pct(x,0)}</td>`;}).join("")}</tr>`+
+    Object.entries(byAcc).sort((a,b)=>b[1].length-a[1].length).map(([k,L])=>`<tr class="click" onclick="openDrawer('${esc(k)}')"><td class="l">${esc(BYKEY[k].name)}</td><td class="mut">${L.length}</td>${T.map(t=>{const x=share(L,t);return `<td style="${shc(x)}">${pct(x,0)}</td>`;}).join("")}</tr>`).join("");
+  const st=C.style||{};const rowsS=[["句式",st.question],["数字",st.number],["长度",st.length]];
+  $("#styleTbl").innerHTML=`<tr><th class="l">维度</th><th class="l">写法</th><th>样本</th><th>相对表现中位数</th><th>爆款率</th></tr>`+rowsS.map(([n,L])=>(L||[]).map((r,i)=>`<tr><td class="l mut">${i?"":n}</td><td class="l"><b>${esc(r.k)}</b></td><td class="mut">${r.n}</td><td>${(r.med||0).toFixed(2)}</td><td>${pct(r.hit,0)}</td></tr>`).join("")).join("");
+}
+
+/* ================= 热点联动 ================= */
+function renderHot(){
+  if(!HOT){$("#tab-hot").innerHTML='<div class="nodata">暂无热榜数据（hotlink.json 未生成）</div>';return;}
+  const all=(HOT.effect||[]).find(e=>e.platform==="全部");const gap=(HOT.today||[]).filter(t=>!t.n_cov).length;
+  $("#hotKpis").innerHTML=[[HOT.n_matched,"近 30 天跟热点的视频",`热榜数据 ${HOT.hot_days[0].slice(5)} 起`],
+    [all?all.hot_med.toFixed(2)+"×":"—","跟热点视频的相对表现",all?`不跟的 ${all.plain_med.toFixed(2)}× · 样本 ${all.hot_n}`:"样本不足"],
+    [`${(HOT.today||[]).length-gap}<span class="mut" style="font-size:16px"> / ${(HOT.today||[]).length}</span>`,`${HOT.latest.slice(5)} 热点已跟进`,"前一天起有同题视频即算"],
+    [(HOT.today||[]).filter(t=>t.ai).length,"其中 AI 推荐选题","来自热榜站「今日选题」"]]
+    .map(([v,l,s])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div><div class="s">${s}</div></div>`).join("");
+  const lagV=ddiff(state.maxD,HOT.latest);
+  $("#hotHint").innerHTML=(lagV>1?`<div class="note" style="margin:0 0 8px"><b>注意：</b>视频明细只更新到 ${state.maxD}（比热榜晚 ${lagV} 天），所以今天的「已跟进」暂时看不到，下表主要用来<b>找选题和适合的 IP</b>。Hermes 每周导出后会自动补上。</div>`:"")+`${HOT.latest} 财经热点前 25（按热榜综合分），对照全矩阵前一天起发布的视频。<b>适合的 IP</b> = 该选题类别下历史相对表现最好的 IP。视频明细若未更新到今天，「已跟进」会偏少。<a href="https://umamor.github.io/finance-monitor/hot/" target="_blank" rel="noopener">打开热榜站 ↗</a>`;
+  renderToday();
+  const M=HOT.matched||[];
+  $("#matchTbl").innerHTML=`<tr><th class="l">视频</th><th class="l">对应热点</th><th>日期</th><th>相对表现</th></tr>`+M.slice(0,60).map(m=>`<tr class="click" onclick="openDrawer('${esc(m.key)}')"><td class="l">${platTag(m.platform)} <span class="mut">${esc(m.name.slice(0,6))}</span><br><span class="ttl" style="max-width:300px" title="${esc(m.t)}">${esc(clean(m.t).slice(0,28))}</span></td>
+    <td class="l" style="white-space:normal;max-width:240px">${esc(m.topic)}<div class="mut" style="font-size:12px">${m.lag?"晚一天跟进":"当天跟进"} · ${m.nplat} 平台</div></td><td class="mut">${m.d.slice(5)}</td><td>${m.mature?relHTML(m.rel):'<span class="mut">未成熟</span>'}</td></tr>`).join("")||'<tr><td class="nodata" colspan="4">近 30 天没有匹配到</td></tr>';
+  const E=HOT.effect||[];
+  $("#effHint").innerHTML=`同一个号里，跟了热点的视频 vs 没跟的，相对表现中位数之比（「倍数」&gt;1 = 跟热点更好）。当前样本只有 ${all?all.hot_n:0} 条，<b>只看方向，别下结论</b>；热榜站的回测（42 组）显示：只有 2 个平台在热的「早期话题」效果最好，5 个平台以上的大热点反而偏差。`;
+  $("#effTbl").innerHTML=`<tr><th class="l">平台</th><th>跟热点</th><th>不跟</th><th>倍数</th><th>当天跟</th><th>晚一天</th></tr>`+E.map(e=>`<tr><td class="l"><b>${esc(e.platform)}</b></td><td>${e.hot_med.toFixed(2)}× <span class="mut">(${e.hot_n})</span></td><td>${e.plain_med.toFixed(2)}× <span class="mut">(${e.plain_n})</span></td>
+    <td><b class="${e.lift>=1?"up":"down"}">${e.lift==null?"—":e.lift.toFixed(2)}</b></td><td>${e.same_day?e.same_day.toFixed(2)+"×":"—"}</td><td>${e.next_day?e.next_day.toFixed(2)+"×":"—"}</td></tr>`).join("");
+}
+function renderToday(){
+  let T=(HOT&&HOT.today)||[];if(state.hotf==="gap")T=T.filter(t=>!t.n_cov);if(state.hotf==="ai")T=T.filter(t=>t.ai);
+  $("#todayTbl").innerHTML=`<tr><th class="l">热点</th><th>综合分</th><th>平台数</th><th class="l">我们的跟进</th><th class="l">适合的 IP（历史表现）</th></tr>`+T.map(t=>`<tr>
+    <td class="l" style="white-space:normal;max-width:330px">${t.url?`<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>`:esc(t.title)} <span class="tag">${esc(t.cat)}</span>${t.ai?` <span class="pill blue" title="${esc(t.ai.angle||"")}">AI 推荐 ${t.ai.total||""}分 · ${esc(t.ai.format||"")}</span>`:""}</td>
+    <td>${t.score}</td><td title="${esc(Object.entries(t.plats||{}).map(([k,v])=>k+" #"+v).join("、"))}">${t.nplat}${t.nplat>=5?' <span class="vt">扎堆</span>':t.nplat===2?' <span class="vt g">甜区</span>':""}</td>
+    <td class="l" style="white-space:normal;max-width:280px">${t.n_cov?t.covered.map(c=>`${platTag(c.platform)} ${esc(c.name.slice(0,6))}`).join(" ")+(t.n_cov>4?` 等 ${t.n_cov} 条`:""):'<span class="pill red">还没人做</span>'}</td>
+    <td class="l">${(t.fit||[]).length?t.fit.map(f=>`<b>${esc(f.ip)}</b> <span class="mut">${f.med.toFixed(1)}×</span>`).join("　"):'<span class="mut">非核心财经类，按账号定位自行判断</span>'}</td></tr>`).join("")||'<tr><td colspan="5" class="nodata">无</td></tr>';
 }
 
 /* ================= 视频库 ================= */
-function filteredVids(){
-  return ALLVIDS.filter(v=>inRange(v.d)&&(!state.vPlat||v.plat===state.vPlat)&&(!state.vAcc||v.key===state.vAcc)
-    &&(!state.vQ||(v.t||"").toLowerCase().includes(state.vQ.toLowerCase())));
-}
+function filteredVids(){return ALLVIDS.filter(v=>inRange(v.d)&&(!state.vPlat||v.plat===state.vPlat)&&(!state.vAcc||v.key===state.vAcc)
+  &&(!state.vTag||(state.vTag==="hit"?(v.mature&&v.rel>=3):(v.mature&&v.rel!=null&&v.rel<=1/3)))&&(!state.vQ||(v.t||"").toLowerCase().includes(state.vQ.toLowerCase())));}
 function renderVideos(){
-  const vs=filteredVids();
-  const s=state.sortV;
-  vs.sort((a,b)=>{let x=a[s.k],y=b[s.k];
-    if(s.k==="t"){x=x||"";y=y||"";return s.d*(x<y?-1:1);}
-    if(s.k==="d"){return s.d*((x||"")<(y||"")?-1:1);}
-    x=x==null?-1:x;y=y==null?-1:y;return s.d*(x-y);});
-  const total=vs.length,pages=Math.max(1,Math.ceil(total/state.pageSize));
-  state.page=Math.min(state.page,pages-1);
+  const vs=filteredVids(),s=state.sortV;
+  vs.sort((a,b)=>{let x=a[s.k],y=b[s.k];if(s.k==="t"||s.k==="d"){x=x||"";y=y||"";return s.d*(x<y?-1:x>y?1:0);}x=x==null?-1:x;y=y==null?-1:y;return s.d*(x-y);});
+  const total=vs.length,pages=Math.max(1,Math.ceil(total/state.pageSize));state.page=Math.min(state.page,pages-1);
   const page=vs.slice(state.page*state.pageSize,(state.page+1)*state.pageSize);
   $("#vCount").textContent=`已筛选 ${total.toLocaleString()} / 全部 ${ALLVIDS.length.toLocaleString()} 条`;
-  const arrow=k=>state.sortV.k===k?(state.sortV.d<0?" ↓":" ↑"):"";
-  $("#vidTbl").innerHTML=`<tr>
-    <th class="l" onclick="thClick('sortV','t')">标题${arrow("t")}</th><th onclick="thClick('sortV','d')">日期${arrow("d")}</th>
-    <th>平台</th><th>账号</th>
-    <th onclick="thClick('sortV','p')">播放${arrow("p")}</th><th onclick="thClick('sortV','e')">互动${arrow("e")}</th>
-    <th>完播</th><th>5s完播</th><th>2s跳出</th><th>封面点击</th><th>均看(s)</th><th>涨粉</th></tr>`+
-    page.map(v=>{const m=v.m||{};return `<tr>
-      <td class="l" style="max-width:420px;overflow:hidden;text-overflow:ellipsis" title="${esc(v.t)}">${esc((v.t||"").slice(0,40))}</td>
-      <td class="mut">${v.d||""}</td><td><span class="tag ${PLAT_CLS[v.plat]||""}">${v.plat.replace("号","")}</span></td>
-      <td class="l" style="max-width:130px;overflow:hidden;text-overflow:ellipsis">${esc(v.acc)}</td>
-      <td>${fmt(v.p)}</td><td>${fmt(v.e)}</td>
-      <td>${m.完播率!=null?pct(m.完播率):"—"}</td><td>${m["5s完播"]!=null?pct(m["5s完播"]):"—"}</td>
-      <td>${m["2s跳出"]!=null?pct(m["2s跳出"]):"—"}</td><td>${(m["封面点击"]!=null&&v.plat==="小红书")?pct(m["封面点击"]):"—"}</td>
-      <td>${m.均时长!=null?Math.round(m.均时长):"—"}</td><td>${m.增粉!=null?(m.增粉>0?"+"+Math.round(m.增粉):Math.round(m.增粉)):"—"}</td>
-    </tr>`;}).join("");
-  $("#vPager").innerHTML=`<button class="btn" onclick="pageGo(-1)" ${state.page<=0?"disabled":""}>上一页</button>
-    <span>${total?state.page*state.pageSize+1:0}-${Math.min((state.page+1)*state.pageSize,total)} / ${total.toLocaleString()}</span>
-    <button class="btn" onclick="pageGo(1)" ${state.page>=pages-1?"disabled":""}>下一页</button>`;
+  const th=(k,l,c)=>`<th class="s ${c||""}" onclick="thClick('sortV','${k}')">${l}${arrow("sortV",k)}</th>`;
+  $("#vidTbl").innerHTML=`<tr>${th("t","标题","l")}${th("d","日期")}<th>平台</th><th class="l">账号</th>${th("p","播放")}${th("rel","相对表现")}${th("e","互动")}<th>2秒跳出</th><th>5秒完播</th><th>完播率</th><th>均看(秒)</th><th>涨粉</th><th class="l">诊断</th></tr>`+
+    page.map(v=>{const m=v.m||{};return `<tr><td class="l"><span class="ttl" title="${esc(v.t)}">${esc(clean(v.t).slice(0,36)||"（无标题）")}</span></td><td class="mut">${v.d||""}</td><td>${platTag(v.plat)}</td>
+    <td class="l"><a href="javascript:void 0" onclick="openDrawer('${esc(v.key)}')">${esc(v.acc.slice(0,9))}</a></td><td>${fmt(v.p)}</td><td>${v.mature?relHTML(v.rel):'<span class="mut">未成熟</span>'}</td><td>${fmt(v.e)}</td>
+    <td>${m["2s跳出"]!=null?pct(m["2s跳出"]):"—"}</td><td>${m["5s完播"]!=null?pct(m["5s完播"]):"—"}</td><td>${m.完播率!=null?pct(m.完播率):"—"}</td><td>${m.均时长!=null?Math.round(m.均时长):"—"}</td>
+    <td>${m.增粉!=null?sfmt(m.增粉):"—"}</td><td class="l">${tagsHTML(v)}</td></tr>`;}).join("");
+  $("#vPager").innerHTML=`<button class="btn" onclick="pageGo(-1)" ${state.page<=0?"disabled":""}>上一页</button><span>${total?state.page*state.pageSize+1:0}-${Math.min((state.page+1)*state.pageSize,total)} / ${total.toLocaleString()}</span><button class="btn" onclick="pageGo(1)" ${state.page>=pages-1?"disabled":""}>下一页</button>`;
 }
 function pageGo(d){state.page=Math.max(0,state.page+d);renderVideos();}
 function exportCsv(){
-  const vs=filteredVids();
-  const head="标题,日期,平台,账号,播放,互动,完播率,5s完播,2s跳出,封面点击率,均时长,涨粉";
-  const lines=vs.map(v=>{const m=v.m||{};return [v.t,v.d,v.plat,v.acc,v.p,v.e,
-    m.完播率!=null?(m.完播率*100).toFixed(2)+"%":"",m["5s完播"]!=null?(m["5s完播"]*100).toFixed(2)+"%":"",
-    m["2s跳出"]!=null?(m["2s跳出"]*100).toFixed(2)+"%":"",m["封面点击"]!=null?(m["封面点击"]*100).toFixed(2)+"%":"",
-    m.均时长??"",m.增粉??""].map(x=>`"${String(x??"").replace(/"/g,'""')}"`).join(",");});
-  const blob=new Blob(["\uFEFF"+head+"\n"+lines.join("\n")],{type:"text/csv"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`videos_${state.from}_${state.to}.csv`;a.click();
+  const vs=filteredVids();const head="标题,日期,平台,账号,播放,相对表现,互动,2秒跳出,5秒完播,完播率,均时长,涨粉,诊断";
+  const P=x=>x!=null?(x*100).toFixed(2)+"%":"";
+  const lines=vs.map(v=>{const m=v.m||{};return [v.t,v.d,v.plat,v.acc,v.p,v.rel!=null&&v.mature?v.rel.toFixed(2):"",v.e,P(m["2s跳出"]),P(m["5s完播"]),P(m.完播率),m.均时长??"",m.增粉??"",(v.tags||[]).join("/")].map(x=>`"${String(x??"").replace(/"/g,'""')}"`).join(",");});
+  const blob=new Blob(["﻿"+head+"\n"+lines.join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`videos_${state.from}_${state.to}.csv`;a.click();
 }
 
-/* ================= 抽屉 ================= */
-let drChart=null, drFansChart=null;
+/* ================= 抽屉：单账号诊断 ================= */
+let drCharts=[];
 function openDrawer(key){
-  const a=ACCOUNTS.find(x=>x.key===key);if(!a)return;
-  $("#drName").innerHTML=`<span class="namecell">${avatarHTML(a,28)}<span>${esc(a.name)}</span></span>`;$("#drPlat").textContent=a.platform;$("#drPlat").className="tag "+(PLAT_CLS[a.platform]||"");
-  const vs=(VIDEOS[key]||[]).filter(v=>inRange(v.d));
-  const pub=vs.length,play=sumPlay(vs),eng=sumEng(vs);
-  const fd=fansDelta(a);
+  const a=BYKEY[key];if(!a)return;const x=(INS&&INS.accounts[key])||{};const b=(INS&&INS.bench[a.platform])||{};
+  $("#drName").innerHTML=nameHTML(a)+(a.link?` <a href="${esc(a.link)}" target="_blank" rel="noopener" class="mut" style="font-size:13px;text-decoration:none">主页 ↗</a>`:"");
+  $("#drPlat").textContent=a.platform;$("#drPlat").className="tag "+(PLAT_CLS[a.platform]||"");$("#drScore").innerHTML=scoreHTML(x.score);
+  const vs=ALLVIDS.filter(v=>v.key===key).sort((p,q)=>(q.d||"").localeCompare(p.d||""));
+  const iss=(x.issues||[]);const f=x.fun||{};
+  const FUN=[["2 秒跳出","bounce2s",true,1],["5 秒完播","comp5s",false,1],["完播率","comp",false,1],["互动率","eng",false,2],["封面点击率","ctr",false,1],["千次播放涨粉","fans_per_k",false,-1],["平均观看(秒)","avgsec",false,-1]]
+    .filter(([_,k])=>f[k]!=null&&b[k]!=null);
+  const fv=(k,v,d)=>d<0?v.toFixed(k==="avgsec"?0:2):pct(v,d);
   $("#drBody").innerHTML=`
-    <div class="minikpis">
-      ${[["粉丝",fmt(a.fans)],["窗口发布",pub],["窗口播放",fmt(play)],["窗口互动",fmt(eng)]].map(([l,v])=>
-        `<div class="kpi"><div class="v" style="font-size:22px">${v}</div><div class="l">${l}</div></div>`).join("")}
-    </div>
-    <div class="card" id="drFansCard" style="padding:14px 16px"><h3 style="font-size:14px">粉丝走势</h3><div id="drFans" style="height:180px"></div></div>
-    <div class="card" style="padding:14px 16px"><h3 style="font-size:14px">每日发布 / 播放</h3><div id="drChart" style="height:220px"></div></div>
-    <div class="card" style="padding:14px 16px"><h3 style="font-size:14px">窗口内视频（${vs.length}）</h3>
-      <table><tr><th class="l">标题</th><th>日期</th><th>播放</th><th>互动</th><th>完播</th><th>涨粉</th></tr>
-      ${vs.slice(0,120).map(v=>{const m=v.m||{};return `<tr><td class="l" style="max-width:360px;overflow:hidden;text-overflow:ellipsis">${esc((v.t||"").slice(0,36))}</td>
-        <td class="mut">${v.d||""}</td><td>${fmt(v.p)}</td><td>${fmt(v.e)}</td>
-        <td>${m.完播率!=null?pct(m.完播率):"—"}</td><td>${m.增粉!=null?Math.round(m.增粉):"—"}</td></tr>`;}).join("")}
-      </table>${vs.length>120?'<div class="mut" style="font-size:12px;margin-top:6px">仅显示前 120 条</div>':""}
-    </div>`;
-  $("#drawer").classList.add("open");
-  setTimeout(()=>{const el=$("#drChart");if(!el||!window.echarts)return;
-    if(drChart){drChart.dispose();}
-    drChart=echarts.init(el);
-    const byDay={};let d=state.from;let g=0;while(d<=state.to&&g++<4000){byDay[d]={pub:0,play:0};d=dayAdd(d,1);}
-    vs.forEach(v=>{if(byDay[v.d]){byDay[v.d].pub++;byDay[v.d].play+=v.p||0;}});
-    const days=Object.keys(byDay);
-    drChart.setOption({tooltip:{trigger:"axis"},legend:{data:["发布条数","播放量"],right:6,top:0,textStyle:{color:"#5B564D"}},grid:{left:44,right:50,top:30,bottom:24},
-      xAxis:{type:"category",data:days.map(x=>x.slice(5)),axisLabel:{color:"#948C7E",interval:Math.max(0,Math.floor(days.length/8))}},
-      yAxis:[{type:"value",minInterval:1,axisLabel:{color:"#948C7E"},splitLine:{lineStyle:{color:"#F3EEE3"}}},{type:"value",axisLabel:{color:"#948C7E",formatter:v=>fmt(v)},splitLine:{show:false}}],
-      series:[{type:"bar",name:"发布条数",data:days.map(x=>byDay[x].pub),itemStyle:{color:"#C9A96E"},barMaxWidth:22},
-              {type:"line",name:"播放量",yAxisIndex:1,data:days.map(x=>byDay[x].play),smooth:true,itemStyle:{color:"#D6392F"},symbolSize:4}]},true);
-    drChart.resize();
-    // 粉丝走势（有历史才画）
-    const fcard=$("#drFansCard"), fel=$("#drFans");
-    const sers=SERIES[key]||{};
-    const fpts=Object.keys(sers).filter(x=>sers[x].fans!=null&&x<=state.to).sort().map(x=>[x,sers[x].fans]);
-    if(fpts.length>=2&&fel&&fcard){
-      if(drFansChart){drFansChart.dispose();}
-      drFansChart=echarts.init(fel);
-      drFansChart.setOption({tooltip:{trigger:"axis"},grid:{left:56,right:20,top:20,bottom:24},
-        xAxis:{type:"category",data:fpts.map(p=>p[0].slice(5)),axisLabel:{color:"#948C7E"}},
+    <div class="mk">${[[fmt(a.fans),"粉丝",x.fans7==null?"近 7 天 —":`近 7 天 <span class="${x.fans7>=0?"up":"down"}">${sfmt(x.fans7)}</span>`],
+      [x.idle==null?"—":x.idle+" 天","距上次发布",x.gap?`平时约 ${x.gap} 天一更 · 近 30 天 ${x.n30} 条`:""],
+      [fmt(x.base),"自身基准播放",`最近 ${x.nmat||0} 条成熟视频中位数`],
+      [x.trend==null?"—":Math.round(x.trend*100)+"%","近期趋势","最近 10 条 ÷ 之前 20 条"]].map(([v,l,s])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div><div class="s">${s}</div></div>`).join("")}</div>
+    <div class="card"><h3>诊断</h3>${iss.length?iss.map(i=>`<div style="padding:7px 0;border-bottom:1px solid var(--line2)"><span class="pill ${i.level}">${LV[i.level]}</span> <b>${esc(i.text)}</b><div class="mut" style="font-size:12.5px;margin-top:2px">建议：${esc(i.advice)}</div></div>`).join(""):'<div class="mut">没有发现问题</div>'}</div>
+    ${FUN.length?`<div class="card"><h3>留存与转化 · 对比同平台基准</h3><div class="hint">近 20 条成熟视频中位数；竖线 = 同平台各号的中位数。</div><div class="fun">${FUN.map(([l,k,inv,d])=>{const v=f[k],bv=b[k],mx=Math.max(v,bv)*1.25||1;const worse=inv?v>bv*1.15:v<bv*0.85,better=inv?v<bv*0.9:v>bv*1.15;
+      return `<span>${l}</span><span class="tr"><i style="width:${v/mx*100}%;background:${worse?"var(--red)":better?"var(--grn)":"var(--gold)"}"></i><em style="left:${bv/mx*100}%"></em></span><span class="${worse?"bad":better?"good":""}">${fv(k,v,d)}</span><span class="mut">基准 ${fv(k,bv,d)}</span>`;}).join("")}</div></div>`:""}
+    <div class="card"><h3>每条视频的相对表现</h3><div class="hint">每个点一条视频（近 90 条），纵轴 = 播放 ÷ 自身基准（对数刻度），虚线 = 1 倍、3 倍。</div><div id="drScatter" style="height:230px"></div></div>
+    <div class="card" id="drFansCard"><h3>粉丝走势</h3><div id="drFans" style="height:180px"></div></div>
+    <div class="card"><h3>最近视频</h3><div class="twrap"><table><tr><th class="l">标题</th><th>日期</th><th>播放</th><th>相对</th><th class="l">诊断</th></tr>${vs.slice(0,40).map(v=>`<tr><td class="l"><span class="ttl" style="max-width:300px" title="${esc(v.t)}">${esc(clean(v.t).slice(0,30)||"（无标题）")}</span></td><td class="mut">${(v.d||"").slice(5)}</td><td>${fmt(v.p)}</td><td>${v.mature?relHTML(v.rel):'<span class="mut">未成熟</span>'}</td><td class="l">${tagsHTML(v)}</td></tr>`).join("")||'<tr><td class="nodata" colspan="5">无视频明细</td></tr>'}</table></div></div>`;
+  $("#drawer").classList.add("open");$("#dimmer").classList.add("on");
+  setTimeout(()=>{if(!window.echarts)return;drCharts.forEach(c=>c.dispose());drCharts=[];
+    const pts=vs.filter(v=>v.rel!=null&&v.p>0).slice(0,90).reverse();
+    if(pts.length){const c=echarts.init($("#drScatter"));drCharts.push(c);
+      c.setOption({grid:{left:44,right:16,top:16,bottom:26},tooltip:{trigger:"item",formatter:p=>{const v=pts[p.dataIndex];return `${esc(clean(v.t).slice(0,28))}<br>${v.d} · 播放 ${fmt(v.p)} · ${v.rel.toFixed(2)}×${v.mature?"":"（未成熟）"}`;}},
+        xAxis:{type:"category",data:pts.map(v=>v.d.slice(5)),axisLabel:{color:"#948C7E"}},
+        yAxis:{type:"log",min:0.05,axisLabel:{color:"#948C7E",formatter:v=>v+"×"},splitLine:{lineStyle:{color:"#F3EEE3"}}},
+        series:[{type:"scatter",symbolSize:8,data:pts.map(v=>({value:Math.max(0.05,v.rel),itemStyle:{color:!v.mature?"#C8C2B6":v.rel>=3?"#D6392F":v.rel<=1/3?"#1E9E5A":"#C9A96E"}})),
+          markLine:{silent:true,symbol:"none",lineStyle:{type:"dashed",color:"#B5AC9C"},label:{formatter:"{c}×",color:"#948C7E"},data:[{yAxis:1},{yAxis:3}]}}]});}
+    else $("#drScatter").innerHTML='<div class="nodata">播放基准不足（少于 5 条成熟视频）</div>';
+    const s=SERIES[key]||{};const fp=Object.keys(s).filter(d=>s[d].fans!=null).sort().map(d=>[d,s[d].fans]);
+    const m=fp.length?fp.map(p=>p[1]).sort((p,q)=>p-q)[Math.floor(fp.length/2)]:0;const fp2=fp.filter(p=>!m||Math.abs(p[1]-m)/m<=0.5);
+    if(fp2.length>=2){const c=echarts.init($("#drFans"));drCharts.push(c);
+      c.setOption({tooltip:{trigger:"axis"},grid:{left:56,right:16,top:16,bottom:26},xAxis:{type:"category",data:fp2.map(p=>p[0].slice(5)),axisLabel:{color:"#948C7E"}},
         yAxis:{type:"value",scale:true,axisLabel:{color:"#948C7E",formatter:v=>fmt(v)},splitLine:{lineStyle:{color:"#F3EEE3"}}},
-        series:[{type:"line",data:fpts.map(p=>p[1]),smooth:true,itemStyle:{color:"#C9A96E"},areaStyle:{opacity:.08},symbolSize:4}]},true);
-      drFansChart.resize();
-    } else if(fcard){fcard.style.display="none";}
-  },80);
+        series:[{type:"line",data:fp2.map(p=>p[1]),smooth:true,itemStyle:{color:"#C9A96E"},areaStyle:{opacity:.08},symbolSize:4}]});}
+    else $("#drFansCard").innerHTML='<h3>粉丝走势</h3><div class="nodata">粉丝历史不足 2 天（Hermes 任务 H1 补齐后自动出现）</div>';
+  },60);
 }
-function closeDrawer(){$("#drawer").classList.remove("open");}
+function closeDrawer(){$("#drawer").classList.remove("open");$("#dimmer").classList.remove("on");}
 
 /* ================= YouTube ================= */
-function renderYt(){
-  if(!YT)return;
-  const chs=YT.channels||[];
-  const totSubs=chs.reduce((s,c)=>s+(c.subs||0),0);
-  $("#ytKpis").innerHTML=[["v",chs.length,"频道",""],["v",fmt(totSubs),"订阅合计",""],["v",fmt(chs.reduce((s,c)=>s+(c.views||0),0)),"累计播放",""],["v",fmt(chs.reduce((s,c)=>s+(c.videos||0),0)),"视频总数",""]]
-    .map(([cls,v,l])=>`<div class="kpi"><div class="${cls}">${v}</div><div class="l">${l}</div></div>`).join("");
-  $("#ytTbl").innerHTML=`<tr><th class="l">频道</th><th>订阅</th><th>累计播放</th><th>视频数</th><th>数据日期</th></tr>`+
-    chs.map(c=>`<tr><td class="l"><b>${esc(c.title)}</b> <span class="mut">${esc(c.handle||"")}</span></td><td>${fmt(c.subs)}</td><td>${fmt(c.views)}</td><td>${c.videos||"—"}</td><td class="mut">${c.asof||""}</td></tr>`).join("");
-  drawYtChart();
-}
+function renderYt(){if(!YT)return;const chs=YT.channels||[];
+  $("#ytKpis").innerHTML=[[chs.length,"频道"],[fmt(chs.reduce((s,c)=>s+(c.subs||0),0)),"订阅合计"],[fmt(chs.reduce((s,c)=>s+(c.views||0),0)),"累计播放"],[fmt(chs.reduce((s,c)=>s+(c.videos||0),0)),"视频总数"]].map(([v,l])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+  $("#ytTbl").innerHTML=`<tr><th class="l">频道</th><th>订阅</th><th>近 7 天订阅</th><th>累计播放</th><th>视频数</th><th>数据日期</th></tr>`+chs.map(c=>{const h=(YT.history||{})[c.id]||[];const last=h[h.length-1],ref=h.filter(r=>r.date<=dayAdd(last?last.date:"2000-01-01",-7)).pop();
+    const d=(last&&ref&&last.subs!=null&&ref.subs!=null)?last.subs-ref.subs:null;
+    return `<tr><td class="l"><b>${esc(c.title)}</b> <span class="mut">${esc(c.handle||"")}</span></td><td>${fmt(c.subs)}</td><td>${d==null?"—":`<span class="${d>=0?"up":"down"}">${sfmt(d)}</span>`}</td><td>${fmt(c.views)}</td><td>${c.videos||"—"}</td><td class="mut">${c.asof||""}</td></tr>`;}).join("");}
 let ytChart=null;
-function drawYtChart(){
-  if(!YT||!window.echarts)return;
-  const hist=YT.history||{};const chs=YT.channels||[];
-  const days=[...new Set(Object.values(hist).flat().map(r=>r.date))].sort();
-  const colors=["#C9A96E","#D6392F","#1E9E5A","#4A7EBB","#8E6AA8"];
-  const series=chs.map((c,i)=>{const mp={};(hist[c.id]||[]).forEach(r=>mp[r.date]=r.subs);
-    return{name:c.title,type:"line",smooth:true,symbolSize:4,itemStyle:{color:colors[i%5]},
-      data:days.map(d=>mp[d]??null)};});
+function drawYt(){if(!YT||!window.echarts)return;const hist=YT.history||{},chs=YT.channels||[];const days=[...new Set(Object.values(hist).flat().map(r=>r.date))].sort();
+  const colors=["#C9A96E","#D6392F","#1E9E5A","#2F6FD6","#8E6AA8"];
   if(!ytChart)ytChart=echarts.init($("#ytChart"));
-  ytChart.setOption({tooltip:{trigger:"axis"},legend:{right:8,textStyle:{color:"#5B564D"}},
-    grid:{left:56,right:20,top:44,bottom:26},
-    xAxis:{type:"category",data:days.map(x=>x.slice(5))},yAxis:{type:"value",axisLabel:{color:"#948C7E",formatter:v=>fmt(v)},splitLine:{lineStyle:{color:"#F3EEE3"}}},
-    series},true);
-  ytChart.resize();
-}
+  ytChart.setOption({tooltip:{trigger:"axis"},legend:{right:8,textStyle:{color:"#57524A"}},grid:{left:56,right:20,top:44,bottom:26},xAxis:{type:"category",data:days.map(x=>x.slice(5))},
+    yAxis:{type:"value",scale:true,axisLabel:{color:"#948C7E",formatter:v=>fmt(v)},splitLine:{lineStyle:{color:"#F3EEE3"}}},
+    series:chs.map((c,i)=>{const mp={};(hist[c.id]||[]).forEach(r=>mp[r.date]=r.subs);return{name:c.title,type:"line",smooth:true,symbolSize:4,itemStyle:{color:colors[i%5]},data:days.map(d=>mp[d]??null)};})},true);ytChart.resize();}
 
 /* ================= 启动 ================= */
-function renderAll(){renderOverview();renderAccounts();renderVideos();renderYt();}
-window.addEventListener("resize",()=>{ovChart&&ovChart.resize();ytChart&&ytChart.resize();drChart&&drChart.resize();drFansChart&&drFansChart.resize();});
-boot().catch(e=>{document.getElementById("subline").textContent="数据加载失败: "+e;console.error(e);});
+function renderAll(){renderCheck();renderAccounts();renderContent();renderHot();renderVideos();renderYt();}
+window.addEventListener("resize",()=>{drCharts.forEach(c=>c.resize());ytChart&&ytChart.resize();});
+boot().catch(e=>{$("#subline").textContent="数据加载失败："+e;console.error(e);});
 </script>
 </body>
 </html>
