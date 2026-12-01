@@ -381,7 +381,9 @@ function relHTML(r){if(r==null)return'<span class="mut">—</span>';const c=r>=3
 function tagsHTML(v){let s="";if(v.rel!=null&&v.mature){if(v.rel>=3)s+='<span class="vt r">爆款</span>';else if(v.rel<=1/3)s+='<span class="vt g">扑街</span>';}
   if(!v.mature&&v.d)s+='<span class="vt" style="background:var(--graybg);color:var(--gray)">未成熟</span>';
   return s+(v.tags||[]).map(t=>`<span class="vt">${t}</span>`).join("");}
-function avatarHTML(a,size){const t=((a.name||"?").replace(/[^一-龥A-Za-z0-9]/g,"").slice(0,1))||"?";return `<span class="ava${size?" s"+size:""}">${a.avatar?`<img src="${esc(a.avatar)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span>${esc(t)}</span></span>`;}
+function avatarHTML(a,size){const t=((a.name||"?").replace(/[^一-龥A-Za-z0-9]/g,"").slice(0,1))||"?";/* 头像：优先本地（data/avatars，Hermes H11 下载），失败退到平台 CDN 链接，再失败显示首字 */
+  const src=a.avatar_local?"data/"+a.avatar_local:(a.avatar||"");const fb=a.avatar_local&&a.avatar?a.avatar:"";
+  return `<span class="ava${size?" s"+size:""}">${src?`<img src="${esc(src)}" loading="lazy" referrerpolicy="no-referrer" ${fb?`data-fb="${esc(fb)}" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=\x27\x27}else{this.remove()}"`:`onerror="this.remove()"`}>`:""}<span>${esc(t)}</span></span>`;}
 function nameHTML(a){return `<span class="nm">${avatarHTML(a)}<b title="${esc(a.name)}">${esc(a.name)}</b></span>`;}
 function platTag(p){return `<span class="tag ${PLAT_CLS[p]||""}">${esc((p||"").replace("号",""))}</span>`;}
 function scoreHTML(s){if(s==null)return'<span class="pill gray">无数据</span>';const c=s<60?"var(--red)":s<85?"var(--amb)":"var(--grn)";return `<span class="score"><b style="color:${c}">${s}</b><i style="--w:${s}%;--c:${c}"></i></span>`;}
