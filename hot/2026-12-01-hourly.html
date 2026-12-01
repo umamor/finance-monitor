@@ -728,6 +728,30 @@ a.hx-t:hover{color:var(--blue)}
 .hl-n em{font-style:normal;font-weight:700;color:var(--mute);margin-left:5px}
 .hl-go{margin-top:auto;font-size:12.5px;font-weight:600;color:var(--gold-ink)}
 @media (max-width:760px){.hl-bars{grid-template-columns:repeat(2,minmax(0,1fr))}.hl .kt{font-size:17px}}
+/* ---------- v11 视频总入口 + 二级标签 ---------- */
+.vsub{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 22px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.vsub a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;font-size:13.5px;color:var(--ink2);white-space:nowrap}
+.vsub a i{font-style:normal}
+.vsub a:hover{background:#f4f6f9;color:var(--ink)}
+.vsub a.on{background:var(--ink);color:#fff;font-weight:600}
+.vh-blk{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 14px;margin-bottom:18px}
+.vh-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.vh-ic{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:10px;background:#f4f6f9;font-size:19px}
+.vh-tt{display:flex;flex-direction:column;min-width:0}
+.vh-t{font-size:17px;font-weight:700;color:var(--ink)}
+.vh-s{font-size:12.5px;color:var(--mute)}
+.vh-n{margin-left:auto;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.vh-go{font-size:13px;font-weight:600;white-space:nowrap;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.vh-go:hover{border-color:#cfd5de;color:var(--ink)}
+body.pg-video .dyv-grid.vh-row{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dh-mv-note{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#f6f8fb;border:1px dashed var(--line);font-size:13px;color:var(--mute)}
+@media (max-width:760px){
+ .vsub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:16px}.vsub::-webkit-scrollbar{display:none}
+ .vsub a{padding:7px 11px;font-size:13px}
+ .vh-blk{padding:12px 12px 10px}.vh-s{display:none}.vh-n{display:none}.vh-ic{width:32px;height:32px;flex-basis:32px;font-size:16px}
+ body.pg-video .dyv-grid.vh-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.pg-video .vh-row .dyv-card:nth-child(5){display:none}
+}
 /* ---------- v9 总览：全球市场 · 实时 ---------- */
 .kpis.kmkt{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
 .kpi.mkt{padding:14px 16px;gap:10px;justify-content:space-between}.kmkt .mq{padding:8px 10px}.kmkt .mq .mp{font-size:16px}
@@ -864,7 +888,7 @@ a.hx-t:hover{color:var(--blue)}
 <span class='pill ok' title='信源总数 / 成功'>信源 20/20</span>
 <a class='tb-link' href='../douyin/'>账号矩阵 ↗</a></div>
 <nav class='secnav' aria-label='版块'><div class='secnav-in'>
-<a href='2026-12-01.html'>总览</a><a href='2026-12-01-douhot.html'>抖音热点宝</a><a href='2026-12-01-feigua.html'>飞瓜·财经热门</a><a href='2026-12-01-rivals.html'>对标爆款</a><a href='2026-12-01-hourly.html' class=on aria-current=page>实时监测</a><a href='2026-12-01-videos.html'>财经视频精选</a><a href='2026-12-01-topics.html'>今日选题</a><a href='2026-12-01-top20.html'>综合最热</a><a href='2026-12-01-social.html'>各平台热点</a><a href='2026-12-01-vertical.html'>财经垂直源</a><a href='2026-12-01-overseas.html'>隔夜环球</a><a href='2026-12-01-status.html'>采集状态</a>
+<a href='2026-12-01.html'>总览</a><a href='2026-12-01-douhot.html'>抖音热点宝</a><a href='2026-12-01-video.html'>视频</a><a href='2026-12-01-hourly.html' class=on aria-current=page>实时监测</a><a href='2026-12-01-topics.html'>今日选题</a><a href='2026-12-01-top20.html'>综合最热</a><a href='2026-12-01-social.html'>各平台热点</a><a href='2026-12-01-vertical.html'>财经垂直源</a><a href='2026-12-01-overseas.html'>隔夜环球</a><a href='2026-12-01-status.html'>采集状态</a>
 </div></nav></header>
 <main class='wrap'><section id='hourly'><h2><span class='no ic'>⏱</span>实时监测 · 正在上升的选题 <span class='cnt'>最新 09:07 · 取最近 3 个整点快照里正在上升 / 新上榜的财经话题，按规则打分，判断值不值得做 · 每小时更新 · 点时间回看当时的判断</span></h2>
 <div class='dh-hours rz-hours'><span class='lbl'>🕐 整点快照</span><button type='button' class='dh-hr rz-hr' data-i='0'>07:07</button><button type='button' class='dh-hr rz-hr' data-i='1'>08:07</button><button type='button' class='dh-hr rz-hr on' data-i='2'>09:07·最新</button></div>
@@ -880,7 +904,7 @@ document.addEventListener('click', function(e){
   document.querySelectorAll('.rz-panel').forEach(function(p){ p.style.display = (p.getAttribute('data-i') === i) ? '' : 'none'; });
 });
 </script></section>
-<nav class='pager'><a class='pv' href='2026-12-01-rivals.html'><span>← 上一版块</span><b>对标爆款</b></a><a class='nx' href='2026-12-01-videos.html'><span>下一版块 →</span><b>财经视频精选</b></a></nav>
+<nav class='pager'><a class='pv' href='2026-12-01-rivals.html'><span>← 上一版块</span><b>视频 · 对标爆款</b></a><a class='nx' href='2026-12-01-topics.html'><span>下一版块 →</span><b>今日选题</b></a></nav>
 <div class='foot'>每日财经热榜 · 浅色站点版 ｜ 数据文件 data/2026-12-01.json ｜ 由 hot_topics.py + site_build.py 生成</div></main>
 <div class="dyv-modal" id="dyvModal">
   <div class="dyv-mbox">

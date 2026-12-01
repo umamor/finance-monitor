@@ -728,6 +728,30 @@ a.hx-t:hover{color:var(--blue)}
 .hl-n em{font-style:normal;font-weight:700;color:var(--mute);margin-left:5px}
 .hl-go{margin-top:auto;font-size:12.5px;font-weight:600;color:var(--gold-ink)}
 @media (max-width:760px){.hl-bars{grid-template-columns:repeat(2,minmax(0,1fr))}.hl .kt{font-size:17px}}
+/* ---------- v11 视频总入口 + 二级标签 ---------- */
+.vsub{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 22px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.vsub a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;font-size:13.5px;color:var(--ink2);white-space:nowrap}
+.vsub a i{font-style:normal}
+.vsub a:hover{background:#f4f6f9;color:var(--ink)}
+.vsub a.on{background:var(--ink);color:#fff;font-weight:600}
+.vh-blk{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 14px;margin-bottom:18px}
+.vh-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.vh-ic{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:10px;background:#f4f6f9;font-size:19px}
+.vh-tt{display:flex;flex-direction:column;min-width:0}
+.vh-t{font-size:17px;font-weight:700;color:var(--ink)}
+.vh-s{font-size:12.5px;color:var(--mute)}
+.vh-n{margin-left:auto;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.vh-go{font-size:13px;font-weight:600;white-space:nowrap;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.vh-go:hover{border-color:#cfd5de;color:var(--ink)}
+body.pg-video .dyv-grid.vh-row{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dh-mv-note{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#f6f8fb;border:1px dashed var(--line);font-size:13px;color:var(--mute)}
+@media (max-width:760px){
+ .vsub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:16px}.vsub::-webkit-scrollbar{display:none}
+ .vsub a{padding:7px 11px;font-size:13px}
+ .vh-blk{padding:12px 12px 10px}.vh-s{display:none}.vh-n{display:none}.vh-ic{width:32px;height:32px;flex-basis:32px;font-size:16px}
+ body.pg-video .dyv-grid.vh-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.pg-video .vh-row .dyv-card:nth-child(5){display:none}
+}
 /* ---------- v9 总览：全球市场 · 实时 ---------- */
 .kpis.kmkt{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
 .kpi.mkt{padding:14px 16px;gap:10px;justify-content:space-between}.kmkt .mq{padding:8px 10px}.kmkt .mq .mp{font-size:16px}
@@ -864,9 +888,9 @@ a.hx-t:hover{color:var(--blue)}
 <span class='pill ok' title='信源总数 / 成功'>信源 20/20</span>
 <a class='tb-link' href='../douyin/'>账号矩阵 ↗</a></div>
 <nav class='secnav' aria-label='版块'><div class='secnav-in'>
-<a href='2026-12-01.html'>总览</a><a href='2026-12-01-douhot.html'>抖音热点宝</a><a href='2026-12-01-feigua.html'>飞瓜·财经热门</a><a href='2026-12-01-rivals.html'>对标爆款</a><a href='2026-12-01-hourly.html'>实时监测</a><a href='2026-12-01-videos.html' class=on aria-current=page>财经视频精选</a><a href='2026-12-01-topics.html'>今日选题</a><a href='2026-12-01-top20.html'>综合最热</a><a href='2026-12-01-social.html'>各平台热点</a><a href='2026-12-01-vertical.html'>财经垂直源</a><a href='2026-12-01-overseas.html'>隔夜环球</a><a href='2026-12-01-status.html'>采集状态</a>
+<a href='2026-12-01.html'>总览</a><a href='2026-12-01-douhot.html'>抖音热点宝</a><a href='2026-12-01-video.html' class=on aria-current=page>视频</a><a href='2026-12-01-hourly.html'>实时监测</a><a href='2026-12-01-topics.html'>今日选题</a><a href='2026-12-01-top20.html'>综合最热</a><a href='2026-12-01-social.html'>各平台热点</a><a href='2026-12-01-vertical.html'>财经垂直源</a><a href='2026-12-01-overseas.html'>隔夜环球</a><a href='2026-12-01-status.html'>采集状态</a>
 </div></nav></header>
-<main class='wrap'><section id='tagvideos'><h2><span class='no ic'>🎬</span>财经视频精选 <span class='cnt'>飞瓜 dy.feigua.cn（公司官方账号）· 视频库·财经 · 抓取于 2026-12-01 09:06 · 点击封面站内直接播放</span></h2>
+<main class='wrap'><nav class='vsub' aria-label='视频子页'><a href='2026-12-01-video.html'><i>▦</i>全部来源</a><a href='2026-12-01-videos.html' class=on aria-current=page><i>🎬</i>财经视频精选</a><a href='2026-12-01-dhvideo.html'><i>🔥</i>热点宝·视频榜</a><a href='2026-12-01-feigua.html'><i>📈</i>飞瓜·财经热门</a><a href='2026-12-01-rivals.html'><i>📊</i>对标爆款</a></nav><section id='tagvideos'><h2><span class='no ic'>🎬</span>财经视频精选 <span class='cnt'>飞瓜 dy.feigua.cn（公司官方账号）· 视频库·财经 · 抓取于 2026-12-01 09:06 · 点击封面站内直接播放</span></h2>
 <div class='dyv-tabs'>
 <button class='dyv-tab on' type='button' data-t='0'>⏰ 24小时 <span class='n'>28</span></button>
 <button class='dyv-tab' type='button' data-t='1'>📅 近7天 <span class='n'>28</span></button>
@@ -910,7 +934,7 @@ a.hx-t:hover{color:var(--blue)}
 <div class='dyv-card' data-vid='7713865619803868459' data-ct='1796024280' data-dk='8729' title='从08年金融危机看现在：金融危机到底是怎么来的？ #科普 #零距离看懂财经 #燃起来了大国重器 #抖音精选app征稿中  #零基础看懂全球'><div class='dyv-thumb'><img loading='lazy' src='https://p95-zjwztc-sign.douyinpic.com/tos-cn-i-dy/c5dd4e38e3a941f6ba30a7e20b429a78~tplv-dy-resize-walign-adapt-aq:540:q75.jpeg?lk3s=138a59ce&amp;x-expires=1797278400&amp;x-signature=Pn5BteL2inEMEK%2FHUyKOGQuueCY%3D&amp;from=327834062&amp;s=PackSourceEnum_PUBLISH&amp;se=false&amp;sc=cover&amp;biz_tag=aweme_video&amp;l=20261201040216D815753575F57305A6DA&amp;$$dyurl=https://logocdn.feigua.cn/Video/202611/a28e261c07d2b0dc126485a9d335380e.jpg' alt='' referrerpolicy='no-referrer' onerror="this.parentNode.classList.add('noimg');this.remove()"><span class='dyv-badge rise'>📈 上升</span><span class='dyv-dur'>17:51</span><span class='dyv-play'>▶</span></div><div class='dyv-body'><div class='dyv-title'>从08年金融危机看现在：金融危机到底是怎么来的？ #科普 #零距离看懂财经 #燃起来了大国重器 #抖音精选app征稿中  #零基础看懂全球</div><div class='dyv-meta'><span class='d1'>❤ 8729</span><span>💬 360</span><span class='sp'></span><span class='dt'>18小时前</span></div><div class='dyv-line2'><span class='au'>@深圳温姑娘（资产配置）</span><span class='dyv-fans'>粉丝 105.7万</span><span class='tg'>#黄金</span><span class='tg'>#没有</span></div><div class='dyv-meta2'>藏 <b>2852</b> · 转 <b>1648</b> · <span title='飞瓜传播指数（0-100，综合播放/互动/完播）'>指数 <b>34.5</b></span></div></div></div>
 <div class='dyv-card' data-vid='7713919755284266121' data-ct='1796036880' data-dk='8719' title='银行理财大面积回撤？'><div class='dyv-thumb'><img loading='lazy' src='https://p95-zjwztc-sign.douyinpic.com/tos-cn-p-0015/oMNKgDDBLIrSFEJjLCfB9qd5SePVWVAIAEAmRE~tplv-dy-resize-walign-adapt-aq:540:q75.jpeg?lk3s=138a59ce&amp;x-expires=1797292800&amp;x-signature=W2lvNYbhA70G7HxmW3wchdVvjP8%3D&amp;from=327834062&amp;s=PackSourceEnum_PUBLISH&amp;se=false&amp;sc=cover&amp;biz_tag=aweme_video&amp;l=202612010858206CA824E1143296336F22&amp;$$dyurl=https://logocdn.feigua.cn/Video/202611/1f8e12f557601284110a660a7b5747db.jpg' alt='' referrerpolicy='no-referrer' onerror="this.parentNode.classList.add('noimg');this.remove()"><span class='dyv-badge rise'>📈 上升</span><span class='dyv-dur'>2:00</span><span class='dyv-play'>▶</span></div><div class='dyv-body'><div class='dyv-title'>银行理财大面积回撤？</div><div class='dyv-meta'><span class='d1'>❤ 8719</span><span>💬 651</span><span class='sp'></span><span class='dt'>14小时前</span></div><div class='dyv-line2'><span class='au'>@丸子妹</span><span class='dyv-fans'>粉丝 542.7万</span><span class='tg'>#理财</span><span class='tg'>#余额宝</span></div><div class='dyv-meta2'>藏 <b>881</b> · 转 <b>2243</b> · <span title='飞瓜传播指数（0-100，综合播放/互动/完播）'>指数 <b>9.8</b></span></div></div></div>
 <div class='dyv-card' data-vid='7713906975890064570' data-ct='1796033880' data-dk='8705' title='7大底牌亮相 #财经 #趋势 #思维认知 #经济 #牧心'><div class='dyv-thumb'><img loading='lazy' src='https://p95-sz-sign.douyinpic.com/tos-cn-p-0015c000-ce/osXpFYEIEEwra4DfzTFnNtAMOYop7AAsDBU9De~tplv-dy-resize-walign-adapt-aq:540:q75.jpeg?lk3s=138a59ce&amp;x-expires=1797278400&amp;x-signature=p7ty7RvFTT3tOhWuPLEa56b%2B5Io%3D&amp;from=327834062&amp;s=PackSourceEnum_PUBLISH&amp;se=false&amp;sc=cover&amp;biz_tag=aweme_video&amp;l=2026120104242373BED8BE7D466960C527&amp;$$dyurl=https://logocdn.feigua.cn/Video/202611/edd469771451002f8338c377a47dd024.jpg' alt='' referrerpolicy='no-referrer' onerror="this.parentNode.classList.add('noimg');this.remove()"><span class='dyv-badge rise'>📈 上升</span><span class='dyv-dur'>7:16</span><span class='dyv-play'>▶</span></div><div class='dyv-body'><div class='dyv-title'>7大底牌亮相 #财经 #趋势 #思维认知 #经济 #牧心</div><div class='dyv-meta'><span class='d1'>❤ 8705</span><span>💬 242</span><span class='sp'></span><span class='dt'>15小时前</span></div><div class='dyv-line2'><span class='au'>@牧心</span><span class='dyv-fans'>粉丝 101.5万</span><span class='tg'>#美女</span><span class='tg'>#点赞</span></div><div class='dyv-meta2'>藏 <b>1331</b> · 转 <b>168</b> · <span title='飞瓜传播指数（0-100，综合播放/互动/完播）'>指数 <b>15.5</b></span></div></div></div>
-<div class='dyv-card' data-vid='7713836495169401188' data-ct='1796017500' data-dk='8572' title='突发，黄金下跌，估计回到680#黄金 #深圳水贝珠宝 #黄金手镯谁能不爱呢'><div class='dyv-thumb'><img loading='lazy' src='https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-p-0015/owokIEIGy1eBHNpFGWhaB1eQtFLHK7AGznCbeA~tplv-dy-resize-walign-adapt-aq:540:q75.jpeg?lk3s=138a59ce&amp;x-expires=1797271200&amp;x-signature=YwXjy53bRV2XB93wxsIUNZOzXZ8%3D&amp;from=327834062&amp;s=PackSourceEnum_AWEME_DETAIL&amp;se=false&amp;sc=cover&amp;biz_tag=aweme_video&amp;l=2026120102094566DEC9BBE46D23E2380B&amp;$$dyurl=https://logocdn.feigua.cn/Video/202611/6a0805f691d3a71b15801298c9a52448.jpg' alt='' referrerpolicy='no-referrer' onerror="this.parentNode.classList.add('noimg');this.remove()"><span class='dyv-badge rise'>📈 上升</span><span class='dyv-dur'>0:05</span><span class='dyv-play'>▶</span></div><div class='dyv-body'><div class='dyv-title'>突发，黄金下跌，估计回到680#黄金 #深圳水贝珠宝 #黄金手镯谁能不爱呢</div><div class='dyv-meta'><span class='d1'>❤ 8572</span><span>💬 1651</span><span class='sp'></span><span class='dt'>19小时前</span></div><div class='dyv-line2'><span class='au'>@水贝兰姐</span><span class='dyv-fans'>粉丝 6933</span></div><div class='dyv-meta2'>藏 <b>1654</b> · 转 <b>8842</b> · <span title='飞瓜传播指数（0-100，综合播放/互动/完播）'>指数 <b>66.0</b></span></div></div></div>
+<div class='dyv-card' data-vid='7713836495169401188' data-ct='1796017500' data-dk='8572' title='突发，黄金下跌，估计回到680#黄金 #深圳水贝珠宝 #黄金手镯谁能不爱呢'><div class='dyv-thumb'><img loading='lazy' src='https://p5-ex-gddgtc-sign.douyinpic.com/tos-cn-p-0015/owokIEIGy1eBHNpFGWhaB1eQtFLHK7AGznCbeA~tplv-dy-resize-walign-adapt-aq:540:q75.jpeg?lk3s=138a59ce&amp;x-expires=1797271200&amp;x-signature=YwXjy53bRV2XB93wxsIUNZOzXZ8%3D&amp;from=327834062&amp;s=PackSourceEnum_AWEME_DETAIL&amp;se=false&amp;sc=cover&amp;biz_tag=aweme_video&amp;l=2026120102094566DEC9BBE46D23E2380B&amp;$$dyurl=https://logocdn.feigua.cn/Video/202611/6a0805f691d3a71b15801298c9a52448.jpg' alt='' referrerpolicy='no-referrer' onerror="this.parentNode.classList.add('noimg');this.remove()"><span class='dyv-badge rise'>📈 上升</span><span class='dyv-dur'>0:05</span><span class='dyv-play'>▶</span></div><div class='dyv-body'><div class='dyv-title'>突发，黄金下跌，估计回到680#黄金 #深圳水贝珠宝 #黄金手镯谁能不爱呢</div><div class='dyv-meta'><span class='d1'>❤ 8572</span><span>💬 1651</span><span class='sp'></span><span class='dt'>20小时前</span></div><div class='dyv-line2'><span class='au'>@水贝兰姐</span><span class='dyv-fans'>粉丝 6933</span></div><div class='dyv-meta2'>藏 <b>1654</b> · 转 <b>8842</b> · <span title='飞瓜传播指数（0-100，综合播放/互动/完播）'>指数 <b>66.0</b></span></div></div></div>
 </div>
 <div class='dyv-foot'>本栏目池中累计 150 条 · 更新于 </div>
 </div>
@@ -1011,7 +1035,7 @@ a.hx-t:hover{color:var(--blue)}
 })();
 </script>
 </section>
-<nav class='pager'><a class='pv' href='2026-12-01-hourly.html'><span>← 上一版块</span><b>实时监测</b></a><a class='nx' href='2026-12-01-topics.html'><span>下一版块 →</span><b>今日选题</b></a></nav>
+<nav class='pager'><a class='pv' href='2026-12-01-video.html'><span>← 上一版块</span><b>视频</b></a><a class='nx' href='2026-12-01-dhvideo.html'><span>下一版块 →</span><b>视频 · 热点宝·视频榜</b></a></nav>
 <div class='foot'>每日财经热榜 · 浅色站点版 ｜ 数据文件 data/2026-12-01.json ｜ 由 hot_topics.py + site_build.py 生成</div></main>
 <div class="dyv-modal" id="dyvModal">
   <div class="dyv-mbox">
