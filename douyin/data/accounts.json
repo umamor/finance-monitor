@@ -603,13 +603,13 @@
   "fans_source": "xhh日快照",
   "works": null,
   "plays_total": null,
-  "latest": "2026-12-01 17:35:44",
-  "n_videos": 10,
+  "latest": "2026-11-30 17:32:16",
+  "n_videos": 130,
   "link": "https://www.kuaishou.com/profile/3xgrhc2m27bd3ns",
   "avatar": "",
   "avatar_local": "avatars/ks--张盟主张志丹.jpg",
-  "videos_asof": "2026-12-02",
-  "series_days": 6
+  "videos_asof": "2026-12-01",
+  "series_days": 73
  },
  {
   "key": "ks--经伟论",
@@ -620,13 +620,13 @@
   "fans_source": "xhh日快照",
   "works": null,
   "plays_total": null,
-  "latest": "2026-12-01 14:23:57",
-  "n_videos": 10,
+  "latest": "2026-11-30 16:36:56",
+  "n_videos": 56,
   "link": "https://www.kuaishou.com/profile/3xjqgie8heij6k4",
   "avatar": "",
   "avatar_local": "avatars/ks--经伟论.jpg",
-  "videos_asof": "2026-12-02",
-  "series_days": 11
+  "videos_asof": "2026-12-01",
+  "series_days": 54
  },
  {
   "key": "ks--财经小杨哥",
@@ -637,13 +637,13 @@
   "fans_source": "xhh日快照",
   "works": null,
   "plays_total": null,
-  "latest": "2026-12-01 18:35:59",
-  "n_videos": 10,
+  "latest": "2026-11-30 17:40:00",
+  "n_videos": 51,
   "link": "https://www.kuaishou.com/profile/3xgevbam3uy28ys",
   "avatar": "",
   "avatar_local": "avatars/ks--财经小杨哥.jpg",
-  "videos_asof": "2026-12-02",
-  "series_days": 11
+  "videos_asof": "2026-12-01",
+  "series_days": 51
  },
  {
   "key": "ks--陈凯文",
@@ -655,12 +655,12 @@
   "works": null,
   "plays_total": null,
   "latest": "2026-11-30 16:49:19",
-  "n_videos": 10,
+  "n_videos": 91,
   "link": "https://www.kuaishou.com/profile/3x67syxug8ejvna",
   "avatar": "",
   "avatar_local": "avatars/ks--陈凯文.jpg",
-  "videos_asof": "2026-12-02",
-  "series_days": 11
+  "videos_asof": "2026-12-01",
+  "series_days": 68
  },
  {
   "key": "tt--小lu说",
