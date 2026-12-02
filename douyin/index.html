@@ -56,12 +56,15 @@ section[hidden]{display:none}
 .grid32{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
 table{width:100%;border-collapse:collapse}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
-th{color:var(--mut);font-weight:600;font-size:12px;border-bottom:1px solid var(--line);background:#FAFBFC;position:sticky;top:0}
+th{color:var(--mut);font-weight:600;font-size:12px;border-bottom:1px solid var(--line);background:#FAFBFC;position:sticky;top:var(--hh,110px);z-index:12}
 th.s{cursor:pointer}th.s:hover{color:var(--ink)}
 th.l,td.l{text-align:left}
 tbody tr:hover td,tr.click:hover td{background:#F7F9FC}
 tr.click{cursor:pointer}
 .twrap{overflow-x:auto}
+/* 视频库表头固定：去掉 wrapper 的滚动上下文（否则 sticky 被锚死在 wrapper 里）；窄屏回退横滚 */
+#vidWrap{overflow:visible}
+@media (max-width:1250px){#vidWrap{overflow-x:auto}}
 .up{color:var(--red);font-weight:650}.down{color:var(--grn);font-weight:650}.mut{color:var(--mut)}
 /* 平台标签：同色系浅底 + 圆点，身份不只靠颜色（还有文字） */
 .tag{display:inline-flex;align-items:center;gap:4px;padding:1px 7px 1px 6px;border-radius:6px;background:var(--graybg);color:var(--ink2);font-size:11.5px;font-weight:600;white-space:nowrap}
@@ -301,7 +304,7 @@ details.more[open] summary{margin-bottom:8px}
         <button class="btn" id="vExport">导出 CSV</button>
         <span class="mut" id="vCount"></span>
       </div>
-      <div class="twrap"><table id="vidTbl"></table></div>
+      <div class="twrap" id="vidWrap"><table id="vidTbl"></table></div>
       <div class="pager" id="vPager"></div>
     </div>
   </section>
@@ -810,7 +813,9 @@ function drawYt(){if(!YT||!window.echarts)return;const hist=YT.history||{},chs=Y
 
 /* ================= 启动 ================= */
 function renderAll(){renderOverview();renderCheck();renderAccounts();renderContent();renderHot();renderVideos();renderYt();}
-window.addEventListener("resize",()=>{drCharts.forEach(c=>c.resize());ovPlay&&ovPlay.resize();ovPub&&ovPub.resize();ovFans&&ovFans.resize();ytChart&&ytChart.resize();});
+const setHH=()=>{const _h=document.querySelector('header');if(_h)document.documentElement.style.setProperty('--hh',_h.offsetHeight+'px')};
+setHH();
+window.addEventListener("resize",()=>{setHH();drCharts.forEach(c=>c.resize());ovPlay&&ovPlay.resize();ovPub&&ovPub.resize();ovFans&&ovFans.resize();ytChart&&ytChart.resize();});
 boot().catch(e=>{$("#subline").textContent="数据加载失败："+e;console.error(e);});
 </script>
 </body>
