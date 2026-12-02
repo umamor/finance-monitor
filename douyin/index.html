@@ -733,18 +733,18 @@ function renderVideos(){
   const page=vs.slice(state.page*state.pageSize,(state.page+1)*state.pageSize);
   $("#vCount").textContent=`已筛选 ${total.toLocaleString()} / 全部 ${ALLVIDS.length.toLocaleString()} 条`;
   const th=(k,l,c)=>`<th class="s ${c||""}" onclick="thClick('sortV','${k}')">${l}${arrow("sortV",k)}</th>`;
-  $("#vidTbl").innerHTML=`<tr>${th("t","标题","l")}${th("d","日期")}<th>平台</th><th class="l">账号</th>${th("p","播放")}${th("rel","相对表现")}${th("e","互动")}<th>2秒跳出</th><th>5秒完播</th><th>完播率</th><th>均看(秒)</th><th>涨粉</th><th class="l">诊断</th></tr>`+
+  $("#vidTbl").innerHTML=`<tr>${th("t","标题","l")}${th("d","日期")}<th>平台</th><th class="l">账号</th>${th("p","播放")}${th("rel","相对表现")}${th("e","互动")}<th>2秒跳出</th><th>5秒完播</th><th>封面点击</th><th>完播率</th><th>均看(秒)</th><th>涨粉</th><th class="l">诊断</th></tr>`+
     page.map(v=>{const m=v.m||{};return `<tr><td class="l"><span class="ttl" title="${esc(v.t)}">${esc(clean(v.t).slice(0,36)||"（无标题）")}</span></td><td class="mut">${v.d||""}</td><td>${platTag(v.plat)}</td>
     <td class="l"><a href="javascript:void 0" onclick="openDrawer('${esc(v.key)}')">${esc(v.acc.slice(0,9))}</a></td><td>${fmt(v.p)}</td><td>${v.mature?relHTML(v.rel):'<span class="mut">未成熟</span>'}</td><td>${fmt(v.e)}</td>
-    <td>${m["2s跳出"]!=null?pct(m["2s跳出"]):"—"}</td><td>${m["5s完播"]!=null?pct(m["5s完播"]):"—"}</td><td>${m.完播率!=null?pct(m.完播率):"—"}</td><td>${m.均时长!=null?Math.round(m.均时长):"—"}</td>
+    <td>${m["2s跳出"]!=null?pct(m["2s跳出"]):"—"}</td><td>${m["5s完播"]!=null?pct(m["5s完播"]):"—"}</td><td>${m.封面点击!=null?pct(m.封面点击):"—"}</td><td>${m.完播率!=null?pct(m.完播率):"—"}</td><td>${m.均时长!=null?Math.round(m.均时长):"—"}</td>
     <td>${m.增粉!=null?sfmt(m.增粉):"—"}</td><td class="l">${tagsHTML(v)}</td></tr>`;}).join("");
   $("#vPager").innerHTML=`<button class="btn" onclick="pageGo(-1)" ${state.page<=0?"disabled":""}>上一页</button><span>${total?state.page*state.pageSize+1:0}-${Math.min((state.page+1)*state.pageSize,total)} / ${total.toLocaleString()}</span><button class="btn" onclick="pageGo(1)" ${state.page>=pages-1?"disabled":""}>下一页</button>`;
 }
 function pageGo(d){state.page=Math.max(0,state.page+d);renderVideos();}
 function exportCsv(){
-  const vs=filteredVids();const head="标题,日期,平台,账号,播放,相对表现,互动,2秒跳出,5秒完播,完播率,均时长,涨粉,诊断";
+  const vs=filteredVids();const head="标题,日期,平台,账号,播放,相对表现,互动,2秒跳出,5秒完播,封面点击,完播率,均时长,涨粉,诊断";
   const P=x=>x!=null?(x*100).toFixed(2)+"%":"";
-  const lines=vs.map(v=>{const m=v.m||{};return [v.t,v.d,v.plat,v.acc,v.p,v.rel!=null&&v.mature?v.rel.toFixed(2):"",v.e,P(m["2s跳出"]),P(m["5s完播"]),P(m.完播率),m.均时长??"",m.增粉??"",(v.tags||[]).join("/")].map(x=>`"${String(x??"").replace(/"/g,'""')}"`).join(",");});
+  const lines=vs.map(v=>{const m=v.m||{};return [v.t,v.d,v.plat,v.acc,v.p,v.rel!=null&&v.mature?v.rel.toFixed(2):"",v.e,P(m["2s跳出"]),P(m["5s完播"]),P(m.封面点击),P(m.完播率),m.均时长??"",m.增粉??"",(v.tags||[]).join("/")].map(x=>`"${String(x??"").replace(/"/g,'""')}"`).join(",");});
   const blob=new Blob(["﻿"+head+"\n"+lines.join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`videos_${state.from}_${state.to}.csv`;a.click();
 }
 
