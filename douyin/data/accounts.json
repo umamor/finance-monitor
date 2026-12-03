@@ -14,15 +14,15 @@
   "avatar": "",
   "avatar_local": "avatars/sph--Amber聊財.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 10
+  "series_days": 11
  },
  {
   "key": "sph--九方首席张志丹",
   "name": "九方首席张志丹",
   "platform": "视频号",
   "ip": "张盟主张志丹",
-  "fans": 118758,
-  "fans_source": "跨快照实测",
+  "fans": 120358,
+  "fans_source": "xhh日快照",
   "works": 629,
   "plays_total": 11046183,
   "latest": "2026年11月30日 17:32",
@@ -31,7 +31,7 @@
   "avatar": "",
   "avatar_local": "avatars/sph--九方首席张志丹.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 445
+  "series_days": 446
  },
  {
   "key": "sph--九方首席说",
@@ -48,7 +48,7 @@
   "avatar": "",
   "avatar_local": "avatars/sph--九方首席说.jpg",
   "videos_asof": "2026-11-27",
-  "series_days": 273
+  "series_days": 274
  },
  {
   "key": "sph--九方首席陈凯文",
@@ -82,14 +82,14 @@
   "avatar": "",
   "avatar_local": "avatars/sph--余岳桐余扬.jpg",
   "videos_asof": "2026-11-27",
-  "series_days": 538
+  "series_days": 539
  },
  {
   "key": "sph--大A财经小杨哥",
   "name": "大A财经小杨哥",
   "platform": "视频号",
   "ip": "财经小杨哥",
-  "fans": 48912,
+  "fans": 48906,
   "fans_source": "xhh日快照",
   "works": 181,
   "plays_total": 13335116,
@@ -99,7 +99,7 @@
   "avatar": "",
   "avatar_local": "avatars/sph--大A财经小杨哥.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 177
+  "series_days": 178
  },
  {
   "key": "sph--小lu财经说",
@@ -252,7 +252,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-avt-0015_8f66ffd69167fad5f6afa9caaf8a5546.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--Amber聊财.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 29
+  "series_days": 30
  },
  {
   "key": "dy--A股张盟主",
@@ -269,7 +269,7 @@
   "avatar": "",
   "avatar_local": "avatars/dy--A股张盟主.jpg",
   "videos_asof": "2026-11-27",
-  "series_days": 325
+  "series_days": 326
  },
  {
   "key": "dy--九方余岳桐",
@@ -286,7 +286,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-avt-0015_e0efda7520131207435d14a893f6d0f2.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--九方余岳桐.jpg",
   "videos_asof": "2026-11-27",
-  "series_days": 499
+  "series_days": 500
  },
  {
   "key": "dy--九方张盟主张志丹",
@@ -303,7 +303,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813c001_oM6Fq1ArEirsv2AAf9mAXBQC1IQKCCAfgABiD9.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--九方张盟主张志丹.jpg",
   "videos_asof": "2026-11-27",
-  "series_days": 626
+  "series_days": 627
  },
  {
   "key": "dy--九方经伟论黄伟",
@@ -320,7 +320,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-avt-0015_7f7363a0a206eabefb48d9ae71141d49.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--九方经伟论黄伟.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 945
+  "series_days": 946
  },
  {
   "key": "dy--九方财经",
@@ -337,7 +337,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_okDCBpNAAe1B9v9bAAA90hfOAgAiHxingEFIbM.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--九方财经.jpg",
   "videos_asof": "2026-11-27",
-  "series_days": 311
+  "series_days": 312
  },
  {
   "key": "dy--九方财经剧场",
@@ -354,7 +354,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_oYdcEDB6NBAhDgAtAwi7Ae1ABAbgKCQIIifHGi.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--九方财经剧场.jpg",
   "videos_asof": "2026-11-27",
-  "series_days": 141
+  "series_days": 142
  },
  {
   "key": "dy--九方陈凯文",
@@ -371,7 +371,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813c000-ce_owECIAEAe7uAAUB1AiA7fRan5a8AKiAwePXREY.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--九方陈凯文.jpg",
   "videos_asof": "2026-11-27",
-  "series_days": 167
+  "series_days": 168
  },
  {
   "key": "dy--凯文股道",
@@ -388,7 +388,7 @@
   "avatar": "",
   "avatar_local": "avatars/dy--凯文股道.jpg",
   "videos_asof": "2026-11-27",
-  "series_days": 49
+  "series_days": 50
  },
  {
   "key": "dy--小lu财经",
@@ -405,7 +405,7 @@
   "avatar": "",
   "avatar_local": "avatars/dy--小lu财经.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 10
+  "series_days": 11
  },
  {
   "key": "dy--桐哥论市",
@@ -422,7 +422,7 @@
   "avatar": "",
   "avatar_local": "avatars/dy--桐哥论市.jpg",
   "videos_asof": "2026-11-27",
-  "series_days": 13
+  "series_days": 14
  },
  {
   "key": "dy--湖北影视",
@@ -439,7 +439,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-42ui066tjc_267fe0412a4643468500c1b5b9f15dcf.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--湖北影视.jpg",
   "videos_asof": "2026-11-27",
-  "series_days": 33
+  "series_days": 34
  },
  {
   "key": "dy--湖北经典音乐广播",
@@ -456,7 +456,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-42ui066tjc_99d2588ab65b4fd386270fcf78443dcb.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--湖北经典音乐广播.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 37
+  "series_days": 38
  },
  {
   "key": "dy--财经小杨哥",
@@ -473,7 +473,7 @@
   "avatar": "",
   "avatar_local": "avatars/dy--财经小杨哥.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 174
+  "series_days": 175
  },
  {
   "key": "xhs--九方云证券投资说",
@@ -490,7 +490,7 @@
   "avatar": "",
   "avatar_local": "avatars/xhs--九方云证券投资说.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 12
+  "series_days": 13
  },
  {
   "key": "xhs--九方陈凯文",
@@ -507,7 +507,7 @@
   "avatar": "",
   "avatar_local": "avatars/xhs--九方陈凯文.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 23
+  "series_days": 24
  },
  {
   "key": "xhs--余岳桐余扬",
@@ -524,7 +524,7 @@
   "avatar": "",
   "avatar_local": "avatars/xhs--余岳桐余扬.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 23
+  "series_days": 24
  },
  {
   "key": "xhs--小lu财经",
@@ -541,7 +541,7 @@
   "avatar": "",
   "avatar_local": "avatars/xhs--小lu财经.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 6
+  "series_days": 7
  },
  {
   "key": "xhs--张盟主张志丹",
@@ -558,7 +558,7 @@
   "avatar": "",
   "avatar_local": "avatars/xhs--张盟主张志丹.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 28
+  "series_days": 29
  },
  {
   "key": "xhs--财经小杨哥",
@@ -575,14 +575,14 @@
   "avatar": "",
   "avatar_local": "avatars/xhs--财经小杨哥.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 19
+  "series_days": 20
  },
  {
   "key": "ks--余岳桐余扬",
   "name": "余岳桐余扬",
   "platform": "快手号",
   "ip": "余岳桐",
-  "fans": 320829,
+  "fans": 320963,
   "fans_source": "xhh日快照",
   "works": null,
   "plays_total": null,
@@ -592,14 +592,14 @@
   "avatar": "",
   "avatar_local": "avatars/ks--余岳桐余扬.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 62
+  "series_days": 63
  },
  {
   "key": "ks--张盟主张志丹",
   "name": "张盟主张志丹",
   "platform": "快手号",
   "ip": "张盟主张志丹",
-  "fans": 52548,
+  "fans": 52578,
   "fans_source": "xhh日快照",
   "works": null,
   "plays_total": null,
@@ -609,14 +609,14 @@
   "avatar": "",
   "avatar_local": "avatars/ks--张盟主张志丹.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 73
+  "series_days": 74
  },
  {
   "key": "ks--经伟论",
   "name": "经伟论",
   "platform": "快手号",
   "ip": "黄伟(经伟论)",
-  "fans": 70309,
+  "fans": 70356,
   "fans_source": "xhh日快照",
   "works": null,
   "plays_total": null,
@@ -626,14 +626,14 @@
   "avatar": "",
   "avatar_local": "avatars/ks--经伟论.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 54
+  "series_days": 55
  },
  {
   "key": "ks--财经小杨哥",
   "name": "财经小杨哥",
   "platform": "快手号",
   "ip": "财经小杨哥",
-  "fans": 3044,
+  "fans": 3060,
   "fans_source": "xhh日快照",
   "works": null,
   "plays_total": null,
@@ -643,14 +643,14 @@
   "avatar": "",
   "avatar_local": "avatars/ks--财经小杨哥.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 51
+  "series_days": 52
  },
  {
   "key": "ks--陈凯文",
   "name": "陈凯文",
   "platform": "快手号",
   "ip": "陈凯文",
-  "fans": 1336,
+  "fans": 1364,
   "fans_source": "xhh日快照",
   "works": null,
   "plays_total": null,
@@ -660,7 +660,7 @@
   "avatar": "",
   "avatar_local": "avatars/ks--陈凯文.jpg",
   "videos_asof": "2026-12-01",
-  "series_days": 68
+  "series_days": 69
  },
  {
   "key": "tt--小lu说",
@@ -677,6 +677,6 @@
   "avatar": "",
   "avatar_local": "avatars/tt--小lu说.jpg",
   "videos_asof": "2026-11-27",
-  "series_days": 3
+  "series_days": 4
  }
 ]
