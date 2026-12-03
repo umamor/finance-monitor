@@ -561,14 +561,19 @@ function drawOverview(){
     series:[{name:"发布",type:"bar",data:days.map(d=>byDay[d].pub),barMaxWidth:14,itemStyle:{color:"#9AA5B5",borderRadius:[4,4,0,0]}}]},true);
   ovPub.resize();
   echarts.connect([ovPlay,ovPub]);
-  // 粉丝：每个平台把「区间开始前已有记录」的号逐日前向填充后求和（号数固定），纵轴 = 相对区间第一天的累计变化
-  const fdays=days.filter(x=>x<=state.maxD);const series=[],cov=[];
-  ["抖音号","视频号","小红书","快手号"].forEach(p=>{const all=ACCOUNTS.filter(a=>a.platform===p);const ac=all.map(a=>fansPts(a.key)).filter(fp=>fp.length&&fp[0][0]<=state.from);
-    cov.push(`${p.replace("号","")} ${ac.length}/${all.length}`);if(!ac.length)return;const base=ac.reduce((s,fp)=>s+valAt(fp,state.from),0);
-    const data=fdays.map(d=>ac.reduce((s,fp)=>s+valAt(fp,d),0)-base);const nm=p==="视频号"?p:p.replace("号","");
-    series.push({name:nm,type:"line",smooth:.3,showSymbol:false,lineStyle:{width:2,color:PCOL[p]},itemStyle:{color:PCOL[p]},data,
+  // 粉丝：每平台把「窗口内有记录」的号逐日求和。基准=各号自己的起算日——区间前已有记录的号从区间第一天算；
+  // 记录晚于区间起点的号（小红书/快手 11-27 才有记录）从其首条记录起算，图注标注；缺记录的天沿用前一天
+  const fdays=days.filter(x=>x<=state.maxD);const series=[],cov=[],lateNote=[];
+  ["抖音号","视频号","小红书","快手号"].forEach(p=>{const all=ACCOUNTS.filter(a=>a.platform===p);const ac=all.map(a=>fansPts(a.key)).filter(fp=>fp.length&&fp[0][0]<=state.to);
+    cov.push(`${p.replace("号","")} ${ac.length}/${all.length}`);if(!ac.length)return;
+    const late0=ac.map(fp=>fp[0][0]).filter(d0=>d0>state.from).sort()[0]||null;
+    if(late0)lateNote.push(`${p.replace("号","")}自${late0.slice(5)}起`);
+    const L=ac.map(fp=>{const fr=fp[0][0]>state.from?fp[0][0]:state.from;return {fr,base:valAt(fp,fr),fp};});
+    const data=fdays.map(d=>{let s=0,has=false;L.forEach(l=>{if(d<l.fr)return;has=true;s+=valAt(l.fp,d)-l.base;});return has?s:null;});
+    const nm=p==="视频号"?p:p.replace("号","");
+    series.push({name:nm,type:"line",smooth:.3,showSymbol:false,connectNulls:true,lineStyle:{width:2,color:PCOL[p]},itemStyle:{color:PCOL[p]},data,
       endLabel:{show:true,formatter:o=>`${nm} ${sfmt(o.value)}`,color:"#4A505A",fontSize:11.5,distance:6},labelLayout:{moveOverlap:"shiftY"},emphasis:{focus:"series"}});});
-  $("#ovFansHint").innerHTML=`纵轴 = 相对区间第一天<b>累计涨了多少粉</b>。只算区间开始前就有记录的号（${cov.join("、")}），缺记录的天沿用前一天。${series.length<2?"区间太早时多数号还没有记录，可缩短区间。":""}`;
+  $("#ovFansHint").innerHTML=`纵轴 = 相对<b>各自起算日</b>累计涨了多少粉。只算窗口内有记录的号（${cov.join("、")}）${lateNote.length?`；${lateNote.join("，")}（从首条记录起算）`:""}，缺记录的天沿用前一天。${series.length<2?"区间太早时多数号还没有记录，可缩短区间。":""}`;
   if(!ovFans)ovFans=echarts.init($("#ovFans"));
   ovFans.setOption({tooltip:{trigger:"axis",valueFormatter:v=>sfmt(v)},legend:{top:0,left:0,icon:"roundRect",itemWidth:10,itemHeight:4,textStyle:{color:"#4A505A",fontSize:12}},
     grid:{left:56,right:96,top:30,bottom:24},xAxis:{type:"category",data:fdays.map(x=>x.slice(5)),axisLabel:Object.assign({interval:Math.max(0,Math.floor(fdays.length/7))},AX),axisTick:{show:false},axisLine:{lineStyle:{color:"#D5D9DF"}}},
