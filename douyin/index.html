@@ -56,7 +56,7 @@ section[hidden]{display:none}
 .grid32{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
 table{width:100%;border-collapse:collapse}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
-th{color:var(--mut);font-weight:600;font-size:12px;border-bottom:1px solid var(--line);background:#FAFBFC;position:sticky;top:var(--hh,110px);z-index:12}
+th{color:var(--mut);font-weight:600;font-size:12px;border-bottom:1px solid var(--line);background:#FAFBFC}
 th.s{cursor:pointer}th.s:hover{color:var(--ink)}
 th.l,td.l{text-align:left}
 tbody tr:hover td,tr.click:hover td{background:#F7F9FC}
@@ -65,6 +65,7 @@ tr.click{cursor:pointer}
 /* 视频库表头固定：去掉 wrapper 的滚动上下文（否则 sticky 被锚死在 wrapper 里）；窄屏回退横滚 */
 #vidWrap{overflow:visible}
 @media (max-width:1250px){#vidWrap{overflow-x:auto}}
+#vidTbl th{position:sticky;top:var(--hh,110px);z-index:12}   /* 仅视频库表头滚动固定；其他表格不动（曾因全局 th sticky 把短表格表头顶到第二行上） */
 .up{color:var(--red);font-weight:650}.down{color:var(--grn);font-weight:650}.mut{color:var(--mut)}
 /* 平台标签：同色系浅底 + 圆点，身份不只靠颜色（还有文字） */
 .tag{display:inline-flex;align-items:center;gap:4px;padding:1px 7px 1px 6px;border-radius:6px;background:var(--graybg);color:var(--ink2);font-size:11.5px;font-weight:600;white-space:nowrap}
