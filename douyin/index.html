@@ -356,7 +356,7 @@ async function boot(){
   ACCOUNTS.forEach(a=>BYKEY[a.key]=a);
   const vs=await Promise.all(ACCOUNTS.map(a=>J("data/videos/"+encodeURIComponent(a.key)+".json").catch(()=>[])));
   ACCOUNTS.forEach((a,i)=>{VIDEOS[a.key]=vs[i]||[];VIDEOS[a.key].forEach(v=>ALLVIDS.push(enrich(v,a)));});
-  const days=ALLVIDS.map(v=>v.d).filter(Boolean).sort();
+  const days=[...new Set(ALLVIDS.map(v=>v.d).filter(Boolean).concat(...Object.values(SERIES).map(s=>Object.keys(s||{}))))].sort();
   state.maxD=days[days.length-1]||new Date().toISOString().slice(0,10);state.minD=days[0]||state.maxD;
   setRange(30);
   const nv=ALLVIDS.length;
