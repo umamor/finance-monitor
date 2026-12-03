@@ -4,46 +4,46 @@
    "id": "UCMM38YQdOaUiXMFlWzbRlXw",
    "title": "Amber聊財",
    "handle": "@ambersaysfinance",
-   "subs": 21400,
-   "views": 3460310,
+   "subs": 21500,
+   "views": 3478333,
    "videos": 103,
-   "asof": "2026-12-02"
+   "asof": "2026-12-03"
   },
   {
    "id": "UCZNlDT4tKgZS8R6sDuJWwMA",
    "title": "Amber放大鏡",
    "handle": "@AmberWithFinance",
    "subs": 2610,
-   "views": 308492,
+   "views": 308550,
    "videos": 20,
-   "asof": "2026-12-02"
+   "asof": "2026-12-03"
   },
   {
    "id": "UCsWtmTG0UkpuGeeAno4jiGQ",
    "title": "小鹿財經 Deer Finance",
    "handle": "@小鹿財經DeerFinance",
    "subs": 14200,
-   "views": 635366,
+   "views": 635456,
    "videos": 53,
-   "asof": "2026-12-02"
+   "asof": "2026-12-03"
   },
   {
    "id": "UCTueeHImxv4uLBQKsDEMqjQ",
    "title": "小Lu財經說",
    "handle": "@財經小鹿FinanceDeer",
    "subs": 2760,
-   "views": 472337,
+   "views": 472406,
    "videos": 32,
-   "asof": "2026-12-02"
+   "asof": "2026-12-03"
   },
   {
    "id": "UC5lCKye2u8Q0BoE5ggY9myw",
    "title": "Maple的理財森林",
    "handle": "@Maple-moneyforest",
-   "subs": 1080,
-   "views": 93982,
-   "videos": 22,
-   "asof": "2026-12-02"
+   "subs": 1090,
+   "views": 94393,
+   "videos": 23,
+   "asof": "2026-12-03"
   }
  ],
  "history": {
@@ -101,6 +101,12 @@
     "subs": 21400,
     "views": 3460310,
     "videos": 103
+   },
+   {
+    "date": "2026-12-03",
+    "subs": 21500,
+    "views": 3478333,
+    "videos": 103
    }
   ],
   "UCZNlDT4tKgZS8R6sDuJWwMA": [
@@ -156,6 +162,12 @@
     "date": "2026-12-02",
     "subs": 2610,
     "views": 308492,
+    "videos": 20
+   },
+   {
+    "date": "2026-12-03",
+    "subs": 2610,
+    "views": 308550,
     "videos": 20
    }
   ],
@@ -213,6 +225,12 @@
     "subs": 14200,
     "views": 635366,
     "videos": 53
+   },
+   {
+    "date": "2026-12-03",
+    "subs": 14200,
+    "views": 635456,
+    "videos": 53
    }
   ],
   "UCTueeHImxv4uLBQKsDEMqjQ": [
@@ -268,6 +286,12 @@
     "date": "2026-12-02",
     "subs": 2760,
     "views": 472337,
+    "videos": 32
+   },
+   {
+    "date": "2026-12-03",
+    "subs": 2760,
+    "views": 472406,
     "videos": 32
    }
   ],
@@ -325,6 +349,12 @@
     "subs": 1080,
     "views": 93982,
     "videos": 22
+   },
+   {
+    "date": "2026-12-03",
+    "subs": 1090,
+    "views": 94393,
+    "videos": 23
    }
   ]
  }

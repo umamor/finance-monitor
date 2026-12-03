@@ -489,7 +489,7 @@
   "link": "https://www.xiaohongshu.com/user/profile/6163582f000000000201a356",
   "avatar": "",
   "avatar_local": "avatars/xhs--九方云证券投资说.jpg",
-  "videos_asof": "2026-12-01",
+  "videos_asof": "2026-12-03",
   "series_days": 13
  },
  {
@@ -499,15 +499,15 @@
   "ip": "陈凯文",
   "fans": 974,
   "fans_source": "xhh日快照",
-  "works": 115,
+  "works": null,
   "plays_total": null,
   "latest": "",
-  "n_videos": 21,
+  "n_videos": 10,
   "link": "https://www.xiaohongshu.com/user/profile/69fc4b6c0000000001006c01",
   "avatar": "",
   "avatar_local": "avatars/xhs--九方陈凯文.jpg",
-  "videos_asof": "2026-12-01",
-  "series_days": 24
+  "videos_asof": "2026-12-03",
+  "series_days": 12
  },
  {
   "key": "xhs--余岳桐余扬",
@@ -516,15 +516,15 @@
   "ip": "余岳桐",
   "fans": 20491,
   "fans_source": "xhh日快照",
-  "works": 618,
+  "works": null,
   "plays_total": null,
   "latest": "",
-  "n_videos": 40,
+  "n_videos": 10,
   "link": "https://www.xiaohongshu.com/user/profile/64e0c159000000000200e124",
   "avatar": "",
   "avatar_local": "avatars/xhs--余岳桐余扬.jpg",
-  "videos_asof": "2026-12-01",
-  "series_days": 24
+  "videos_asof": "2026-12-03",
+  "series_days": 6
  },
  {
   "key": "xhs--小lu财经",
@@ -533,14 +533,14 @@
   "ip": "小lu(小鹿)",
   "fans": 9,
   "fans_source": "xhh日快照",
-  "works": null,
+  "works": 5,
   "plays_total": null,
   "latest": "",
-  "n_videos": 3,
+  "n_videos": 4,
   "link": "https://www.xiaohongshu.com/user/profile/69131d1d0000000037005473",
   "avatar": "",
   "avatar_local": "avatars/xhs--小lu财经.jpg",
-  "videos_asof": "2026-12-01",
+  "videos_asof": "2026-12-03",
   "series_days": 7
  },
  {
@@ -567,15 +567,15 @@
   "ip": "财经小杨哥",
   "fans": 1844,
   "fans_source": "xhh日快照",
-  "works": 112,
+  "works": null,
   "plays_total": null,
   "latest": "",
-  "n_videos": 17,
+  "n_videos": 10,
   "link": "https://www.xiaohongshu.com/user/profile/6936715f000000003702ae18",
   "avatar": "",
   "avatar_local": "avatars/xhs--财经小杨哥.jpg",
-  "videos_asof": "2026-12-01",
-  "series_days": 20
+  "videos_asof": "2026-12-03",
+  "series_days": 11
  },
  {
   "key": "ks--余岳桐余扬",
