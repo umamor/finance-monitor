@@ -354,8 +354,15 @@ async function boot(){
   INS=await NS("data/insights.json").catch(()=>null);
   HOT=await NS("data/hotlink.json").catch(()=>null);
   ACCOUNTS.forEach(a=>BYKEY[a.key]=a);
-  const vs=await Promise.all(ACCOUNTS.map(a=>J("data/videos/"+encodeURIComponent(a.key)+".json").catch(()=>[])));
-  ACCOUNTS.forEach((a,i)=>{VIDEOS[a.key]=vs[i]||[];VIDEOS[a.key].forEach(v=>ALLVIDS.push(enrich(v,a)));});
+  /* 视频：优先一次拉合并包 videos_all.json（46 请求→~8，跨境提速）；缺失时回退逐账号文件 */
+  let pack=null;
+  try{pack=await J("data/videos_all.json");}catch(e){pack=null;}
+  if(pack&&typeof pack==="object"){
+    ACCOUNTS.forEach(a=>{const arr=pack[a.key]||[];VIDEOS[a.key]=arr;arr.forEach(v=>ALLVIDS.push(enrich(v,a)));});
+  }else{
+    const vs=await Promise.all(ACCOUNTS.map(a=>J("data/videos/"+encodeURIComponent(a.key)+".json").catch(()=>[])));
+    ACCOUNTS.forEach((a,i)=>{VIDEOS[a.key]=vs[i]||[];VIDEOS[a.key].forEach(v=>ALLVIDS.push(enrich(v,a)));});
+  }
   const days=[...new Set(ALLVIDS.map(v=>v.d).filter(Boolean).concat(...Object.values(SERIES).map(s=>Object.keys(s||{}))))].sort();
   state.maxD=days[days.length-1]||new Date().toISOString().slice(0,10);state.minD=days[0]||state.maxD;
   setRange(30);
