@@ -187,6 +187,23 @@
   "series_days": 13
  },
  {
+  "key": "sph--湖北影视",
+  "name": "湖北影视",
+  "platform": "视频号",
+  "ip": "湖北广电",
+  "fans": null,
+  "fans_source": "无",
+  "works": 30,
+  "plays_total": 153159,
+  "latest": "2026年12月01日 18:00",
+  "n_videos": 30,
+  "link": "",
+  "avatar": "",
+  "avatar_local": "",
+  "videos_asof": "2026-12-04",
+  "series_days": 25
+ },
+ {
   "key": "sph--老黄财经",
   "name": "老黄财经",
   "platform": "视频号",
@@ -431,15 +448,15 @@
   "ip": "湖北广电",
   "fans": 439,
   "fans_source": "xhh表",
-  "works": 1,
-  "plays_total": 3775,
-  "latest": "2026-09-24",
-  "n_videos": 1,
+  "works": 2,
+  "plays_total": 3962,
+  "latest": "2026-12-01",
+  "n_videos": 2,
   "link": "https://www.douyin.com/user/MS4wLjABAAAABLtPACyT--YV7ht1uIKS2Nis3wJFwquIXrUDySMdeZXeSghhnz94cN-dPq0lnbI0",
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-42ui066tjc_267fe0412a4643468500c1b5b9f15dcf.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--湖北影视.jpg",
-  "videos_asof": "2026-11-27",
-  "series_days": 35
+  "videos_asof": "2026-12-04",
+  "series_days": 32
  },
  {
   "key": "dy--湖北经典音乐广播",
