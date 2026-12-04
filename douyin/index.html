@@ -351,12 +351,13 @@ async function boot(){
   ACCOUNTS=acc;SERIES=ser;YT=yt;
   /* 这两份每小时刷新（热榜站建站时顺带重算），不走缓存 */
   const NS=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(u);return r.json();});
-  INS=await NS("data/insights.json").catch(()=>null);
-  HOT=await NS("data/hotlink.json").catch(()=>null);
   ACCOUNTS.forEach(a=>BYKEY[a.key]=a);
-  /* 视频：优先一次拉合并包 videos_all.json（46 请求→~8，跨境提速）；缺失时回退逐账号文件 */
-  let pack=null;
-  try{pack=await J("data/videos_all.json");}catch(e){pack=null;}
+  /* 视频合并包 + insights + hotlink 三路并行（少一波跨境往返）；视频包缺失时回退逐账号文件 */
+  const [pack, insR, hotR]=await Promise.all([
+    J("data/videos_all.json").catch(()=>null),
+    NS("data/insights.json").catch(()=>null),
+    NS("data/hotlink.json").catch(()=>null)]);
+  INS=insR;HOT=hotR;
   if(pack&&typeof pack==="object"){
     ACCOUNTS.forEach(a=>{const arr=pack[a.key]||[];VIDEOS[a.key]=arr;arr.forEach(v=>ALLVIDS.push(enrich(v,a)));});
   }else{
