@@ -191,8 +191,8 @@
   "name": "湖北影视",
   "platform": "视频号",
   "ip": "湖北广电",
-  "fans": null,
-  "fans_source": "无",
+  "fans": 357,
+  "fans_source": "实测",
   "works": 30,
   "plays_total": 153159,
   "latest": "2026年12月01日 18:00",
@@ -201,7 +201,7 @@
   "avatar": "",
   "avatar_local": "",
   "videos_asof": "2026-12-04",
-  "series_days": 25
+  "series_days": 26
  },
  {
   "key": "sph--老黄财经",
