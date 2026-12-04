@@ -565,17 +565,17 @@
   "name": "张盟主张志丹",
   "platform": "小红书",
   "ip": "张盟主张志丹",
-  "fans": 17701,
-  "fans_source": "xhh日快照",
-  "works": 796,
+  "fans": 18000,
+  "fans_source": "实测(xhs页面)",
+  "works": null,
   "plays_total": null,
   "latest": "",
-  "n_videos": 41,
+  "n_videos": 9,
   "link": "https://www.xiaohongshu.com/user/profile/66c8601c000000001d03000c",
   "avatar": "",
   "avatar_local": "avatars/xhs--张盟主张志丹.jpg",
-  "videos_asof": "2026-12-01",
-  "series_days": 30
+  "videos_asof": "2026-12-04",
+  "series_days": 6
  },
  {
   "key": "xhs--财经小杨哥",
