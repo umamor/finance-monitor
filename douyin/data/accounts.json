@@ -108,15 +108,15 @@
   "ip": "小lu(小鹿)",
   "fans": 13,
   "fans_source": "跨快照实测",
-  "works": 4,
-  "plays_total": 19243,
-  "latest": "2026年12月03日 13:07",
-  "n_videos": 4,
+  "works": 6,
+  "plays_total": 22430,
+  "latest": "2026年12月07日 08:30",
+  "n_videos": 6,
   "link": "",
   "avatar": "",
   "avatar_local": "avatars/sph--小lu财经说.jpg",
-  "videos_asof": "2026-12-04",
-  "series_days": 11
+  "videos_asof": "2026-12-08",
+  "series_days": 30
  },
  {
   "key": "sph--年糕学涨",
@@ -252,7 +252,7 @@
   "avatar": "",
   "avatar_local": "avatars/sph--郝郝说.jpg",
   "videos_asof": "2026-12-08",
-  "series_days": 298
+  "series_days": 315
  },
  {
   "key": "dy--Amber聊财",
