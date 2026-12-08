@@ -192,16 +192,16 @@
   "platform": "视频号",
   "ip": "湖北广电",
   "fans": 357,
-  "fans_source": "实测",
+  "fans_source": "跨快照实测",
   "works": 30,
-  "plays_total": 153159,
+  "plays_total": 153173,
   "latest": "2026年12月01日 18:00",
   "n_videos": 30,
   "link": "",
   "avatar": "",
   "avatar_local": "",
-  "videos_asof": "2026-12-04",
-  "series_days": 55
+  "videos_asof": "2026-12-08",
+  "series_days": 54
  },
  {
   "key": "sph--老黄财经",
