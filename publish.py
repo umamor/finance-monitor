@@ -3,6 +3,7 @@
 用法: python -X utf8 publish.py
 同步: 每日热榜/site → hot/ ；账号矩阵数据站(E:\\账号数据\\site_web) → douyin/（沿用原地址，排除 preview）
 """
+import os
 import shutil
 import subprocess
 import sys
@@ -84,7 +85,49 @@ def push_retry(n=3) -> bool:
     return False
 
 
+LOCK = REPO / ".publish.lock"
+
+
+def _lock_acquire(timeout=900, stale=1200):
+    """跨进程发布互斥：两个 publish 同时跑会 git 撞车（2026-12-08 热点任务撞守望发布实锤）。
+    锁定文件 O_EXCL 创建；超过 stale 秒视为死锁强制接管；等待超 timeout 放弃。"""
+    t0 = time.time()
+    while True:
+        try:
+            fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, f"{os.getpid()} {datetime.now():%Y-%m-%d %H:%M:%S}\n".encode())
+            os.close(fd)
+            return True
+        except FileExistsError:
+            try:
+                if time.time() - LOCK.stat().st_mtime > stale:
+                    LOCK.unlink()
+                    continue
+            except Exception:  # noqa: BLE001
+                pass
+            if time.time() - t0 > timeout:
+                return False
+            time.sleep(5)
+
+
+def _lock_release():
+    try:
+        LOCK.unlink()
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def main():
+    if not _lock_acquire():
+        print("[失败] 等待发布锁超时（另一发布进程未结束）")
+        sys.exit(1)
+    try:
+        _main()
+    finally:
+        _lock_release()
+
+
+def _main():
     sync(TOOLS / "每日热榜" / "site", REPO / "hot")
     sync(ACC_SITE, REPO / "douyin", ignore=["preview"])   # 账号矩阵数据站（全平台）
     run("git", "add", "-A")
