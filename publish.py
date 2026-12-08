@@ -85,7 +85,7 @@ def push_retry(n=3) -> bool:
     return False
 
 
-LOCK = REPO / ".publish.lock"
+LOCK = REPO.parent / ".fmpush_publish.lock"   # ⚠ 放在仓库外：放仓库内会被 git add -A 误提交（2026-12-08 实锤一次）
 
 
 def _lock_acquire(timeout=900, stale=1200):
