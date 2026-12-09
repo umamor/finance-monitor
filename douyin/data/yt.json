@@ -23,8 +23,8 @@
    "title": "小鹿財經 Deer Finance",
    "handle": "@小鹿財經DeerFinance",
    "subs": 14200,
-   "views": 634439,
-   "videos": 51,
+   "views": 634482,
+   "videos": 50,
    "asof": "2026-12-09"
   },
   {
@@ -32,7 +32,7 @@
    "title": "小Lu財經說",
    "handle": "@財經小鹿FinanceDeer",
    "subs": 2760,
-   "views": 472761,
+   "views": 472807,
    "videos": 32,
    "asof": "2026-12-09"
   },
@@ -40,8 +40,8 @@
    "id": "UC5lCKye2u8Q0BoE5ggY9myw",
    "title": "Maple的理財森林",
    "handle": "@Maple-moneyforest",
-   "subs": 1120,
-   "views": 99185,
+   "subs": 1130,
+   "views": 99466,
    "videos": 24,
    "asof": "2026-12-09"
   }
@@ -301,8 +301,8 @@
    {
     "date": "2026-12-09",
     "subs": 14200,
-    "views": 634439,
-    "videos": 51
+    "views": 634482,
+    "videos": 50
    }
   ],
   "UCTueeHImxv4uLBQKsDEMqjQ": [
@@ -387,7 +387,7 @@
    {
     "date": "2026-12-09",
     "subs": 2760,
-    "views": 472761,
+    "views": 472807,
     "videos": 32
    }
   ],
@@ -472,8 +472,8 @@
    },
    {
     "date": "2026-12-09",
-    "subs": 1120,
-    "views": 99185,
+    "subs": 1130,
+    "views": 99466,
     "videos": 24
    }
   ]
