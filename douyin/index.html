@@ -171,6 +171,20 @@ details.more[open] summary{margin-bottom:8px}
 .ipd.on{background:#EEF1F5;color:var(--ink)}.ipd.zero{background:transparent;color:#C3C8CF;border:1px dashed #D5D9DF}.ipd.none{color:#DDE0E5;font-weight:400}
 @media(max-width:1180px){.kpis,.kpis.k6{grid-template-columns:repeat(3,minmax(0,1fr))}.pcards{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2,.grid32{grid-template-columns:minmax(0,1fr)}.fresh{margin-left:0}}
 @media(max-width:640px){header{position:static}nav{overflow-x:auto;flex-wrap:nowrap}.kpis,.kpis.k6,.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}.hwrap,nav,main{padding-left:12px;padding-right:12px}.mk{grid-template-columns:repeat(2,minmax(0,1fr))}.alerts{grid-template-columns:minmax(0,1fr)}.range{margin-left:0}.story{flex-direction:column;gap:8px}.kpi .ksp{display:none}}
+/* ================= 平台风向 ================= */
+#pfList{display:flex;flex-direction:column;gap:10px}
+.pfcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+.pfhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pfd{color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums}
+.pftitle{font-weight:700;font-size:15.5px;color:var(--ink);text-decoration:none}
+a.pftitle:hover{text-decoration:underline;color:var(--acc)}
+.pfsum{color:var(--ink2);font-size:13.5px;line-height:1.65;margin-top:7px}
+.pfwhy{margin-top:9px;padding:8px 12px;background:#FBF6EA;border-left:3px solid var(--gold);border-radius:4px;font-size:13.5px;line-height:1.65}
+.pfwhy b{color:var(--gold)}
+.pfsrc{margin-top:6px;color:var(--mut);font-size:12px}
+.pfchip{display:inline-block;padding:1px 8px;border-radius:9px;font-size:12px;line-height:18px}
+.pfchip.p{background:var(--accbg);color:var(--acc)}
+.pfchip.t{background:#F7F0E3;color:#8A6A2F}
 </style>
 </head>
 <body>
@@ -185,6 +199,7 @@ details.more[open] summary{margin-bottom:8px}
     <div class="tab" data-tab="check">今日体检<span class="n" id="nAlert" hidden></span></div>
     <div class="tab" data-tab="content">内容</div>
     <div class="tab" data-tab="hot">热点联动</div>
+    <div class="tab" data-tab="platform">平台风向</div>
     <div class="tab" data-tab="videos">视频库</div>
     <div class="tab" data-tab="yt">海外 YouTube</div>
     <div class="range" id="rangeBox">
@@ -293,6 +308,17 @@ details.more[open] summary{margin-bottom:8px}
     </div>
   </section>
 
+  <!-- ============ 平台风向 ============ -->
+  <section id="tab-platform" hidden>
+    <div class="note"><b>说明：</b>监控各平台<strong>规则 / 功能 / 政策</strong>更新，每条附「变现点」解读——从平台变化里找我们能用上的流量扶持、电商路径与合规红线。数据源：官方公告 + 权威媒体（自动采集 + 人工复核）。</div>
+    <div class="filters">
+      <select id="pfPlat"><option value="">全部平台</option></select>
+      <select id="pfTag"><option value="">全部类型</option></select>
+      <span class="mut" id="pfCount"></span>
+    </div>
+    <div id="pfList"></div>
+  </section>
+
   <!-- ============ 视频库 ============ -->
   <section id="tab-videos" hidden>
     <div class="card">
@@ -327,7 +353,7 @@ details.more[open] summary{margin-bottom:8px}
 <script src="echarts.min.js"></script>
 <script>
 /* ================= 数据 ================= */
-let ACCOUNTS=[],SERIES={},VIDEOS={},YT=null,ALLVIDS=[],INS=null,HOT=null,BYKEY={};
+let ACCOUNTS=[],SERIES={},VIDEOS={},YT=null,ALLVIDS=[],INS=null,HOT=null,BYKEY={},PNEWS=null,PF={plat:"",tag:""};
 const PLAT_CLS={"抖音号":"dy","视频号":"sph","小红书":"xhs","快手号":"ks","头条号":"tt"};
 const LV={red:"紧急",amber:"注意",green:"亮点",gray:"数据"};
 const state={from:"",to:"",tab:"overview",al:"all",hotf:"all",sortA:{k:"score",d:1},sortV:{k:"d",d:-1},page:0,pageSize:50,
@@ -353,11 +379,12 @@ async function boot(){
   const NS=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(u);return r.json();});
   ACCOUNTS.forEach(a=>BYKEY[a.key]=a);
   /* 视频合并包 + insights + hotlink 三路并行（少一波跨境往返）；视频包缺失时回退逐账号文件 */
-  const [pack, insR, hotR]=await Promise.all([
+  const [pack, insR, hotR, pnR]=await Promise.all([
     J("data/videos_all.json").catch(()=>null),
     NS("data/insights.json").catch(()=>null),
-    NS("data/hotlink.json").catch(()=>null)]);
-  INS=insR;HOT=hotR;
+    NS("data/hotlink.json").catch(()=>null),
+    NS("data/platform_news.json").catch(()=>null)]);
+  INS=insR;HOT=hotR;PNEWS=pnR;
   if(pack&&typeof pack==="object"){
     ACCOUNTS.forEach(a=>{const arr=pack[a.key]||[];VIDEOS[a.key]=arr;arr.forEach(v=>ALLVIDS.push(enrich(v,a)));});
   }else{
@@ -407,8 +434,8 @@ function setRange(n){const to=state.maxD;let from=n?dayAdd(to,-(n-1)):state.minD
   document.querySelectorAll("#presets .btn").forEach(b=>b.classList.toggle("on",(+b.dataset.d)===n));}
 function goTab(t){state.tab=t;document.querySelectorAll("#tabs .tab").forEach(x=>x.classList.toggle("on",x.dataset.tab===t));
   document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="tab-"+t);
-  $("#rangeBox").style.display=(t==="check"||t==="hot"||t==="yt")?"none":"flex";
-  history.replaceState(null,"","#"+t);if(t==="yt")drawYt();if(t==="overview")drawOverview();}
+  $("#rangeBox").style.display=(t==="check"||t==="hot"||t==="yt"||t==="platform")?"none":"flex";
+  history.replaceState(null,"","#"+t);if(t==="yt")drawYt();if(t==="overview")drawOverview();if(t==="platform")drawPlatform();}
 function initUi(){
   $("#dFrom").onchange=e=>{state.from=e.target.value;document.querySelectorAll("#presets .btn").forEach(b=>b.classList.remove("on"));renderAll();};
   $("#dTo").onchange=e=>{state.to=e.target.value;document.querySelectorAll("#presets .btn").forEach(b=>b.classList.remove("on"));renderAll();};
@@ -741,7 +768,6 @@ function renderToday(){
     <td class="l">${(t.fit||[]).length?t.fit.map(f=>`<b>${esc(f.ip)}</b> <span class="mut">${f.med.toFixed(1)}×</span>`).join("　"):'<span class="mut">非核心财经类，按账号定位自行判断</span>'}</td></tr>`).join("")||'<tr><td colspan="5" class="nodata">无</td></tr>';
 }
 
-/* ================= 视频库 ================= */
 function filteredVids(){return ALLVIDS.filter(v=>inRange(v.d)&&(!state.vPlat||v.plat===state.vPlat)&&(!state.vAcc||v.key===state.vAcc)
   &&(!state.vTag||(state.vTag==="hit"?(v.mature&&v.rel>=3):(v.mature&&v.rel!=null&&v.rel<=1/3)))&&(!state.vQ||(v.t||"").toLowerCase().includes(state.vQ.toLowerCase())));}
 function renderVideos(){
@@ -819,6 +845,30 @@ function renderYt(){if(!YT)return;const chs=YT.channels||[];
     const d=(last&&ref&&last.subs!=null&&ref.subs!=null)?last.subs-ref.subs:null;
     return `<tr><td class="l"><b>${esc(c.title)}</b> <span class="mut">${esc(c.handle||"")}</span></td><td>${fmt(c.subs)}</td><td>${d==null?"—":`<span class="${d>=0?"up":"down"}">${sfmt(d)}</span>`}</td><td>${fmt(c.views)}</td><td>${c.videos||"—"}</td><td class="mut">${c.asof||""}</td></tr>`;}).join("");}
 let ytChart=null;
+/* ================= 平台风向 ================= */
+function drawPlatform(){
+  if(!PNEWS){$("#pfList").innerHTML='<div class="nodata">暂无平台动态数据（platform_news.json 未生成）</div>';return;}
+  const items=PNEWS.items||[];
+  const plats=[...new Set(items.map(x=>x.plat))];
+  const tags=[...new Set(items.flatMap(x=>x.tags||[]))];
+  const sp=$("#pfPlat"),st=$("#pfTag");
+  if(sp.options.length<=1){
+    plats.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;sp.appendChild(o);});
+    tags.forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;st.appendChild(o);});
+    sp.onchange=()=>{PF.plat=sp.value;drawPlatform();};
+    st.onchange=()=>{PF.tag=st.value;drawPlatform();};
+  }
+  const list=items.filter(x=>(!PF.plat||x.plat===PF.plat)&&(!PF.tag||(x.tags||[]).includes(PF.tag)));
+  $("#pfCount").textContent=`更新于 ${PNEWS.updated||"—"} · 共 ${items.length} 条 · 当前 ${list.length} 条`;
+  const chip=(t,c)=>`<span class="pfchip ${c}">${esc(t)}</span>`;
+  $("#pfList").innerHTML=list.map(x=>`<div class="pfcard">
+    <div class="pfhead"><span class="pfd">${esc(x.d)}</span>${chip(x.plat,"p")}${(x.tags||[]).map(t=>chip(t,"t")).join("")}
+      ${x.url?`<a class="pftitle" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:`<span class="pftitle">${esc(x.title)}</span>`}</div>
+    <div class="pfsum">${esc(x.sum)}</div>
+    ${x.why?`<div class="pfwhy"><b>变现点：</b>${esc(x.why)}</div>`:""}
+    ${x.src?`<div class="pfsrc">来源：${esc(x.src)}</div>`:""}
+  </div>`).join("")||'<div class="nodata">无匹配条目</div>';
+}
 function drawYt(){if(!YT||!window.echarts)return;const hist=YT.history||{},chs=YT.channels||[];const days=[...new Set(Object.values(hist).flat().map(r=>r.date))].sort();
   const colors=["#3E4C63","#D6392F","#1E9E5A","#2F6FD6","#8E6AA8"];
   if(!ytChart)ytChart=echarts.init($("#ytChart"));
