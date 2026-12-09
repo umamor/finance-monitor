@@ -665,17 +665,18 @@ function renderAccounts(){
   const ia=INS?INS.accounts:{};
   let rows=ACCOUNTS.filter(a=>(!state.fPlat||a.platform===state.fPlat)&&(!state.fIp||a.ip===state.fIp)&&(!state.fQ||(a.name+a.ip).toLowerCase().includes(state.fQ.toLowerCase())));
   const win=k=>ALLVIDS.filter(v=>v.key===k&&inRange(v.d));
-  const M=a=>{const x=ia[a.key]||{},vs=win(a.key);return{score:x.score==null?999:x.score,fans:a.fans||0,f7:x.fans7==null?-1e12:x.fans7,pub:vs.length,base:x.base||0,trend:x.trend==null?-1:x.trend,idle:x.idle==null?-1:x.idle,hit:x.hit||0};};
+  const M=a=>{const x=ia[a.key]||{},vs=win(a.key);return{score:x.score==null?999:x.score,fans:a.fans||0,f7:x.fans7==null?-1e12:x.fans7,v7:a.v7==null?-1e12:a.v7,pub:vs.length,base:x.base||0,trend:x.trend==null?-1:x.trend,idle:x.idle==null?-1:x.idle,hit:x.hit||0};};
   const s=state.sortA;rows.sort((a,b)=>{if(s.k==="name")return s.d*a.name.localeCompare(b.name,"zh");return s.d*(M(a)[s.k]-M(b)[s.k]);});
-  $("#accCount").textContent=`共 ${rows.length} 个账号 · 卡片按粉丝排序，下方明细按健康分排序 · 「区间」= 右上角统计区间`;
+  $("#accCount").textContent=`共 ${rows.length} 个账号 · 卡片按粉丝排序，下方明细按健康分排序 · 「区间」= 右上角统计区间 · 「短视频涨粉」=近7日发布作品的涨粉合计（不含直播）`;
   renderCards(rows);
   const th=(k,l,cls)=>`<th class="s ${cls||""}" onclick="thClick('sortA','${k}')">${l}${arrow("sortA",k)}</th>`;
-  $("#accTbl").innerHTML=`<thead><tr>${th("name","账号","l")}<th>平台</th><th class="l">IP</th>${th("score","健康分")}${th("fans","粉丝")}${th("f7","近7天涨粉")}${th("idle","距上次发布")}<th>平时节奏</th>${th("pub","区间发布")}${th("base","自身基准播放")}${th("trend","近期趋势")}${th("hit","近30条爆款/扑街")}<th class="l">主要问题</th></tr></thead><tbody>`+
+  $("#accTbl").innerHTML=`<thead><tr>${th("name","账号","l")}<th>平台</th><th class="l">IP</th>${th("score","健康分")}${th("fans","粉丝")}${th("f7","近7天涨粉")}${th("v7","短视频涨粉")}${th("idle","距上次发布")}<th>平时节奏</th>${th("pub","区间发布")}${th("base","自身基准播放")}${th("trend","近期趋势")}${th("hit","近30条爆款/扑街")}<th class="l">主要问题</th></tr></thead><tbody>`+
     rows.map(a=>{const x=ia[a.key]||{},vs=win(a.key);const top=(x.issues||[]).find(i=>i.level==="red")||(x.issues||[]).find(i=>i.level==="amber")||(x.issues||[]).find(i=>i.level==="gray");
       const tr=x.trend;const trS=tr==null?'<span class="mut">—</span>':`<span class="${tr>=1?"up":"down"}">${tr>=1?"↑":"↓"} ${Math.round(tr*100)}%</span>`;
       const idle=x.idle==null?"—":(x.idle===0?"当天":x.idle+" 天");const idleC=(x.issues||[]).some(i=>i.code==="stopped")?"up":(x.issues||[]).some(i=>i.code==="slow")?"":"mut";
       return `<tr class="click" onclick="openDrawer('${esc(a.key)}')"><td class="l">${nameHTML(a)}</td><td>${platTag(a.platform)}</td><td class="l mut">${esc(a.ip)}</td>
       <td>${x.status==="停更"?'<span class="pill gray">已停更</span>':scoreHTML(x.score)}</td><td>${fmt(a.fans)}</td><td>${x.fans7==null?'<span class="mut">—</span>':`<span class="${x.fans7>=0?"up":"down"}">${sfmt(x.fans7)}</span>`}</td>
+      <td>${a.v7==null?'<span class="mut">—</span>':`<span class="${a.v7>=0?"up":"down"}">${sfmt(a.v7)}</span>`}</td>
       <td class="${idleC}">${idle}</td><td class="mut">${x.gap?`${x.gap} 天一更`:"—"}</td><td>${vs.length}</td><td>${fmt(x.base)}</td><td>${trS}</td>
       <td>${x.nmat?`<span class="up">${x.hit}</span> / <span class="down">${x.flop}</span>`:'<span class="mut">—</span>'}</td>
       <td class="l" style="max-width:300px;overflow:hidden;text-overflow:ellipsis">${top?`<span class="pill ${top.level}">${LV[top.level]}</span> ${esc(top.text)}`:'<span class="pill green">正常</span>'}</td></tr>`;}).join("")+"</tbody>";
