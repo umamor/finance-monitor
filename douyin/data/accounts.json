@@ -438,16 +438,16 @@
   "ip": "小lu(小鹿)",
   "fans": 45,
   "fans_source": "实时监测",
-  "works": 1,
-  "plays_total": 261,
-  "latest": "2026-11-23",
-  "n_videos": 1,
+  "works": 7,
+  "plays_total": 15022,
+  "latest": "2026-12-11",
+  "n_videos": 7,
   "link": "https://www.douyin.com/user/MS4wLjABAAAA456DaZhf6bdFX1MRlbCDTHpcNQ9FCaO8n6UFDJd4Baxp288gA6mu_T04muATsBpE",
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_ooqACXof9CAECAF9sAkI3z0AA6AkgafD2MIDEW.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--小lu财经.jpg",
-  "videos_asof": "2026-12-01",
-  "series_days": 19,
-  "v7": null
+  "videos_asof": "2026-12-11",
+  "series_days": 13,
+  "v7": 30
  },
  {
   "key": "dy--桐哥论市",
