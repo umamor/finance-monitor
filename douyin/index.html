@@ -694,7 +694,7 @@ function renderAccounts(){
   const win=k=>ALLVIDS.filter(v=>v.key===k&&inRange(v.d));
   const M=a=>{const x=ia[a.key]||{},vs=win(a.key);return{score:x.score==null?999:x.score,fans:a.fans||0,f7:x.fans7==null?-1e12:x.fans7,v7:a.v7==null?-1e12:a.v7,pub:vs.length,base:x.base||0,trend:x.trend==null?-1:x.trend,idle:x.idle==null?-1:x.idle,hit:x.hit||0};};
   const s=state.sortA;rows.sort((a,b)=>{if(s.k==="name")return s.d*a.name.localeCompare(b.name,"zh");return s.d*(M(a)[s.k]-M(b)[s.k]);});
-  $("#accCount").textContent=`共 ${rows.length} 个账号 · 卡片按粉丝排序，下方明细按健康分排序 · 「区间」= 右上角统计区间 · 「短视频涨粉」=近7日发布作品的涨粉合计（不含直播）`;
+  $("#accCount").textContent=`共 ${rows.length} 个账号 · 卡片按粉丝排序，下方明细按健康分排序 · 「区间」= 右上角统计区间 · 「短视频涨粉」=近7日发布作品的涨粉合计（作品级口径，不含直播等其他关注方式）`;
   renderCards(rows);
   const th=(k,l,cls)=>`<th class="s ${cls||""}" onclick="thClick('sortA','${k}')">${l}${arrow("sortA",k)}</th>`;
   $("#accTbl").innerHTML=`<thead><tr>${th("name","账号","l")}<th>平台</th><th class="l">IP</th>${th("score","健康分")}${th("fans","粉丝")}${th("f7","近7天涨粉")}${th("v7","短视频涨粉")}${th("idle","距上次发布")}<th>平时节奏</th>${th("pub","区间发布")}${th("base","自身基准播放")}${th("trend","近期趋势")}${th("hit","近30条爆款/扑街")}<th class="l">主要问题</th></tr></thead><tbody>`+
