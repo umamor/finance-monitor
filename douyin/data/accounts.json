@@ -15,7 +15,7 @@
   "avatar_local": "avatars/sph--Amber聊財.jpg",
   "videos_asof": "2026-12-11",
   "series_days": 31,
-  "v7": 16
+  "v7": 11
  },
  {
   "key": "sph--九方首席张志丹",
@@ -33,7 +33,7 @@
   "avatar_local": "avatars/sph--九方首席张志丹.jpg",
   "videos_asof": "2026-12-11",
   "series_days": 458,
-  "v7": 24
+  "v7": 12
  },
  {
   "key": "sph--九方首席说",
@@ -51,7 +51,7 @@
   "avatar_local": "avatars/sph--九方首席说.jpg",
   "videos_asof": "2026-12-11",
   "series_days": 281,
-  "v7": 89
+  "v7": 82
  },
  {
   "key": "sph--九方首席陈凯文",
@@ -87,7 +87,7 @@
   "avatar_local": "avatars/sph--余岳桐余扬.jpg",
   "videos_asof": "2026-12-11",
   "series_days": 559,
-  "v7": 19
+  "v7": null
  },
  {
   "key": "sph--大A财经小杨哥",
@@ -123,7 +123,7 @@
   "avatar_local": "avatars/sph--小lu财经说.jpg",
   "videos_asof": "2026-12-11",
   "series_days": 31,
-  "v7": 67
+  "v7": 62
  },
  {
   "key": "sph--年糕学涨",
@@ -177,7 +177,7 @@
   "avatar_local": "avatars/sph--楚观财经.jpg",
   "videos_asof": "2026-12-11",
   "series_days": 45,
-  "v7": 2
+  "v7": 0
  },
  {
   "key": "sph--湖北卫视-财话",
@@ -231,7 +231,7 @@
   "avatar_local": "avatars/sph--老黄财经.jpg",
   "videos_asof": "2026-12-11",
   "series_days": 758,
-  "v7": 30
+  "v7": 19
  },
  {
   "key": "sph--财经卓哥",
@@ -284,8 +284,8 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-avt-0015_8f66ffd69167fad5f6afa9caaf8a5546.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--Amber聊财.jpg",
   "videos_asof": "2026-12-07",
-  "series_days": 38,
-  "v7": 30
+  "series_days": 39,
+  "v7": 17
  },
  {
   "key": "dy--A股张盟主",
@@ -302,7 +302,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813c001_oc6FVAAemCAbEGO6CiFEgVDWAuA98ZAIEnfcCh.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--A股张盟主.jpg",
   "videos_asof": "2026-12-07",
-  "series_days": 328,
+  "series_days": 329,
   "v7": null
  },
  {
@@ -320,8 +320,8 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-avt-0015_e0efda7520131207435d14a893f6d0f2.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--九方余岳桐.jpg",
   "videos_asof": "2026-12-07",
-  "series_days": 499,
-  "v7": 11
+  "series_days": 500,
+  "v7": null
  },
  {
   "key": "dy--九方张盟主张志丹",
@@ -338,8 +338,8 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813c001_oM6Fq1ArEirsv2AAf9mAXBQC1IQKCCAfgABiD9.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--九方张盟主张志丹.jpg",
   "videos_asof": "2026-12-07",
-  "series_days": 634,
-  "v7": 14
+  "series_days": 635,
+  "v7": 7
  },
  {
   "key": "dy--九方经伟论黄伟",
@@ -356,8 +356,8 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-avt-0015_7f7363a0a206eabefb48d9ae71141d49.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--九方经伟论黄伟.jpg",
   "videos_asof": "2026-12-07",
-  "series_days": 952,
-  "v7": 3
+  "series_days": 953,
+  "v7": null
  },
  {
   "key": "dy--九方财经",
@@ -374,7 +374,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_okDCBpNAAe1B9v9bAAA90hfOAgAiHxingEFIbM.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--九方财经.jpg",
   "videos_asof": "2026-12-07",
-  "series_days": 318,
+  "series_days": 319,
   "v7": 0
  },
  {
@@ -392,7 +392,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_oYdcEDB6NBAhDgAtAwi7Ae1ABAbgKCQIIifHGi.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--九方财经剧场.jpg",
   "videos_asof": "2026-12-07",
-  "series_days": 148,
+  "series_days": 149,
   "v7": null
  },
  {
@@ -410,7 +410,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813c000-ce_owECIAEAe7uAAUB1AiA7fRan5a8AKiAwePXREY.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--九方陈凯文.jpg",
   "videos_asof": "2026-12-07",
-  "series_days": 174,
+  "series_days": 175,
   "v7": 1
  },
  {
@@ -428,7 +428,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813c000-ce_oYjgABNEPAisE5AfAw7F2e1ohCegQAYFiIiEAE.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--凯文股道.jpg",
   "videos_asof": "2026-12-07",
-  "series_days": 52,
+  "series_days": 53,
   "v7": null
  },
  {
@@ -446,8 +446,8 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813_ooqACXof9CAECAF9sAkI3z0AA6AkgafD2MIDEW.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--小lu财经.jpg",
   "videos_asof": "2026-12-11",
-  "series_days": 13,
-  "v7": 30
+  "series_days": 14,
+  "v7": 15
  },
  {
   "key": "dy--桐哥论市",
@@ -464,7 +464,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813c001_o83rEeFWAjD1IlvCAADAINAq94pgACAAAgEpfH.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--桐哥论市.jpg",
   "videos_asof": "2026-11-27",
-  "series_days": 22,
+  "series_days": 23,
   "v7": null
  },
  {
@@ -482,7 +482,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-42ui066tjc_267fe0412a4643468500c1b5b9f15dcf.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--湖北影视.jpg",
   "videos_asof": "2026-12-07",
-  "series_days": 39,
+  "series_days": 40,
   "v7": null
  },
  {
@@ -500,7 +500,7 @@
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-42ui066tjc_99d2588ab65b4fd386270fcf78443dcb.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--湖北经典音乐广播.jpg",
   "videos_asof": "2026-12-07",
-  "series_days": 46,
+  "series_days": 47,
   "v7": null
  },
  {
@@ -518,8 +518,8 @@
   "avatar": "",
   "avatar_local": "avatars/dy--财经小杨哥.jpg",
   "videos_asof": "2026-12-07",
-  "series_days": 189,
-  "v7": 1
+  "series_days": 190,
+  "v7": null
  },
  {
   "key": "xhs--九方云证券投资说",
@@ -537,7 +537,7 @@
   "avatar_local": "avatars/xhs--九方云证券投资说.jpg",
   "videos_asof": "2026-12-11",
   "series_days": 15,
-  "v7": 6
+  "v7": 5
  },
  {
   "key": "xhs--九方财经剧场",
@@ -591,7 +591,7 @@
   "avatar_local": "avatars/xhs--余岳桐余扬.jpg",
   "videos_asof": "2026-12-11",
   "series_days": 12,
-  "v7": 10
+  "v7": 5
  },
  {
   "key": "xhs--小lu财经",
@@ -609,7 +609,7 @@
   "avatar_local": "avatars/xhs--小lu财经.jpg",
   "videos_asof": "2026-12-11",
   "series_days": 14,
-  "v7": 17
+  "v7": 5
  },
  {
   "key": "xhs--张盟主张志丹",
@@ -627,7 +627,7 @@
   "avatar_local": "avatars/xhs--张盟主张志丹.jpg",
   "videos_asof": "2026-12-11",
   "series_days": 12,
-  "v7": 36
+  "v7": 29
  },
  {
   "key": "xhs--财经小杨哥",
@@ -663,7 +663,7 @@
   "avatar_local": "avatars/ks--余岳桐余扬.jpg",
   "videos_asof": "2026-12-07",
   "series_days": 67,
-  "v7": 6
+  "v7": null
  },
  {
   "key": "ks--张盟主张志丹",
@@ -675,7 +675,7 @@
   "works": null,
   "plays_total": null,
   "latest": "2026-12-06 12:44:40",
-  "n_videos": 131,
+  "n_videos": 132,
   "link": "https://www.kuaishou.com/profile/3xgrhc2m27bd3ns",
   "avatar": "",
   "avatar_local": "avatars/ks--张盟主张志丹.jpg",
@@ -693,13 +693,13 @@
   "works": null,
   "plays_total": null,
   "latest": "2026-12-04 16:11:11",
-  "n_videos": 59,
+  "n_videos": 60,
   "link": "https://www.kuaishou.com/profile/3xjqgie8heij6k4",
   "avatar": "",
   "avatar_local": "avatars/ks--经伟论.jpg",
   "videos_asof": "2026-12-07",
   "series_days": 60,
-  "v7": 0
+  "v7": null
  },
  {
   "key": "ks--财经小杨哥",
@@ -711,13 +711,13 @@
   "works": null,
   "plays_total": null,
   "latest": "2026-12-04 16:40:45",
-  "n_videos": 54,
+  "n_videos": 55,
   "link": "https://www.kuaishou.com/profile/3xgevbam3uy28ys",
   "avatar": "",
   "avatar_local": "avatars/ks--财经小杨哥.jpg",
   "videos_asof": "2026-12-07",
   "series_days": 56,
-  "v7": 1
+  "v7": null
  },
  {
   "key": "ks--陈凯文",
@@ -735,7 +735,7 @@
   "avatar_local": "avatars/ks--陈凯文.jpg",
   "videos_asof": "2026-12-07",
   "series_days": 73,
-  "v7": 5
+  "v7": 0
  },
  {
   "key": "tt--小lu说",
