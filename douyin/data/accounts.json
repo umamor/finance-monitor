@@ -402,16 +402,16 @@
   "ip": "陈凯文",
   "fans": 187929,
   "fans_source": "实时监测",
-  "works": 202,
-  "plays_total": 551093,
-  "latest": "2026-12-05",
-  "n_videos": 202,
+  "works": 206,
+  "plays_total": 605839,
+  "latest": "2026-12-09",
+  "n_videos": 206,
   "link": "https://www.douyin.com/user/MS4wLjABAAAA788tOVlmRFn6xVtkJ3Vrb0fqUa947U5XZci0rconAaXgLlNXVlK5g4Rq0PMZi5KG",
   "avatar": "https://p3-pc.douyinpic.com/aweme/1080x1080/aweme-avatar/tos-cn-i-0813c000-ce_owECIAEAe7uAAUB1AiA7fRan5a8AKiAwePXREY.jpeg?from=2956013662",
   "avatar_local": "avatars/dy--九方陈凯文.jpg",
-  "videos_asof": "2026-12-07",
+  "videos_asof": "2026-12-14",
   "series_days": 177,
-  "v7": null
+  "v7": 5
  },
  {
   "key": "dy--凯文股道",
@@ -747,12 +747,12 @@
   "works": null,
   "plays_total": null,
   "latest": "",
-  "n_videos": 0,
+  "n_videos": 10,
   "link": "https://www.toutiao.com/c/user/4456800545153312/",
   "avatar": "",
   "avatar_local": "avatars/tt--小lu说.jpg",
-  "videos_asof": "2026-11-27",
-  "series_days": 13,
+  "videos_asof": "2026-12-14",
+  "series_days": 16,
   "v7": null
  }
 ]
