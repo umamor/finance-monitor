@@ -18,6 +18,24 @@
   "v7": 6
  },
  {
+  "key": "sph--九方财经剧场",
+  "name": "九方财经剧场",
+  "platform": "视频号",
+  "ip": "九方财经",
+  "fans": null,
+  "fans_source": "无",
+  "works": 1,
+  "plays_total": 1260,
+  "latest": "2026年12月15日 18:11",
+  "n_videos": 1,
+  "link": "",
+  "avatar": "",
+  "avatar_local": "",
+  "videos_asof": "2026-12-16",
+  "series_days": 30,
+  "v7": 9
+ },
+ {
   "key": "sph--九方首席张志丹",
   "name": "九方首席张志丹",
   "platform": "视频号",
