@@ -22,8 +22,8 @@
   "name": "九方财经剧场",
   "platform": "视频号",
   "ip": "九方财经",
-  "fans": null,
-  "fans_source": "无",
+  "fans": 13,
+  "fans_source": "实测",
   "works": 1,
   "plays_total": 1260,
   "latest": "2026年12月15日 18:11",
@@ -32,7 +32,7 @@
   "avatar": "",
   "avatar_local": "",
   "videos_asof": "2026-12-16",
-  "series_days": 30,
+  "series_days": 31,
   "v7": 9
  },
  {
