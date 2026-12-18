@@ -204,16 +204,16 @@
   "ip": "湖北广电",
   "fans": 107,
   "fans_source": "跨快照实测",
-  "works": 9,
-  "plays_total": 26297,
-  "latest": "2026年12月09日 17:00",
-  "n_videos": 9,
+  "works": 10,
+  "plays_total": 26658,
+  "latest": "2026年12月17日 17:00",
+  "n_videos": 10,
   "link": "",
   "avatar": "",
   "avatar_local": "avatars/sph--湖北卫视-财话.jpg",
-  "videos_asof": "2026-12-11",
-  "series_days": 31,
-  "v7": null
+  "videos_asof": "2026-12-18",
+  "series_days": 32,
+  "v7": 0
  },
  {
   "key": "sph--湖北影视",
