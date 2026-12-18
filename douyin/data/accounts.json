@@ -6,16 +6,16 @@
   "ip": "Amber聊财",
   "fans": 6,
   "fans_source": "xhh日快照",
-  "works": 7,
-  "plays_total": 5067,
-  "latest": "2026年12月10日 20:30",
-  "n_videos": 7,
+  "works": 13,
+  "plays_total": 13568,
+  "latest": "2026年12月17日 20:30",
+  "n_videos": 13,
   "link": "",
   "avatar": "",
   "avatar_local": "avatars/sph--Amber聊財.jpg",
-  "videos_asof": "2026-12-11",
-  "series_days": 35,
-  "v7": null
+  "videos_asof": "2026-12-18",
+  "series_days": 31,
+  "v7": 33
  },
  {
   "key": "sph--九方财经剧场",
@@ -104,7 +104,7 @@
   "avatar": "",
   "avatar_local": "avatars/sph--余岳桐余扬.jpg",
   "videos_asof": "2026-12-18",
-  "series_days": 563,
+  "series_days": 559,
   "v7": null
  },
  {
