@@ -374,11 +374,12 @@ function nameHTML(a,sub){return `<div class="an">${avatarHTML(a)}<div style="min
 const accLink=a=>`<a onclick="openDrawer('${esc(a.key)}')">${esc(a.name)}</a>`;
 
 /* ================= 顶部：数据截至 ================= */
+const lagOk=f=>f.lag_ok!=null?f.lag_ok:2,syncOf=p=>{const f=((INS&&INS.freshness)||[]).find(x=>x.platform===p);return f&&f.sync?`（${f.sync}同步）`:"";};
 function renderFresh(){
   const fr=((INS&&INS.freshness)||[]).slice().sort((a,b)=>PORDER.indexOf(a.platform)-PORDER.indexOf(b.platform));
-  $("#fresh").innerHTML=`${ACCOUNTS.length} 个号 · 数据截至：`+fr.map(f=>{const lag=f.video_lag!=null&&f.video_lag>2;
-    const tip=`${f.platform} 视频明细最新 ${f.video||"无"}；${f.n_fresh!=null?`${f.accounts} 个号中 ${f.n_fresh} 个近 2 天有采集；`:""}粉丝最新 ${f.fans||"无"}`;
-    const s=`${PN[f.platform]||f.platform} ${f.video?f.video.slice(5):"无"}${lag?`（落后 ${f.video_lag} 天）`:""}`;
+  $("#fresh").innerHTML=`${ACCOUNTS.length} 个号 · 数据截至：`+fr.map(f=>{const lag=f.video_lag!=null&&f.video_lag>lagOk(f);
+    const tip=`${f.platform} 视频明细最新 ${f.video||"无"}；${f.sync?`${f.sync}扫码同步一次；`:f.n_fresh!=null?`${f.accounts} 个号中 ${f.n_fresh} 个近 2 天有采集；`:""}粉丝最新 ${f.fans||"无"}`;
+    const s=`${PN[f.platform]||f.platform} ${f.video?f.video.slice(5):"无"}${lag?`（落后 ${f.video_lag} 天）`:f.sync?`<span class="mut2">（${f.sync}同步）</span>`:""}`;
     return `<span title="${esc(tip)}">${lag?`<b>${s}</b>`:s}</span>`;}).join(" · ");
 }
 
@@ -449,13 +450,17 @@ function prevRange(){const len=ddiff(state.from,state.to)+1;const pt=dayAdd(stat
 const sumP=vs=>vs.reduce((s,v)=>s+(v.p||0),0),sumE=vs=>vs.reduce((s,v)=>s+(v.e||0),0);
 /* 同口径：只比「两期都在明细覆盖范围内」的号（该号最早一条视频不晚于上期开始）——新加明细的号不算进环比（H17 P0-2） */
 function cohortOf(pf){return new Set(ACCOUNTS.filter(a=>FIRST[a.key]&&FIRST[a.key]<=pf).map(a=>a.key));}
-function compare(keys,vs,pvs){const c=vs.filter(v=>keys.has(v.key)),p=pvs.filter(v=>keys.has(v.key));
+/* 每个平台只比到自己的明细截止日，上期取同样天数（视频号每周五才同步，没同步的那几天不能算成「没发」） */
+function platEnd(){const m={};((INS&&INS.freshness)||[]).forEach(f=>{if(f.video)m[f.platform]=f.video<state.to?f.video:state.to;});return m;}
+function compare(keys,vs,pvs){const E=platEnd(),pf=prevRange()[0],pe=p=>dayAdd(pf,ddiff(state.from,E[p]));
+  const c=vs.filter(v=>keys.has(v.key)&&(!E[v.plat]||v.d<=E[v.plat])),p=pvs.filter(v=>keys.has(v.key)&&(!E[v.plat]||v.d<=pe(v.plat)));
   const o={pub:c.length,ppub:p.length,play:sumP(c),pplay:sumP(p)};o.avg=o.pub?o.play/o.pub:null;o.pavg=o.ppub?o.pplay/o.ppub:null;o.ok=o.ppub>=10;return o;}
 function stopInfo(){/* 不在更的号分成：确认停更 / 新增断更 / 待核实 / 其他（H17 P0-1：数字要能加回总数） */
   const ia=INS?INS.accounts:{},act=new Set(winOf(state.from,state.to).map(v=>v.key));const g={确认停更:0,新增断更:0,待核实:0,数据缺失:0,区间内没发:0};
   ACCOUNTS.filter(a=>!act.has(a.key)).forEach(a=>{const x=ia[a.key]||{},iss=x.issues||[];
     if(x.status==="停更")g.确认停更++;else if(x.status==="待核实")g.待核实++;else if(!(VIDEOS[a.key]||[]).length)g.数据缺失++;else if(iss.some(i=>i.code==="stopped"))g.新增断更++;else g.区间内没发++;});
   return {act:act.size,g};}
+function clipTxt(){const E=platEnd();return Object.entries(E).filter(([p,e])=>ddiff(e,state.to)>2&&e>=state.from).map(([p,e])=>`；${PN[p]}明细只到 ${e.slice(5)}${syncOf(p)}，这部分两期都只比前 ${ddiff(state.from,e)+1} 天`).join("");}
 function renderOverview(){
   const vs=winOf(state.from,state.to),[pf,pt,len]=prevRange(),pvs=winOf(pf,pt),hasPrev=pf>=state.minD;
   const coh=cohortOf(pf),C=compare(coh,vs,pvs),cmp=hasPrev&&C.ok&&coh.size>=3;
@@ -468,7 +473,7 @@ function renderOverview(){
   const h2=cmp?`同一批号：${say(rp,"发布基本持平","发得少了 %","多发了 %")}，${say(ra,"单条播放基本持平","单条播放降了 %","单条播放涨了 %")}`:`区间内发布 ${pub.toLocaleString()} 条，播放 ${fmt(play)}`;
   const lab='<small style="display:inline">同口径</small>';
   $("#ovHead").innerHTML=`<div class="eb">${len} 天 · ${state.from.slice(5)} ~ ${state.to.slice(5)}</div><h2>${h2}</h2>
-    <p class="sub">${cmp?`环比只算两期都有视频明细覆盖的 <b>${coh.size}</b> 个号（${pf.slice(5)} ~ ${pt.slice(5)} 对比本期）${ACCOUNTS.length-coh.size?`；另 ${ACCOUNTS.length-coh.size} 个号上期还没有明细，只计入下面的合计`:""}。`:hasPrev?"上期样本太少，不做环比。":"区间覆盖了全部历史，没有上期可比。"}</p>
+    <p class="sub">${cmp?`环比只算两期都有视频明细覆盖的 <b>${coh.size}</b> 个号（${pf.slice(5)} ~ ${pt.slice(5)} 对比本期）${ACCOUNTS.length-coh.size?`；另 ${ACCOUNTS.length-coh.size} 个号上期还没有明细，只计入下面的合计`:""}${clipTxt()}。`:hasPrev?"上期样本太少，不做环比。":"区间覆盖了全部历史，没有上期可比。"}</p>
     <div class="kpi">
       <div><span>在更账号</span><b>${S.act}<small> / ${ACCOUNTS.length}</small></b><small>${gtxt?"另 "+gtxt:"全部在更"}</small></div>
       <div><span>发布</span><b>${pub.toLocaleString()}</b>${cmp?delta(C.pub,C.ppub,lab):""}</div>
@@ -639,7 +644,7 @@ function renderAccounts(){
   const fr=((INS&&INS.freshness)||[]).filter(f=>f.video_lag!=null&&f.video_lag>2);
   $("#acHead").innerHTML=`<div class="eb">${ACCOUNTS.length} 个账号 · 状态按每个号自己的平时水平判断</div>
     <h2>${nRed?`${nRed} 个号要马上处理，${cnt("warn")} 个号需要注意`:cnt("warn")?`没有紧急问题，${cnt("warn")} 个号需要注意`:"全部正常"}</h2>
-    <p class="sub">近 ${ddiff(state.from,state.to)+1} 天在更 <b>${S.act}</b> 个${Object.entries(S.g).filter(([k,n])=>n).map(([k,n])=>`，${k} ${n} 个`).join("")}。${cnt("good")?`另有 ${cnt("good")} 个号出了爆款或明显回升。`:""}${fr.length?`<span class="warn">${fr.map(f=>`${PN[f.platform]}明细只到 ${f.video.slice(5)}`).join("、")}，这些号的「多久没发」可能偏大。</span>`:""}</p>`;
+    <p class="sub">近 ${ddiff(state.from,state.to)+1} 天在更 <b>${S.act}</b> 个${Object.entries(S.g).filter(([k,n])=>n).map(([k,n])=>`，${k} ${n} 个`).join("")}。${cnt("good")?`另有 ${cnt("good")} 个号出了爆款或明显回升。`:""}${fr.length?`<span class="mut">${fr.map(f=>`${PN[f.platform]}明细只到 ${f.video.slice(5)}${syncOf(f.platform)}`).join("、")}，这些号的「距上次发布」按同步当天算。</span>`:""}</p>`;
   let rows=ACCOUNTS.filter(a=>(!state.fPlat||a.platform===state.fPlat)&&(!state.fIp||a.ip===state.fIp)&&(!state.fQ||(a.name+a.ip).toLowerCase().includes(state.fQ.toLowerCase()))
     &&(!state.fSt||(state.fSt==="mute"?ST[a.key].lv>=4:ST[a.key].cls===state.fSt)));
   const win=k=>ALLVIDS.filter(v=>v.key===k&&inRange(v.d));
@@ -662,7 +667,7 @@ function renderAccounts(){
   const F=(INS&&INS.freshness)||[];
   $("#freshTbl").innerHTML=`<tr><th>平台</th><th class="r">账号数</th><th class="r">视频明细最新</th><th class="r">近 2 天采集到的号</th><th class="r">最旧一份</th><th class="r">粉丝最新</th><th>状态</th></tr>`+
     F.map(f=>`<tr><td>${pdot(f.platform)}</td><td class="r">${f.accounts}</td><td class="r">${f.video||"—"}</td><td class="r">${f.n_fresh==null?"—":`${f.n_fresh} / ${f.accounts}`}</td><td class="r mut">${f.oldest||"—"}</td><td class="r">${f.fans||"—"}</td>
-      <td>${f.status==="ok"?'<span class="mut">正常</span>':f.status==="warn"?'<span style="color:var(--amb)">偏旧</span>':f.status==="stale"?'<span class="up">过期</span>':'<span class="mut2">无明细</span>'}</td></tr>`).join("");
+      <td>${f.status==="ok"?`<span class="mut">正常${f.sync?" · "+f.sync+"同步":""}</span>`:f.status==="warn"?'<span style="color:var(--amb)">偏旧</span>':f.status==="stale"?'<span class="up">过期</span>':'<span class="mut2">无明细</span>'}</td></tr>`).join("");
 }
 
 /* ================= 热点联动 ================= */
@@ -672,7 +677,7 @@ function renderHot(){
   const lag=Object.entries(HOT.lag||{}),fd=HOT.feed||{};
   $("#hotEb").textContent=`${HOT.latest} 财经热点前 ${T.length} · 每小时随热榜刷新`;
   $("#hotHint").innerHTML=`对照全矩阵前一天起发布的视频${fd.updated?`（含新作品监控实时流水，更新于 ${esc(fd.updated)}）`:""}。「适合的 IP」= 这个选题类别下历史表现高于自己平时的 IP。`+
-    (lag.length?`<span class="warn">${lag.map(([p,d])=>`${PN[p]}明细只到 ${d.slice(5)}`).join("、")}，这些平台的跟进暂时看不到，「还没人做」只代表其他平台。</span>`:"")+
+    (lag.length?`<span class="warn">${lag.map(([p,d])=>`${PN[p]}明细只到 ${d.slice(5)}${syncOf(p)}`).join("、")}，这些平台的跟进暂时看不到，「还没人做」只代表其他平台。</span>`:"")+
     ` <a href="https://umamor.github.io/finance-monitor/hot/" target="_blank" rel="noopener" class="lk">打开热榜站 ↗</a>`;
   $("#hotKpis").innerHTML=[["已跟进",`${cov}<small> / ${T.length}</small>`,"前一天起有同题视频即算"],["还没人做",`${gap}${pend?`<small> · 待核验 ${pend}</small>`:""}`,lag.length?"只看数据跟得上的平台":"全部平台"],
     ["跟热点视频的相对表现",all?fx(all.hot_med):"—",all?`不跟的 ${fx(all.plain_med)} · 样本 ${all.hot_n} 条`:"样本不足"],["近 30 天跟热点的视频",HOT.n_matched,`热榜数据 ${HOT.hot_days[0].slice(5)} 起`]]
