@@ -444,11 +444,11 @@ function initUi(){
   const plats=[...new Set(ACCOUNTS.map(a=>a.platform))],ips=[...new Set(ACCOUNTS.map(a=>a.ip))].sort((a,b)=>a.localeCompare(b,"zh"));
   ["#fPlat","#cPlat","#vPlat"].forEach(id=>plats.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;$(id).appendChild(o);}));
   ["#fIp","#cIp"].forEach(id=>ips.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;$(id).appendChild(o);}));
-  ACCOUNTS.slice().sort((a,b)=>a.name.localeCompare(b.name,"zh")).forEach(a=>{const o=document.createElement("option");o.value=a.key;o.textContent=`${a.name}（${a.platform}）`;$("#vAcc").appendChild(o);});
+  function fillVAcc(plat){const sel=$("#vAcc");sel.innerHTML='<option value="">全部账号</option>';ACCOUNTS.filter(a=>!plat||a.platform===plat).sort((a,b)=>a.name.localeCompare(b.name,"zh")).forEach(a=>{const o=document.createElement("option");o.value=a.key;o.textContent=`${a.name}（${a.platform}）`;sel.appendChild(o);});}fillVAcc("");
   $("#fPlat").onchange=e=>{state.fPlat=e.target.value;renderAccounts();};$("#fIp").onchange=e=>{state.fIp=e.target.value;renderAccounts();};
   $("#fQ").oninput=e=>{state.fQ=e.target.value.trim();renderAccounts();};
   $("#cPlat").onchange=e=>{state.cPlat=e.target.value;renderContent();};$("#cIp").onchange=e=>{state.cIp=e.target.value;renderContent();};
-  $("#vPlat").onchange=e=>{state.vPlat=e.target.value;state.page=0;renderVideos();};$("#vAcc").onchange=e=>{state.vAcc=e.target.value;state.page=0;renderVideos();};
+  $("#vPlat").onchange=e=>{state.vPlat=e.target.value;state.vAcc="";$("#vAcc").value="";fillVAcc(state.vPlat);state.page=0;renderVideos();};$("#vAcc").onchange=e=>{state.vAcc=e.target.value;state.page=0;renderVideos();};
   $("#vTag").onchange=e=>{state.vTag=e.target.value;state.page=0;renderVideos();};
   $("#vQ").oninput=e=>{state.vQ=e.target.value.trim();state.page=0;renderVideos();};
   $("#vSize").onchange=e=>{state.pageSize=+e.target.value;state.page=0;renderVideos();};
