@@ -193,7 +193,10 @@ tr.grp td small{font-weight:400;margin-left:8px;color:var(--mut)}
 .cp{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:999px;padding:4px 10px 4px 5px;font-size:13px;box-shadow:inset 0 0 0 2px var(--k)}
 .cp b{font-weight:600}.cp small{color:var(--mut);font-size:12px}.cp a{color:var(--mut);font-size:15px;line-height:1;padding:3px 2px}.cp .ava{width:24px;height:24px;font-size:11px}
 .cp.add{box-shadow:none;background:var(--c);color:#fff;font-weight:600;cursor:pointer;padding:6px 14px}
-.cpq{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:12px}.cpq a{color:var(--c);font-weight:600;padding:2px 6px}.cpq a:hover{text-decoration:underline}.cpq i{font-style:normal;margin-left:8px}
+.cpq{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:12px}.cpq a{color:var(--c);font-weight:600;padding:2px 6px}.cpq a:hover{text-decoration:underline}.cpq i{font-style:normal;margin-left:8px}.cpq span b{color:var(--ink);font-size:14px}.cpm{align-self:center;font-size:13px;font-weight:600;color:var(--c);padding:3px 4px;cursor:pointer}
+.cps.sm{gap:6px}.cps.sm .cp:not(.add){box-shadow:none;padding:3px 8px 3px 4px;font-size:12.5px;gap:5px}.cps.sm .cp:not(.add):hover{background:#f1f5fc}
+.cmpt th.so{cursor:pointer;white-space:nowrap}.cmpt th.so:hover{text-decoration:underline}.cmpt th.so.on{color:var(--ink)}.cmpt.sm td{padding:5px 10px}.cmpt.sm .ava{width:24px;height:24px;font-size:11px}.cmpt.sm .an .ss{font-size:11.5px}.cmpt.sm .cb{height:5px;margin-top:2px}
+.sgs{display:flex;flex-wrap:wrap;gap:4px 16px}.sg{white-space:nowrap;font-size:13px}.sg small{color:var(--mut);margin-left:4px}
 #cmpPanel{margin-bottom:12px}.cpr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;padding:6px 0;border-bottom:1px solid var(--ln);align-items:center}.cpr:last-child{border-bottom:0}
 .cpr>a{font-weight:600;font-size:13px;color:var(--c)}.cpr div{display:flex;flex-wrap:wrap;gap:6px}
 .cpa{font-size:12.5px;padding:3px 10px;border-radius:999px;background:#f1f3f6;cursor:pointer;white-space:nowrap}.cpa small{color:var(--mut)}.cpa:hover{background:var(--bg)}.cpa.on{background:var(--k);color:#fff}.cpa.on.dk{color:var(--ink)}.cpa.on small{color:inherit}.cpa.off{opacity:.45}
@@ -202,7 +205,7 @@ tr.grp td small{font-weight:400;margin-left:8px;color:var(--mut)}
 .sw{margin-left:auto;display:inline-flex;gap:4px}.sw a{font-size:12.5px;font-weight:600;color:var(--c);background:var(--bg);padding:3px 10px;border-radius:7px}.sw a.on{background:var(--c);color:#fff}
 .cg .hint{margin:4px 0 6px}
 .cmpt td{padding:9px 10px;min-width:84px}.cmpt td:first-child{min-width:190px}.cmpt .cv{display:block;font-size:14px;color:var(--ink2)}.cmpt .cv.best{font-weight:750;font-size:15.5px;color:var(--ink)}.cmpt .cb{display:block;height:7px;margin-top:3px}.cmpt .cb i{display:block;height:100%;border-radius:0 3px 3px 0}
-.ks{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;flex:none}
+.more[hidden]{display:none}.cmpt.sm .ks,.cps.sm .ks,.sg .ks{width:16px;height:8px;border-radius:2px}.ks{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;flex:none}
 .cmps td.tt{max-width:190px}.cmps th{line-height:1.35;vertical-align:bottom}.cmps td.r small{color:var(--mut);margin-left:5px}.cmps td.r b{font-weight:700}.cmps th,.cmps td{padding-left:7px;padding-right:7px}
 .dhead .cmpb{margin-left:auto;cursor:pointer;border:0;background:#e3edfc;color:#2563c9;font:inherit;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:8px;white-space:nowrap}.dhead .cmpb+.x{margin-left:0}
 @media(max-width:1000px){.fd{grid-template-columns:minmax(0,1fr);gap:14px}.g2,.g2.cat,.g2.hotp{grid-template-columns:minmax(0,1fr)}.range{margin-left:0}}
@@ -241,16 +244,16 @@ tr.grp td small{font-weight:400;margin-left:8px;color:var(--mut)}
     <div class="blk c-blue" id="ovHead"></div>
     <div class="blk c-teal" id="ovWhy" hidden></div>
     <div class="blk c-blue" id="ovCmp">
-      <div class="eb"><span class="lab">账号对比</span>最多 5 个号，跟着页面顶部的统计区间走</div>
+      <div class="eb"><span class="lab">账号对比</span>想选几个号都行，跟着页面顶部的统计区间走</div>
       <h2 id="cmpH"></h2>
       <div class="cps" id="cmpChips"></div>
       <div class="cpq" id="cmpQ"></div>
       <div class="pan" id="cmpPanel" hidden></div>
       <p class="hint" id="cmpNote" hidden></p>
-      <div class="tw"><table class="cmpt" id="cmpTbl"></table></div>
-      <div class="g2 in cg">
+      <div class="tw"><table class="cmpt" id="cmpTbl"></table></div><a class="more" id="cmpTblMore" hidden></a>
+      <div class="g2 in cg" id="cmpRow1">
         <div class="pan"><div class="ph"><h4>走势</h4><span class="sw" id="cmpLineSw"></span></div><p class="hint" id="cmpLineHint"></p><div id="cmpLine" style="height:270px"></div></div>
-        <div class="pan"><div class="ph"><h4>每条视频一个点</h4><span class="sw" id="cmpDotSw"></span></div><p class="hint">越靠右越好；竖线 = 中位数，深色圈 = 爆款。点散得开 = 靠爆款，挤在一起 = 稳定。</p><div id="cmpDots" style="height:270px"></div></div>
+        <div class="pan"><div class="ph"><h4>每条视频一个点</h4><span class="sw" id="cmpDotSw"></span></div><p class="hint">越靠右越好；竖线 = 中位数，深色圈 = 爆款。点散得开 = 靠爆款，挤在一起 = 稳定。</p><div id="cmpDots" style="height:270px"></div><a class="more" id="cmpDotMore" hidden></a></div>
       </div>
       <div class="g2 in cg" id="cmpRow2">
         <div class="pan"><div class="ph"><h4>放到全部账号里看</h4></div><p class="hint">点一个灰点就能加入对比。虚线 = 全部账号的中位数：<b>左上</b>单条高但发得少，可以多发；<b>右下</b>发得多但单条低，先提质量。</p><div id="cmpMap" style="height:300px"></div></div>
@@ -404,6 +407,8 @@ const uniq=v=>!v.co||v.coMain;
 /* 数据每天更新两次：先不走缓存取 manifest，用它的生成时间给其余数据文件加版本号 */
 let VER="";
 const J=u=>fetch(u+(VER?(u.includes("?")?"&":"?")+"v="+VER:"")).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json();});
+/* 读失败隔 0.8 秒再试一次；MISS = 最终仍没读到明细的号 */
+const JR=u=>J(u).catch(()=>new Promise(r=>setTimeout(r,800)).then(()=>J(u))),MISS=[];
 
 async function boot(){
   try{const m=await fetch("data/manifest.json",{cache:"no-store"}).then(r=>r.json());VER=encodeURIComponent((m.generated_at||"").replace(/\D/g,""));}catch(e){}
@@ -411,16 +416,16 @@ async function boot(){
   ACCOUNTS=acc;SERIES=ser;YT=yt;ACCOUNTS.forEach(a=>BYKEY[a.key]=a);
   /* insights / hotlink 每小时刷新（热榜站建站时顺带重算），不走缓存；视频包缺失时回退逐账号文件 */
   const NS=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(u);return r.json();});
-  const [pack,insR,hotR,pnR]=await Promise.all([J("data/videos_all.json").catch(()=>null),NS("data/insights.json").catch(()=>null),
+  const [pack,insR,hotR,pnR]=await Promise.all([JR("data/videos_all.json").catch(()=>null),NS("data/insights.json").catch(()=>null),
     NS("data/hotlink.json").catch(()=>null),NS("data/platform_news.json").catch(()=>null)]);
   INS=insR;HOT=hotR;PNEWS=pnR;HITMIN=(INS&&INS.rule&&INS.rule.hit_min)||1000;
   if(pack&&typeof pack==="object")ACCOUNTS.forEach(a=>VIDEOS[a.key]=pack[a.key]||[]);
-  else{const vs=await Promise.all(ACCOUNTS.map(a=>J("data/videos/"+encodeURIComponent(a.key)+".json").catch(()=>[])));ACCOUNTS.forEach((a,i)=>VIDEOS[a.key]=vs[i]||[]);}
+  else{const vs=await Promise.all(ACCOUNTS.map(a=>JR("data/videos/"+encodeURIComponent(a.key)+".json").catch(()=>{MISS.push(a);return [];})));ACCOUNTS.forEach((a,i)=>VIDEOS[a.key]=vs[i]||[]);}
   ACCOUNTS.forEach(a=>{enrich(a);FIRST[a.key]=(VIDEOS[a.key]||[]).reduce((m,v)=>v.d&&(!m||v.d<m)?v.d:m,"");});
   markCollab();
   const days=[...new Set(ALLVIDS.map(v=>v.d).filter(Boolean).concat(...Object.values(SERIES).map(s=>Object.keys(s||{}))))].sort();
   state.maxD=days[days.length-1]||new Date().toISOString().slice(0,10);state.minD=days[0]||state.maxD;
-  setRange(30);renderFresh();initUi();renderAll();
+  setRange(30);renderFresh();if(MISS.length)$("#fresh").insertAdjacentHTML("beforeend",` <b class="late">有 ${MISS.length} 个号的视频明细没读到（${MISS.slice(0,3).map(a=>esc(a.name)+PN[a.platform]).join("、")}${MISS.length>3?" 等":""}），数字会偏少，请刷新页面</b>`);initUi();renderAll();
   const h=location.hash.slice(1),alias={check:"accounts",content:"review"};const t=alias[h]||h;
   goTab(t&&document.querySelector(`#tabs .tab[data-tab="${t}"]`)?t:"overview");
 }
@@ -692,48 +697,67 @@ function dayList(from,to){const L=[];let d=from,g=0;while(d<=to&&g++<4000){L.pus
 
 /* ================= 账号对比 ================= */
 /* 5 个颜色按顺序发给账号，去掉别的号时颜色不变；相邻色在色弱模拟下也分得开。这一块里平台只写字、不用平台色点，免得和账号颜色混 */
-const CC=["#6a4ce2","#f2a600","#008a17","#ee7fac","#257de0"],CDK=new Set([1,3]),CMAX=5;
+/* 8 个颜色已校验能分开；第 9 个号起同色换线型（实线 → 虚线 → 点线），不再造新颜色 */
+const CC=["#6a4ce2","#f2a600","#008a17","#ee7fac","#257de0","#951d52","#70b6e7","#085b87"],CDK=new Set([1,3,6]),CLN=["solid","dashed","dotted"];
+const cmpHex=c=>CC[c%CC.length],cmpPat=c=>Math.floor(c/CC.length)%3,cmpDk=c=>CDK.has(c%CC.length);
+const cmpBar=c=>{const h=cmpHex(c),p=cmpPat(c);return p?`repeating-linear-gradient(90deg,${h} 0 ${p===1?6:3}px,transparent ${p===1?6:3}px ${p===1?9:6}px)`:h;};
 let CX=null,cmpC={};
 const cmpShort=a=>a.name.replace(/^九方(?=首席.{2,})/,"").replace(/^九方(?=.{3,})(?!财经|智投|首席|云)/,"")+"·"+PN[a.platform];
-const cmpIdx=k=>(state.cmp||[]).findIndex(x=>x.k===k),cmpCol=k=>{const i=cmpIdx(k);return i<0?null:CC[state.cmp[i].c];};
-function cmpPut(keys){const old=state.cmp||[],keep=keys.slice(0,CMAX).map(k=>old.find(x=>x.k===k)||{k,c:-1}),used=new Set(keep.map(x=>x.c));
-  keep.forEach(x=>{if(x.c<0){x.c=CC.findIndex((_,i)=>!used.has(i));used.add(x.c);}});state.cmp=keep;try{localStorage.setItem("matrix_cmp",JSON.stringify(keep));}catch(e){}}
+const cmpIdx=k=>(state.cmp||[]).findIndex(x=>x.k===k),cmpCol=k=>{const i=cmpIdx(k);return i<0?null:cmpHex(state.cmp[i].c);},cmpC1=k=>state.cmp[cmpIdx(k)].c;
+function cmpPut(keys){const old=new Map((state.cmp||[]).map(x=>[x.k,x])),keep=[...new Set(keys)].map(k=>old.get(k)||{k,c:-1}),used=new Set(keep.map(x=>x.c));let n=0;
+  keep.forEach(x=>{if(x.c<0){while(used.has(n))n++;x.c=n;used.add(n);}});state.cmp=keep;try{localStorage.setItem("matrix_cmp",JSON.stringify(keep));}catch(e){}}
 function cmpUpd(){renderCmp();if(state.tab==="overview")drawCmp();}
-function cmpToggle(k){const L=(state.cmp||[]).map(x=>x.k),i=L.indexOf(k);if(i>=0)L.splice(i,1);else if(L.length>=CMAX){state.cmpFull=true;renderCmp();return;}else L.push(k);state.cmpFull=false;cmpPut(L);cmpUpd();}
+function cmpToggle(k){const L=(state.cmp||[]).map(x=>x.k),i=L.indexOf(k);if(i>=0)L.splice(i,1);else L.push(k);cmpPut(L);cmpUpd();}
+/* 整组加入；这一组已经全选时改为整组去掉。没发布的号不自动加，除非整组都没发 */
+const cmpGrpOf=f=>{const A=ACCOUNTS.filter(f),B=A.filter(a=>(CX.by[a.key]||[]).length);return (B.length?B:A).map(a=>a.key);};
+function cmpGroup(f){const G=cmpGrpOf(f),L=state.cmp.map(x=>x.k);cmpPut(G.every(k=>L.includes(k))?L.filter(k=>!G.includes(k)):L.concat(G));cmpUpd();}
+function cmpClear(){cmpPut([]);state.cmpOpen=true;cmpUpd();}
+/* 鼠标移到一个号上：各图里只突出它 */
+function cmpHi(k){const S=(CX&&CX.S)||[],i=S.findIndex(x=>x.a.key===k);[cmpC.cmpLine,cmpC.cmpDots].forEach(c=>{if(!c)return;c.dispatchAction({type:"downplay"});if(i>=0)c.dispatchAction({type:"highlight",seriesIndex:i});});}
 /* 一键组合：by = 按什么排，f = 先筛哪些号 */
-function cmpPick(by,f){const S=ACCOUNTS.filter(f||(()=>true)).map(cmpStat).filter(x=>x.pub>0),v={play:x=>x.play,avg:x=>x.pub>=3?x.avg:-1,fans:x=>x.fd?x.fd.v:-1e9}[by];state.cmpFull=false;cmpPut(S.sort((a,b)=>v(b)-v(a)).slice(0,f?CMAX:4).map(x=>x.a.key));cmpUpd();}
+function cmpPick(by,f){const S=ACCOUNTS.filter(f||(()=>true)).map(cmpStat).filter(x=>x.pub>0),v={play:x=>x.play,avg:x=>x.pub>=3?x.avg:-1,fans:x=>x.fd?x.fd.v:-1e9}[by];S.sort((a,b)=>v(b)-v(a));cmpPut((f?S:S.slice(0,5)).map(x=>x.a.key));cmpUpd();}
 function cmpStat(a){const v=CX.by[a.key]||[],p=v.map(x=>x.p||0),er=v.filter(x=>x.e!=null&&x.p>0),cc=CX.cmp&&CX.coh.has(a.key)?compare(new Set([a.key]),CX.vs,CX.pvs):null;
-  return {a,v,pub:v.length,play:sumA(p),avg:p.length?sumA(p)/p.length:null,med:median(p),hit:v.filter(x=>x.hit).length,er:er.length?sumE(er)/sumP(er):null,fd:fansDeltaW(a,state.from,state.to),cc:cc&&cc.ppub>=5&&cc.pub?cc:null};}
+  return {a,v,pub:v.length,play:sumA(p),avg:p.length?sumA(p)/p.length:null,med:median(p),hit:v.filter(x=>x.hit).length,er:er.length?sumE(er)/sumP(er):null,fd:fansDeltaW(a,state.from,state.to),cc:cc&&cc.ppub>=5&&cc.pub>=3?cc:null};}
+function cmpSort(k){if(state.cmpS===k)state.cmpAsc=!state.cmpAsc;else{state.cmpS=k;state.cmpAsc=false;}cmpUpd();}
 function renderCmp(ctx){
   if(ctx){CX=ctx;CX.by={};ctx.vs.forEach(v=>(CX.by[v.key]=CX.by[v.key]||[]).push(v));}
   if(!state.cmp){let s=null;try{s=JSON.parse(localStorage.getItem("matrix_cmp"));}catch(e){}
-    if(Array.isArray(s))s=s.filter(x=>x&&BYKEY[x.k]&&x.c>=0&&x.c<CC.length).slice(0,CMAX);
+    if(Array.isArray(s))s=s.filter(x=>x&&BYKEY[x.k]&&Number.isInteger(x.c)&&x.c>=0);
     if(s&&s.length)state.cmp=s;else state.cmp=ACCOUNTS.map(cmpStat).sort((x,y)=>y.play-x.play).slice(0,4).map((x,i)=>({k:x.a.key,c:i}));}
-  const S=state.cmp.map(x=>cmpStat(BYKEY[x.k])).sort((x,y)=>y.play-x.play);CX.S=S;
+  const S=state.cmp.map(x=>cmpStat(BYKEY[x.k])),many=S.length>8;
+  const SK={fans:x=>x.a.fans,fd:x=>x.fd?x.fd.v:null,pub:x=>x.pub,play:x=>x.play,avg:x=>x.pub?x.avg:null,med:x=>x.med,hit:x=>x.hit,er:x=>x.er,cc:x=>x.cc&&x.cc.pavg?x.cc.avg/x.cc.pavg:null},sk=state.cmpS=state.cmpS||"play",sv=x=>{const v=SK[sk](x);return v==null||(x.pub<3&&/^(avg|med|er)$/.test(sk))?(state.cmpAsc?1e12:-1e12):v;};/* 没数据或不到 3 条的号，按单条类指标排时总在最后 */
+  S.sort((x,y)=>(sv(y)-sv(x))*(state.cmpAsc?-1:1)||y.play-x.play);CX.S=S;
   // 标题：谁在哪一项领先
   const win={};if(S.length>1)[["播放最多",x=>x.play],["单条最高",x=>x.pub>=3?x.avg:0],["涨粉最多",x=>x.fd&&x.fd.v]].forEach(([l,f])=>{const b=S.filter(x=>f(x)>0).sort((x,y)=>f(y)-f(x))[0];if(b)(win[b.a.key]=win[b.a.key]||[]).push(l);});
   $("#cmpH").textContent=S.length>1?Object.entries(win).map(([k,l])=>`${cmpShort(BYKEY[k])} ${l.join("、")}`).join("；")||"选中的号在这个区间里没有数据":S.length?"再选一个号，就能对比":"选几个号来对比";
-  $("#cmpChips").innerHTML=state.cmp.map(x=>{const a=BYKEY[x.k];return `<span class="cp" style="--k:${CC[x.c]}">${avatarHTML(a)}<b>${esc(a.name)}</b><small>${PN[a.platform]}</small><a onclick="cmpToggle('${esc(x.k)}')" aria-label="去掉 ${esc(a.name)}" title="去掉">×</a></span>`;}).join("")+
-    `<span class="cp add" onclick="state.cmpOpen=!state.cmpOpen;renderCmp()">${state.cmpOpen?"收起":"＋ 选账号"}</span>`;
-  $("#cmpQ").innerHTML=`一键选：<a onclick="cmpPick('play')">播放最多</a><a onclick="cmpPick('avg')">单条最高</a><a onclick="cmpPick('fans')">涨粉最多</a><i>同平台比：</i>${PORDER.filter(p=>ACCOUNTS.filter(a=>a.platform===p).length>1).map(p=>`<a onclick="cmpPick('play',a=>a.platform==='${p}')">${PN[p]}</a>`).join("")}`;
+  const CH=S.length>12&&!state.cmpChipAll?S.slice(0,10):S;
+  $("#cmpChips").classList.toggle("sm",many);
+  $("#cmpChips").innerHTML=CH.map(x=>{const a=x.a,k=esc(a.key);return `<span class="cp" style="--k:${cmpCol(a.key)}" onmouseenter="cmpHi('${k}')" onmouseleave="cmpHi()">${many?`<i class="ks" style="background:${cmpBar(cmpC1(a.key))};margin:0 0 0 5px"></i>`:avatarHTML(a)}<b>${esc(a.name)}</b><small>${PN[a.platform]}</small><a onclick="cmpToggle('${k}')" aria-label="去掉 ${esc(a.name)}" title="去掉">×</a></span>`;}).join("")+
+    (S.length>12?`<a class="cpm" onclick="state.cmpChipAll=!state.cmpChipAll;renderCmp()">${state.cmpChipAll?"收起":`还有 ${S.length-10} 个`}</a>`:"")+
+    `<span class="cp add" onclick="state.cmpOpen=!state.cmpOpen;renderCmp()">${state.cmpOpen?"收起选号":"＋ 选账号"}</span>`;
+  $("#cmpQ").innerHTML=`<span>已选 <b>${S.length}</b> 个${S.length?'<a onclick="cmpClear()">清空</a>':""}</span><i>换成：</i><a onclick="cmpPick('play')">播放前 5</a><a onclick="cmpPick('avg')">单条前 5</a><a onclick="cmpPick('fans')">涨粉前 5</a>${PORDER.filter(p=>ACCOUNTS.filter(a=>a.platform===p).length>1).map(p=>`<a onclick="cmpPick('play',a=>a.platform==='${p}')">全部${PN[p]}</a>`).join("")}<a onclick="cmpPick('play',a=>1)">全部账号</a>`;
   const pn=$("#cmpPanel");pn.hidden=!state.cmpOpen;
-  if(state.cmpOpen){const g={};ACCOUNTS.forEach(a=>(g[a.ip]=g[a.ip]||[]).push(a));const full=state.cmp.length>=CMAX,n=a=>(CX.by[a.key]||[]).length;
-    pn.innerHTML=`<p class="hint" style="margin:0 0 6px">${state.cmpFull&&full?'<b class="late">已经选满 5 个，先去掉一个。</b>':"点账号加入或去掉；<b>点左边的 IP 名，一次选中它在各平台的号</b>。变淡的号在这个区间没有发布。"}</p>`+
-      Object.entries(g).sort((x,y)=>y[1].reduce((s,a)=>s+(a.fans||0),0)-x[1].reduce((s,a)=>s+(a.fans||0),0)).map(([ip,L])=>`<div class="cpr"><a onclick="cmpPick('play',a=>a.ip==='${esc(ip)}')">${esc(ip)}</a><div>${L.sort((a,b)=>PORDER.indexOf(a.platform)-PORDER.indexOf(b.platform)).map(a=>{const i=cmpIdx(a.key);
-        return `<span class="cpa${i>=0?" on"+(CDK.has(state.cmp[i].c)?" dk":""):n(a)?"":" off"}" ${i>=0?`style="--k:${CC[state.cmp[i].c]}"`:""} onclick="cmpToggle('${esc(a.key)}')">${esc(a.name)} <small>${PN[a.platform]}</small></span>`;}).join("")}</div></div>`).join("");}
+  if(state.cmpOpen){const g={};ACCOUNTS.forEach(a=>(g[a.ip]=g[a.ip]||[]).push(a));const n=a=>(CX.by[a.key]||[]).length,all=f=>cmpGrpOf(f).every(k=>cmpIdx(k)>=0);
+    pn.innerHTML=`<p class="hint" style="margin:0 0 6px">想选几个选几个。点账号加入或去掉；<b>点左边的 IP 名或上面的平台，整组加入，再点一次整组去掉</b>。变淡的号在这个区间没有发布。</p><div class="cpr"><span class="mut" style="font-size:13px">按平台</span><div>${PORDER.filter(p=>ACCOUNTS.some(a=>a.platform===p)).map(p=>`<span class="cpa${all(a=>a.platform===p)?" on":""}" style="--k:var(--c)" onclick="cmpGroup(a=>a.platform==='${p}')">${PN[p]} <small>${cmpGrpOf(a=>a.platform===p).length} 个</small></span>`).join("")}</div></div>`+
+      Object.entries(g).sort((x,y)=>y[1].reduce((s,a)=>s+(a.fans||0),0)-x[1].reduce((s,a)=>s+(a.fans||0),0)).map(([ip,L])=>`<div class="cpr"><a title="整组加入或去掉" onclick="cmpGroup(a=>a.ip==='${esc(ip)}')">${esc(ip)}</a><div>${L.sort((a,b)=>PORDER.indexOf(a.platform)-PORDER.indexOf(b.platform)).map(a=>{const i=cmpIdx(a.key);
+        return `<span class="cpa${i>=0?" on"+(cmpDk(state.cmp[i].c)?" dk":""):n(a)?"":" off"}" ${i>=0?`style="--k:${cmpHex(state.cmp[i].c)}"`:""} onclick="cmpToggle('${esc(a.key)}')">${esc(a.name)} <small>${PN[a.platform]}</small></span>`;}).join("")}</div></div>`).join("");}
   // 明细没覆盖到区间末尾的平台要说明，否则会显得发得少
   const E=platEnd(),late=[...new Set(S.map(x=>x.a.platform))].filter(p=>E[p]&&ddiff(E[p],state.to)>2),nt=$("#cmpNote");nt.hidden=!late.length||S.length<2;
   nt.innerHTML=late.map(p=>`${PN[p]}明细只到 ${E[p].slice(5)}${syncOf(p)}，比区间少 ${ddiff(E[p],state.to)} 天，发布和播放会偏少`).join("；")+"。";
   // 并排：每列一个指标，条长只在本列内比
-  const cols=[["粉丝",x=>x.a.fans,fmt],["区间涨粉",x=>x.fd?x.fd.v:null,sfmt,x=>x.fd&&x.fd.partial?'<small class="mut2" title="区间开始前没有粉丝记录，从区间内第一次记录算起"> 部分</small>':""],["发布",x=>x.pub,v=>v,x=>capped(x.a)&&x.pub?'<span class="mut2">+</span>':""],["播放",x=>x.play,fmt],["单条平均",x=>x.avg,fmt],["平时一条",x=>x.med,fmt],["爆款",x=>x.hit,v=>v],["互动率",x=>x.er,v=>pct(v,2)]];
-  $("#cmpTbl").innerHTML=S.length?`<tr><th>账号</th>${cols.map(([h])=>`<th${h==="平时一条"?' title="区间内每条播放的中位数：不受一两条爆款影响"':h==="爆款"?` title="播放 ≥ 平时 3 倍且 ≥ ${HITMIN} 次"`:""}>${h}</th>`).join("")}<th title="只比两期都有明细的号">单条比上期</th></tr>`+
-    S.map(x=>`<tr class="click" onclick="openDrawer('${esc(x.a.key)}')"><td><div class="an"><i class="ks" style="background:${cmpCol(x.a.key)};margin:0"></i>${avatarHTML(x.a)}<div style="min-width:0"><b title="${esc(x.a.name)}">${esc(x.a.name)}</b><span class="ss">${PN[x.a.platform]} · ${esc(x.a.ip)}</span></div></div></td>${cols.map(([h,f,ft,ex])=>{
+  const cols=[["粉丝",x=>x.a.fans,fmt,null,"fans"],["区间涨粉",x=>x.fd?x.fd.v:null,sfmt,x=>x.fd&&x.fd.partial?'<small class="mut2" title="区间开始前没有粉丝记录，从区间内第一次记录算起"> 部分</small>':"","fd"],["发布",x=>x.pub,v=>v,x=>capped(x.a)&&x.pub?'<span class="mut2">+</span>':"","pub"],["播放",x=>x.play,fmt,null,"play"],["单条平均",x=>x.avg,fmt,null,"avg"],["平时一条",x=>x.med,fmt,null,"med"],["爆款",x=>x.hit,v=>v,null,"hit"],["互动率",x=>x.er,v=>pct(v,2),null,"er"]];
+  const ST=S.length>12&&!state.cmpRows?S.slice(0,10):S,th=(k)=>` class="so${sk===k?" on":""}" onclick="cmpSort('${k}')"`,ar=k=>sk===k?(state.cmpAsc?" ↑":" ↓"):"";
+  $("#cmpTbl").classList.toggle("sm",many);const tm=$("#cmpTblMore");tm.hidden=S.length<=12;tm.textContent=state.cmpRows?"只看前 10 个":`展开全部 ${S.length} 个号`;tm.onclick=()=>{state.cmpRows=!state.cmpRows;renderCmp();};
+  $("#cmpTbl").innerHTML=S.length?`<tr><th>账号</th>${cols.map(([h,,,,k])=>`<th${th(k)}${h==="平时一条"?' title="区间内每条播放的中位数：不受一两条爆款影响"':h==="爆款"?` title="播放 ≥ 平时 3 倍且 ≥ ${HITMIN} 次"`:""}>${h}${ar(k)}</th>`).join("")}<th${th("cc")} title="只比两期都有明细的号">单条比上期${ar("cc")}</th></tr>`+
+    ST.map(x=>`<tr class="click" onmouseenter="cmpHi('${esc(x.a.key)}')" onmouseleave="cmpHi()" onclick="openDrawer('${esc(x.a.key)}')"><td><div class="an"><i class="ks" style="background:${cmpBar(cmpC1(x.a.key))};margin:0"></i>${avatarHTML(x.a)}<div style="min-width:0"><b title="${esc(x.a.name)}">${esc(x.a.name)}</b><span class="ss">${PN[x.a.platform]} · ${esc(x.a.ip)}</span></div></div></td>${cols.map(([h,f,ft,ex])=>{
       const val=f(x),mx=Math.max(...S.map(y=>Math.abs(f(y)||0)),1e-9),few=y=>y.pub<3&&(h==="单条平均"||h==="平时一条"||h==="互动率"),best=S.length>1&&val>0&&!few(x)&&val===Math.max(...S.map(y=>f(y)==null||few(y)?-1e12:f(y)));/* 不到 3 条的号不参与「单条」类比较 */
       return `<td><span class="cv${best?" best":""}">${val==null?"—":ft(val)}${ex?ex(x):""}</span><span class="cb"><i style="width:${val?Math.max(3,Math.abs(val)/mx*100).toFixed(0):0}%;background:${val<0?"#c4cad2":cmpCol(x.a.key)}"></i></span></td>`;}).join("")}<td>${x.cc?delta(x.cc.avg,x.cc.pavg)||"—":'<span class="mut2">—</span>'}</td></tr>`).join(""):'<tr><td class="nodata">点「＋ 选账号」开始</td></tr>';
   const sw=(id,key,opts)=>{$(id).innerHTML=opts.map(([v,l])=>`<a class="${state[key]===v?"on":""}" onclick="state.${key}='${v}';cmpUpd()">${l}</a>`).join("");};
   state.cmpL=state.cmpL||"play";state.cmpD=state.cmpD||"p";
   sw("#cmpLineSw","cmpL",[["play","累计播放"],["fans","累计涨粉"],["rel","跟平时比"]]);sw("#cmpDotSw","cmpD",[["p","播放数"],["rel","平时的几倍"]]);
   $("#cmpLineHint").textContent={play:"从区间第一天累加，按发布日算。线越陡，那几天发的播放越高。",fans:"从区间第一天起一共涨了多少粉；记录晚的号从第一次记录算起。",rel:"最近 7 天发的视频，是这个号平时的几倍（中位数）。1× = 跟平时一样，大号小号能直接比。"}[state.cmpL];
+  $("#cmpRow1").classList.toggle("one",many);
+  if(many&&innerWidth>640)$("#cmpLineHint").textContent+=" 挤在一起的线不写名字，鼠标移到线上，或移到上面的账号上，就会突出它。";
   renderSame(S);
 }
 /* 同一条内容：标题去掉话题、日期、标点后相同或大半相同，且发布相差 ≤3 天 */
@@ -744,59 +768,70 @@ function sameGroups(S){const L=[];S.forEach(x=>x.v.forEach(v=>{const n=cmpNorm(v
     for(let i=lo;i<G.length;i++){const g=G[i];if(g.m[x.v.key])continue;let s=0;if(g.n===x.n)s=9;else{let c=0;x.b.forEach(q=>{if(g.b.has(q))c++;});const r=c/Math.min(x.b.size,g.b.size);if(c>=4&&r>=.6)s=r;}if(s>bs){bs=s;best=g;}}
     if(best)best.m[x.v.key]=x.v;else G.push({d:x.v.d,n:x.n,b:x.b,t:x.v.t,m:{[x.v.key]:x.v}});});
   return G.filter(g=>{const m=Object.values(g.m);return m.length>1&&!m.every(v=>v.co);});}
-function renderSame(S){const G=S.length>1?sameGroups(S):[],box=$("#cmpSameBox");box.hidden=G.length<3;$("#cmpRow2").classList.toggle("one",G.length<3);if(box.hidden)return;
+function renderSame(S){const sg0=state.from+state.to+S.map(x=>x.a.key).sort().join(),G=(S.length>1?(CX.sig===sg0?CX.sg:(CX.sig=sg0,CX.sg=sameGroups(S))):[]).slice(),box=$("#cmpSameBox");box.hidden=G.length<3;$("#cmpRow2").classList.toggle("one",G.length<3);if(box.hidden)return;
   const w={};let nn=0;G.forEach(g=>{const r=Object.values(g.m).filter(v=>v.mature&&v.rel!=null).sort((a,b)=>b.rel-a.rel);if(r.length>1){nn++;w[r[0].key]=(w[r[0].key]||0)+1;}});
-  $("#cmpSameHint").innerHTML=`${G.length} 条内容至少发在两个号上。${nn>=3?`跟自己平时比，跑得最好的次数：${S.filter(x=>w[x.a.key]).sort((x,y)=>w[y.a.key]-w[x.a.key]).map(x=>`<b>${esc(cmpShort(x.a))} ${w[x.a.key]}</b>`).join(" · ")}（${nn} 条可比）。`:""}小字 = 平时的几倍。`;
-  G.sort((a,b)=>sumP(Object.values(b.m))-sumP(Object.values(a.m)));const K=S.filter(x=>G.some(g=>g.m[x.a.key]));
-  $("#cmpSame").innerHTML=`<tr><th>内容</th>${K.map(x=>`<th class="r" title="${esc(x.a.name)}"><i class="ks" style="background:${cmpCol(x.a.key)}"></i>${new Set(K.map(y=>y.a.platform)).size===K.length?PN[x.a.platform]:`${esc(cmpShort(x.a).split("·")[0].slice(0,5))}<br><span class="mut">${PN[x.a.platform]}</span>`}</th>`).join("")}</tr>`+
+  $("#cmpSameHint").innerHTML=`${G.length} 条内容至少发在两个号上。${nn>=3?`跟自己平时比，跑得最好的次数：${S.filter(x=>w[x.a.key]).sort((x,y)=>w[y.a.key]-w[x.a.key]).slice(0,6).map(x=>`<b>${esc(cmpShort(x.a))} ${w[x.a.key]}</b>`).join(" · ")}${Object.keys(w).length>6?" 等":""}（${nn} 条可比）。`:""}小字 = 平时的几倍。`;
+  G.sort((a,b)=>sumP(Object.values(b.m))-sumP(Object.values(a.m)));const K=S.filter(x=>G.some(g=>g.m[x.a.key])),wide=K.length>5;$("#cmpRow2").classList.toggle("one",wide);
+  const sg=v=>`<span class="sg"><i class="ks" style="background:${cmpBar(cmpC1(v.key))}"></i>${esc(cmpShort(BYKEY[v.key]))} <b>${fmt(v.p)}</b><small>${v.mature&&v.rel!=null?fx(v.rel):""}</small></span>`,ord=v=>v.mature&&v.rel!=null?v.rel:-1;
+  if(wide)$("#cmpSame").innerHTML=`<tr><th>内容</th><th>发在这些号，跑得最好的排最前</th></tr>`+G.slice(0,state.cmpAll?40:6).map(g=>`<tr><td class="tt" title="${esc(g.t)}">${esc(clean(g.t).slice(0,40))}<div class="mut" style="font-size:12px">${g.d.slice(5)}</div></td><td><div class="sgs">${Object.values(g.m).sort((a,b)=>ord(b)-ord(a)||b.p-a.p).map(sg).join("")}</div></td></tr>`).join("");
+  else $("#cmpSame").innerHTML=`<tr><th>内容</th>${K.map(x=>`<th class="r" title="${esc(x.a.name)}"><i class="ks" style="background:${cmpBar(cmpC1(x.a.key))}"></i>${new Set(K.map(y=>y.a.platform)).size===K.length?PN[x.a.platform]:`${esc(cmpShort(x.a).split("·")[0].slice(0,5))}<br><span class="mut">${PN[x.a.platform]}</span>`}</th>`).join("")}</tr>`+
     G.slice(0,state.cmpAll?40:6).map(g=>{const mx=Math.max(...Object.values(g.m).map(v=>v.p||0));return `<tr><td class="tt" style="max-width:${K.length>3?165:210}px" title="${esc(g.t)}">${esc(clean(g.t).slice(0,40))}<div class="mut" style="font-size:12px">${g.d.slice(5)}</div></td>${K.map(x=>{const v=g.m[x.a.key];return `<td class="r">${v?`${v.p===mx?`<b>${fmt(v.p)}</b>`:fmt(v.p)}<small>${v.mature&&v.rel!=null?fx(v.rel):""}</small>`:'<span class="empty">·</span>'}</td>`;}).join("")}</tr>`;}).join("");
   const m=$("#cmpSameMore");m.hidden=G.length<=6;m.textContent=state.cmpAll?"收起":`展开${G.length>40?"前 40":"全部 "+G.length} 条`;m.onclick=()=>{state.cmpAll=!state.cmpAll;renderSame(S);};}
 function drawCmp(){
   if(!window.echarts||!CX||!CX.S)return;const S=CX.S,E=platEnd(),mk=id=>cmpC[id]=cmpC[id]||echarts.init($("#"+id));
   // 走势
-  const days=dayList(state.from,state.to).filter(d=>d<=state.maxD),mode=state.cmpL,L=mk("cmpLine"),nar=$("#cmpLine").clientWidth<460;
+  const days=dayList(state.from,state.to).filter(d=>d<=state.maxD),mode=state.cmpL,N=S.length,many=N>8,nar=$("#cmpLine").clientWidth<460;
+  const SD=N>12&&!state.cmpDotAll?S.slice(0,10):S,dh=many?SD.length*(nar?40:30)+36:Math.max(270,N*44+34),dm=$("#cmpDotMore");$("#cmpDots").style.height=dh+"px";$("#cmpLine").style.height=(nar?300:many?Math.min(440,Math.max(320,N*15+50)):dh)+"px";
+  dm.hidden=N<=12;dm.textContent=state.cmpDotAll?"只看前 10 个":`展开全部 ${N} 个号`;dm.onclick=()=>{state.cmpDotAll=!state.cmpDotAll;drawCmp();};
+  const L=mk("cmpLine");L.resize();const LW=many?196:150;
+  const RV=new Map(),onP=new Set(S.map(x=>x.a.platform)).size===1;if(mode==="rel")ALLVIDS.forEach(v=>{if(v.mature&&v.rel!=null)RV.get(v.key)?RV.get(v.key).push(v):RV.set(v.key,[v]);});
   const ser=S.map(x=>{const a=x.a,end=E[a.platform]||state.to;let data;
     if(mode==="play"){const by={};x.v.forEach(v=>by[v.d]=(by[v.d]||0)+(v.p||0));let s=0;data=days.map(d=>{s+=by[d]||0;return d<=end?s:null;});}
     else if(mode==="fans"){const fp=fansPts(a.key),st=fp.length?(fp[0][0]>state.from?fp[0][0]:state.from):null,b=st?valAt(fp,st):null,le=fp.length?fp[fp.length-1][0]:"";data=days.map(d=>st&&d>=st&&d<=le?valAt(fp,d)-b:null);}
-    else{const R=ALLVIDS.filter(v=>v.key===a.key&&v.mature&&v.rel!=null);data=days.map(d=>{const f=dayAdd(d,-6),w=R.filter(v=>v.d>=f&&v.d<=d).map(v=>v.rel);return w.length>=2&&d<=end?Math.min(16,Math.max(.1,median(w))):null;});}
-    return {x,data,c:cmpCol(a.key),n:cmpShort(a)};});
+    else{const by={};(RV.get(a.key)||[]).forEach(v=>(by[v.d]=by[v.d]||[]).push(v.rel));data=days.map(d=>{const w=[];for(let i=0;i<7;i++){const q=by[dayAdd(d,-i)];if(q)w.push(...q);}return w.length>=2&&d<=end?Math.min(16,Math.max(.1,median(w))):null;});}
+    return {x,data,c:cmpCol(a.key),ln:CLN[cmpPat(cmpC1(a.key))],n:onP?cmpShort(a).split("·")[0]:cmpShort(a)};});
   const vf=mode==="rel"?fx:mode==="fans"?(v=>v==null?"—":(v>0?"+":v<0?"−":"")+fmt(Math.abs(v))):fmt;
-  L.setOption({tooltip:{trigger:"axis",valueFormatter:vf,order:"valueDesc"},legend:nar?{top:0,left:0,icon:"circle",itemWidth:7,itemHeight:7,textStyle:{color:"#4b5563",fontSize:11}}:{show:false},grid:{left:52,right:nar?12:150,top:nar?48:12,bottom:22},
+  const tip=o=>{const R=o.filter(p=>p.value!=null).sort((a,b)=>b.value-a.value);return `${o[0]?o[0].axisValue:""}`+R.slice(0,12).map(p=>`<div style="display:flex;gap:14px;justify-content:space-between"><span>${p.marker}${esc(p.seriesName)}</span><b>${vf(p.value)}</b></div>`).join("")+(R.length>12?`<div style="color:#59616d">另外 ${R.length-12} 个更低</div>`:"");};
+  L.setOption({tooltip:{trigger:"axis",confine:true,formatter:tip},legend:nar?{type:many?"scroll":"plain",top:0,left:0,icon:"circle",itemWidth:7,itemHeight:7,textStyle:{color:"#4b5563",fontSize:11}}:{show:false},grid:{left:52,right:nar?12:LW,top:nar?48:12,bottom:22},
     xAxis:{type:"category",data:days.map(d=>days.length>366?d.slice(2):d.slice(5)),axisLabel:Object.assign({interval:Math.max(0,Math.floor(days.length/6))},AX),axisTick:{show:false},axisLine:ALINE},
     yAxis:mode==="rel"?{type:"log",logBase:2,axisLabel:Object.assign({formatter:v=>(v>=1?v:+v.toFixed(2))+"×"},AX),splitLine:GRID}:{type:"value",axisLabel:Object.assign({formatter:vf},AX),splitLine:GRID},
-    series:ser.map((s,i)=>({name:s.n,type:"line",showSymbol:false,connectNulls:true,data:s.data,lineStyle:{width:2.2,color:s.c},itemStyle:{color:s.c},emphasis:{focus:"series"},
-      endLabel:{show:!nar,formatter:o=>`${s.n} ${vf(o.value)}`,color:"#1b1f24",fontSize:11.5,distance:6,width:140,overflow:"truncate"},
+    series:ser.map((s,i)=>({name:s.n,type:"line",showSymbol:false,connectNulls:true,triggerLineEvent:true,data:s.data,lineStyle:{width:many?1.8:2.2,color:s.c,type:s.ln},itemStyle:{color:s.c},emphasis:{focus:"series",lineStyle:{width:3.2}},blur:{lineStyle:{opacity:.12},endLabel:{opacity:.25}},
+      endLabel:{show:!nar,formatter:o=>`${s.n} ${vf(o.value)}`,color:"#1b1f24",fontSize:11.5,distance:6,width:LW-(many?34:10),overflow:"truncate"},
       markLine:mode==="rel"&&!i?{silent:true,symbol:"none",label:{show:false},lineStyle:{color:"#6f7783",type:"dashed",width:1},data:[{yAxis:1}]}:undefined}))},true);
-  if(!nar){L.resize();const W=$("#cmpLine").clientWidth-150,H=$("#cmpLine").clientHeight,ends=ser.map((s,i)=>{let j=s.data.length-1;while(j>=0&&s.data[j]==null)j--;return j<0?null:{i,x:L.convertToPixel({xAxisIndex:0},j),y:L.convertToPixel({yAxisIndex:0},s.data[j])};}).filter(Boolean).sort((a,b)=>a.y-b.y);
-    let p=-99;ends.forEach(e=>{e.t=Math.max(e.y,p+15);p=e.t;});let q=H-14;for(let k=ends.length-1;k>=0;k--){ends[k].t=Math.min(ends[k].t,q);q=ends[k].t-15;}
-    L.setOption({series:ser.map((s,i)=>{const e=ends.find(o=>o.i===i);return e?{endLabel:{offset:[W-e.x,e.t-e.y]}}:{};})});}
+  if(!nar){const W=$("#cmpLine").clientWidth-LW+(many?22:0),H=$("#cmpLine").clientHeight,gp=many?14.5:15,ends=ser.map((s,i)=>{let j=s.data.length-1;while(j>=0&&s.data[j]==null)j--;return j<0?null:{i,x:L.convertToPixel({xAxisIndex:0},j),y:L.convertToPixel({yAxisIndex:0},s.data[j])};}).filter(Boolean).sort((a,b)=>a.y-b.y);
+    let p=-99;
+    if(many)ends.forEach(e=>{const t=Math.max(e.y,p+gp);if(t-e.y<=46&&t<=H-12){e.t=t;p=t;}});/* 号多：挤不下的不写名字，靠鼠标移上去看 */
+    else{ends.forEach(e=>{e.t=Math.max(e.y,p+gp);p=e.t;});let q=H-14;for(let k=ends.length-1;k>=0;k--){ends[k].t=Math.min(ends[k].t,q);q=ends[k].t-gp;}}
+    L.setOption({graphic:many?ends.filter(e=>e.t!=null).map(e=>({type:"polyline",silent:true,shape:{points:[[e.x+3,e.y],[Math.max(e.x+3,W-14),e.y],[W+3,e.t]]},style:{stroke:ser[e.i].c,lineWidth:1,opacity:.45,fill:null}})):[],
+      series:ser.map((s,i)=>{const e=ends.find(o=>o.i===i);return e?{endLabel:e.t==null?{show:false}:{offset:[W-e.x,e.t-e.y]}}:{};})});}
   // 每条视频一个点（上下错开只是为了不叠在一起）
-  const D=mk("cmpDots"),rel=state.cmpD==="rel",xv=v=>rel?(v.mature&&v.rel!=null?Math.max(.02,v.rel):null):(v.p>0?v.p:null),jit=v=>{let h=0;const s=v.d+(v.t||"");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%997;return (h/997-.5)*.5;};
-  const pts=S.map(x=>x.v.filter(v=>xv(v)!=null)),all=[].concat(...pts).map(xv),p10=v=>Math.pow(10,v),lo=all.length?p10(Math.floor(Math.log10(Math.min(...all)))):1,hi=all.length?p10(Math.ceil(Math.log10(Math.max(...all)*1.05))):10;
-  const xf=rel?(v=>(v>=1?v:+v.toFixed(2))+"×"):fmt,md=pts.map((p,i)=>rel?(p.length?median(p.map(xv)):null):S[i].med||null);
+  const D=mk("cmpDots");D.resize();const rel=state.cmpD==="rel",xv=v=>rel?(v.mature&&v.rel!=null?Math.max(.02,v.rel):null):(v.p>0?v.p:null),jit=v=>{let h=0;const s=v.d+(v.t||"");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%997;return (h/997-.5)*.5;};
+  const pts=SD.map(x=>x.v.filter(v=>xv(v)!=null)),all=[].concat(...pts).map(xv),p10=v=>Math.pow(10,v),lo=all.length?p10(Math.floor(Math.log10(Math.min(...all)))):1,hi=all.length?p10(Math.ceil(Math.log10(Math.max(...all)*1.05))):10;
+  const xf=rel?(v=>(v>=1?v:+v.toFixed(2))+"×"):fmt,md=pts.map((p,i)=>rel?(p.length?median(p.map(xv)):null):SD[i].med||null);
+  const one=many&&!nar,DL=nar?104:one?232:128,mf=v=>md[v]==null?"—":rel?fx(md[v]):fmt(md[v]);
   D.setOption({tooltip:{trigger:"item",confine:true,formatter:o=>o.data.v?`${esc(clean(o.data.v.t).slice(0,26)||"（无标题）")}<br>${esc(o.data.v.acc)} · ${o.data.v.d.slice(5)}<br><b>${fmt(o.data.v.p)}</b> 播放${o.data.v.mature&&o.data.v.rel!=null?` · 平时的 ${fx(o.data.v.rel)}`:""}`:`中位数 ${rel?fx(o.value[0]):fmt(o.value[0])}`},
-    grid:{left:nar?104:128,right:16,top:8,bottom:24},xAxis:{type:"log",min:lo,max:hi,axisLabel:Object.assign({formatter:xf},AX),splitLine:GRID,axisLine:{show:false},axisTick:{show:false}},
-    yAxis:{type:"value",inverse:true,min:-.5,max:Math.max(S.length,1)-.5,interval:.5,axisLine:{show:false},axisTick:{show:false},splitLine:{show:false},
-      axisLabel:{color:"#1b1f24",fontSize:12,align:"left",margin:nar?98:120,width:nar?94:116,overflow:"truncate",formatter:v=>Number.isInteger(v)&&S[v]?`{n|${cmpShort(S[v].a).split("·")[0]}}\n{m|${PN[S[v].a.platform]} · 中位 ${md[v]==null?"—":rel?fx(md[v]):fmt(md[v])}}`:"",rich:{n:{fontSize:12,color:"#1b1f24",fontWeight:600,lineHeight:17},m:{fontSize:11.5,color:"#59616d",lineHeight:15}}}},
-    series:S.map((x,i)=>({type:"scatter",name:cmpShort(x.a),symbolSize:9,data:pts[i].map(v=>({value:[xv(v),i+jit(v)],v,itemStyle:v.hit?{color:cmpCol(x.a.key),opacity:1,borderColor:"#1b1f24",borderWidth:1.5}:{color:cmpCol(x.a.key),opacity:.5}})),
-      markLine:rel&&!i?{silent:true,symbol:"none",label:{show:false},lineStyle:{color:"#6f7783",type:"dashed",width:1},data:[{xAxis:1}]}:undefined})).concat([{type:"scatter",symbol:"rect",symbolSize:[3,30],z:5,itemStyle:{color:"#1b1f24"},data:md.map((m,i)=>m==null?null:[m,i]).filter(Boolean)}])},true);
+    grid:{left:DL,right:16,top:8,bottom:24},xAxis:{type:"log",min:lo,max:hi,axisLabel:Object.assign({formatter:xf},AX),splitLine:GRID,axisLine:{show:false},axisTick:{show:false}},
+    yAxis:{type:"value",inverse:true,min:-.5,max:Math.max(SD.length,1)-.5,interval:.5,axisLine:{show:false},axisTick:{show:false},splitLine:{show:false},
+      axisLabel:{color:"#1b1f24",fontSize:12,align:"left",margin:DL-8,width:DL-12,overflow:"truncate",formatter:v=>Number.isInteger(v)&&SD[v]?(o=>one?`{n|${cmpShort(o)}}  {m|${mf(v)}}`:`{n|${cmpShort(o).split("·")[0]}}\n{m|${PN[o.platform]} · 中位 ${mf(v)}}`)(SD[v].a):"",rich:{n:{fontSize:12,color:"#1b1f24",fontWeight:600,lineHeight:17},m:{fontSize:11.5,color:"#59616d",lineHeight:15}}}},
+    series:SD.map((x,i)=>({type:"scatter",name:cmpShort(x.a),symbolSize:all.length>1500?6:9,emphasis:{focus:"series"},blur:{itemStyle:{opacity:.08}},data:pts[i].map(v=>({value:[xv(v),i+jit(v)],v,itemStyle:v.hit?{color:cmpCol(x.a.key),opacity:1,borderColor:"#1b1f24",borderWidth:1.5}:{color:cmpCol(x.a.key),opacity:.5}})),
+      markLine:rel&&!i?{silent:true,symbol:"none",label:{show:false},lineStyle:{color:"#6f7783",type:"dashed",width:1},data:[{xAxis:1}]}:undefined})).concat([{type:"scatter",symbol:"rect",symbolSize:[3,many?20:30],z:5,itemStyle:{color:"#1b1f24"},data:md.map((m,i)=>m==null?null:[m,i]).filter(Boolean)}])},true);
   // 全部账号的位置
-  const M=(()=>{$("#cmpMap").style.height=$("#cmpSameBox").hidden?"300px":"390px";const c=mk("cmpMap");c.resize();return c;})(),P=ACCOUNTS.map(a=>{const v=CX.by[a.key]||[];return {a,n:v.length,y:v.length?sumP(v)/v.length:0};}).filter(p=>p.n&&p.y>0),mx=median(P.map(p=>p.n)),my=median(P.map(p=>p.y)),mn=$("#cmpMap").clientWidth<460;
+  const M=(()=>{$("#cmpMap").style.height=$("#cmpSameBox").hidden?"300px":$("#cmpRow2").classList.contains("one")?"380px":"390px";const c=mk("cmpMap");c.resize();return c;})(),P=ACCOUNTS.map(a=>{const v=CX.by[a.key]||[];return {a,n:v.length,y:v.length?sumP(v)/v.length:0};}).filter(p=>p.n&&p.y>0),mx=median(P.map(p=>p.n)),my=median(P.map(p=>p.y)),mn=$("#cmpMap").clientWidth<460;
   const mh=$("#cmpMap").clientHeight,sel=P.filter(p=>cmpIdx(p.a.key)>=0).sort((a,b)=>b.y-a.y),nx=Math.max(...P.map(q=>q.n)),mw=$("#cmpMap").clientWidth-76,ly=P.map(p=>Math.log10(p.y)),ry=Math.max(1,Math.ceil(Math.max(...ly))-Math.floor(Math.min(...ly)));
 /* 名字依次试右、左、上、下，挑第一个不压住别的名字和彩点的位置 */
   const X=p=>p.n/(Math.ceil(nx/10)*10)*mw,Y=p=>-Math.log10(p.y)/ry*(mh-50),nmOf=p=>mn?cmpShort(p.a).split("·")[0].slice(0,4)+"·"+PN[p.a.platform]:cmpShort(p.a),box=[],hitB=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
   sel.forEach(p=>{const x=X(p),y=Y(p),w=[...nmOf(p)].length*12+8,c={right:[x+10,y-9,x+10+w,y+9],left:[x-10-w,y-9,x-10,y+9],top:[x-w/2,y-28,x+w/2,y-10],bottom:[x-w/2,y+10,x+w/2,y+28]};
-    p.pos=["right","left","top","bottom"].find(k=>c[k][0]>=0&&c[k][2]<=mw+20&&!box.some(b=>hitB(c[k],b))&&!sel.some(q=>q!==p&&hitB(c[k],[X(q)-9,Y(q)-9,X(q)+9,Y(q)+9])))||"top";box.push(c[p.pos]);});
+    p.pos=["right","left","top","bottom"].find(k=>c[k][0]>=0&&c[k][2]<=mw+20&&!box.some(b=>hitB(c[k],b))&&!sel.some(q=>q!==p&&hitB(c[k],[X(q)-9,Y(q)-9,X(q)+9,Y(q)+9])))||(sel.length>8?null:"top");if(p.pos)box.push(c[p.pos]);});
   M.setOption({tooltip:{trigger:"item",confine:true,formatter:o=>o.data.a?`<b>${esc(o.data.a.name)}</b> ${PN[o.data.a.platform]}<br>发布 ${o.value[0]} 条 · 单条平均 ${fmt(o.value[1])}<br>${cmpIdx(o.data.a.key)>=0?"点一下移出对比":"点一下加入对比"}`:""},
     grid:{left:52,right:24,top:14,bottom:36},xAxis:{type:"value",name:"发布条数",nameLocation:"middle",nameGap:22,nameTextStyle:{color:"#59616d",fontSize:12},axisLabel:AX,splitLine:{show:false},axisLine:ALINE,axisTick:{show:false}},
     yAxis:{type:"log",axisLabel:Object.assign({formatter:fmt},AX),splitLine:GRID},
     series:[{type:"scatter",cursor:"pointer",symbolSize:11,itemStyle:{color:"#b4bbc5",opacity:.85},data:P.filter(p=>cmpIdx(p.a.key)<0).map(p=>({value:[p.n,p.y],a:p.a})),
       markLine:{silent:true,symbol:"none",label:{show:false},lineStyle:{color:"#9aa1ab",type:"dashed",width:1},data:P.length?[{xAxis:mx},{yAxis:my}]:[]}},
-      {type:"scatter",cursor:"pointer",symbolSize:16,z:5,data:sel.map(p=>({value:[p.n,p.y],a:p.a,itemStyle:{color:cmpCol(p.a.key),borderColor:"#fff",borderWidth:2},label:{show:true,position:p.pos,formatter:nmOf(p),color:"#1b1f24",fontSize:12,fontWeight:600}}))}]},true);
+      {type:"scatter",cursor:"pointer",symbolSize:many?13:16,z:5,data:sel.map(p=>({value:[p.n,p.y],a:p.a,itemStyle:{color:cmpCol(p.a.key),borderColor:"#fff",borderWidth:2},label:{show:!!p.pos,position:p.pos||"right",formatter:nmOf(p),color:"#1b1f24",fontSize:12,fontWeight:600}}))}]},true);
   M.off("click");M.on("click",o=>{if(o.data&&o.data.a)cmpToggle(o.data.a.key);});D.off("click");D.on("click",o=>{if(o.data&&o.data.v)openDrawer(o.data.v.key);});
   Object.values(cmpC).forEach(c=>c.resize());
 }
-function cmpBtn(k){const b=$("#drCmp");const on=cmpIdx(k)>=0,full=!on&&(state.cmp||[]).length>=CMAX;b.textContent=on?"移出对比":full?"对比已满 5 个":"加入对比";b.disabled=full;b.onclick=()=>{cmpToggle(k);cmpBtn(k);};}
+function cmpBtn(k){const b=$("#drCmp"),on=cmpIdx(k)>=0;b.textContent=on?"移出对比":"加入对比";b.onclick=()=>{cmpToggle(k);cmpBtn(k);};}
 
 /* ================= 内容复盘 ================= */
 /* 两位小数，恰好一半时取偶：和分析层 Python 的写法一致，图上的数和文字对得上 */
