@@ -16,7 +16,7 @@
   "videos_asof": "2026-12-18",
   "info_src": "平台",
   "series_days": 30,
-  "v7": 23
+  "v7": 20
  },
  {
   "key": "sph--九方财经剧场",
@@ -54,7 +54,7 @@
   "videos_asof": "2026-12-18",
   "info_src": "平台",
   "series_days": 463,
-  "v7": 18
+  "v7": 17
  },
  {
   "key": "sph--九方首席说",
@@ -73,7 +73,7 @@
   "videos_asof": "2026-12-18",
   "info_src": "平台",
   "series_days": 285,
-  "v7": 3
+  "v7": 2
  },
  {
   "key": "sph--九方首席陈凯文",
@@ -92,7 +92,7 @@
   "videos_asof": "2026-12-18",
   "info_src": "平台",
   "series_days": 151,
-  "v7": 5
+  "v7": 4
  },
  {
   "key": "sph--余岳桐余扬",
@@ -149,7 +149,7 @@
   "videos_asof": "2026-12-18",
   "info_src": "平台",
   "series_days": 30,
-  "v7": 22
+  "v7": 15
  },
  {
   "key": "sph--年糕学涨",
@@ -168,7 +168,7 @@
   "videos_asof": "2026-12-18",
   "info_src": "平台",
   "series_days": 55,
-  "v7": 655
+  "v7": 50
  },
  {
   "key": "sph--张盟主张志丹",
@@ -263,7 +263,7 @@
   "videos_asof": "2026-12-18",
   "info_src": "平台",
   "series_days": 761,
-  "v7": 15
+  "v7": 14
  },
  {
   "key": "sph--财经卓哥",
@@ -319,15 +319,15 @@
   "avatar_local": "avatars/dy--Amber聊财.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "平台",
-  "series_days": 48,
-  "v7": 27
+  "series_days": 49,
+  "v7": 20
  },
  {
   "key": "dy--A股张盟主",
   "name": "A股张盟主",
   "platform": "抖音号",
   "ip": "张盟主张志丹",
-  "fans": 187075,
+  "fans": 187063,
   "fans_source": "实时监测",
   "works": 412,
   "plays_total": 852601,
@@ -338,7 +338,7 @@
   "avatar_local": "avatars/dy--A股张盟主.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "平台",
-  "series_days": 337,
+  "series_days": 338,
   "v7": null
  },
  {
@@ -346,7 +346,7 @@
   "name": "九方余岳桐",
   "platform": "抖音号",
   "ip": "余岳桐",
-  "fans": 2756498,
+  "fans": 2758056,
   "fans_source": "实时监测",
   "works": 1000,
   "plays_total": 32346967,
@@ -357,15 +357,15 @@
   "avatar_local": "avatars/dy--九方余岳桐.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "平台",
-  "series_days": 500,
-  "v7": 45
+  "series_days": 501,
+  "v7": 36
  },
  {
   "key": "dy--九方张盟主张志丹",
   "name": "九方张盟主张志丹",
   "platform": "抖音号",
   "ip": "张盟主张志丹",
-  "fans": 1062144,
+  "fans": 1062530,
   "fans_source": "实时监测",
   "works": 955,
   "plays_total": 20263982,
@@ -376,15 +376,15 @@
   "avatar_local": "avatars/dy--九方张盟主张志丹.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "平台",
-  "series_days": 644,
-  "v7": 38
+  "series_days": 645,
+  "v7": 35
  },
  {
   "key": "dy--九方智投投资有道",
   "name": "九方智投投资有道",
   "platform": "抖音号",
   "ip": "九方财经",
-  "fans": 153870,
+  "fans": 153861,
   "fans_source": "实时监测",
   "works": 170,
   "plays_total": 15690,
@@ -395,7 +395,7 @@
   "avatar_local": "",
   "videos_asof": "2026-12-21",
   "info_src": "平台",
-  "series_days": 161,
+  "series_days": 162,
   "v7": 15
  },
  {
@@ -403,7 +403,7 @@
   "name": "九方经伟论黄伟",
   "platform": "抖音号",
   "ip": "黄伟(经伟论)",
-  "fans": 494181,
+  "fans": 495235,
   "fans_source": "实时监测",
   "works": 999,
   "plays_total": 7710695,
@@ -414,7 +414,7 @@
   "avatar_local": "avatars/dy--九方经伟论黄伟.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "平台",
-  "series_days": 952,
+  "series_days": 953,
   "v7": 10
  },
  {
@@ -422,7 +422,7 @@
   "name": "九方财经",
   "platform": "抖音号",
   "ip": "九方财经",
-  "fans": 28900,
+  "fans": 28895,
   "fans_source": "实时监测",
   "works": 389,
   "plays_total": 742234,
@@ -433,7 +433,7 @@
   "avatar_local": "avatars/dy--九方财经.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "平台",
-  "series_days": 328,
+  "series_days": 329,
   "v7": 1
  },
  {
@@ -452,7 +452,7 @@
   "avatar_local": "avatars/dy--九方财经剧场.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "平台",
-  "series_days": 158,
+  "series_days": 159,
   "v7": null
  },
  {
@@ -460,7 +460,7 @@
   "name": "九方陈凯文",
   "platform": "抖音号",
   "ip": "陈凯文",
-  "fans": 187943,
+  "fans": 187925,
   "fans_source": "实时监测",
   "works": 212,
   "plays_total": 639764,
@@ -471,7 +471,7 @@
   "avatar_local": "avatars/dy--九方陈凯文.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "平台",
-  "series_days": 184,
+  "series_days": 185,
   "v7": 1
  },
  {
@@ -479,7 +479,7 @@
   "name": "凯文股道",
   "platform": "抖音号",
   "ip": "陈凯文",
-  "fans": 23698,
+  "fans": 23688,
   "fans_source": "实时监测",
   "works": 43,
   "plays_total": 197447,
@@ -490,7 +490,7 @@
   "avatar_local": "avatars/dy--凯文股道.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "平台",
-  "series_days": 61,
+  "series_days": 62,
   "v7": null
  },
  {
@@ -498,7 +498,7 @@
   "name": "小lu财经",
   "platform": "抖音号",
   "ip": "小lu(小鹿)",
-  "fans": 135,
+  "fans": 147,
   "fans_source": "实时监测",
   "works": 18,
   "plays_total": 52152,
@@ -509,15 +509,15 @@
   "avatar_local": "avatars/dy--小lu财经.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "平台",
-  "series_days": 23,
-  "v7": 49
+  "series_days": 24,
+  "v7": 39
  },
  {
   "key": "dy--桐哥论市",
   "name": "桐哥论市",
   "platform": "抖音号",
   "ip": "桐哥论市",
-  "fans": 11183,
+  "fans": 11180,
   "fans_source": "实时监测",
   "works": 6,
   "plays_total": 128072,
@@ -528,7 +528,7 @@
   "avatar_local": "avatars/dy--桐哥论市.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "平台",
-  "series_days": 25,
+  "series_days": 26,
   "v7": null
  },
  {
@@ -536,7 +536,7 @@
   "name": "湖北影视",
   "platform": "抖音号",
   "ip": "湖北广电",
-  "fans": 672,
+  "fans": 671,
   "fans_source": "实时监测",
   "works": 3,
   "plays_total": 7340,
@@ -547,7 +547,7 @@
   "avatar_local": "avatars/dy--湖北影视.jpg",
   "videos_asof": "2026-12-14",
   "info_src": "平台",
-  "series_days": 49,
+  "series_days": 50,
   "v7": null
  },
  {
@@ -555,7 +555,7 @@
   "name": "湖北经典音乐广播",
   "platform": "抖音号",
   "ip": "湖北广电",
-  "fans": 818,
+  "fans": 838,
   "fans_source": "实时监测",
   "works": 14,
   "plays_total": 191229,
@@ -566,7 +566,7 @@
   "avatar_local": "avatars/dy--湖北经典音乐广播.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "平台",
-  "series_days": 56,
+  "series_days": 57,
   "v7": 92
  },
  {
@@ -574,7 +574,7 @@
   "name": "舟道财经-九方",
   "platform": "抖音号",
   "ip": "九方财经",
-  "fans": 187249,
+  "fans": 187301,
   "fans_source": "实时监测",
   "works": 209,
   "plays_total": 801955,
@@ -585,7 +585,7 @@
   "avatar_local": "",
   "videos_asof": "2026-12-21",
   "info_src": "平台",
-  "series_days": 204,
+  "series_days": 205,
   "v7": 5
  },
  {
@@ -604,7 +604,7 @@
   "avatar_local": "avatars/dy--财经小杨哥.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "平台",
-  "series_days": 199,
+  "series_days": 200,
   "v7": 9
  },
  {
@@ -612,19 +612,19 @@
   "name": "九方云证券投资说",
   "platform": "小红书",
   "ip": "九方财经",
-  "fans": 1229,
+  "fans": 1235,
   "fans_source": "实测(xhs页面)",
-  "works": 12,
-  "plays_total": 5427,
-  "latest": "2026-12-18",
-  "n_videos": 12,
+  "works": 10,
+  "plays_total": 1140,
+  "latest": "2026-12-21",
+  "n_videos": 10,
   "link": "https://www.xiaohongshu.com/user/profile/6163582f000000000201a356",
   "avatar": "",
   "avatar_local": "avatars/xhs--九方云证券投资说.jpg",
-  "videos_asof": "2026-12-21",
+  "videos_asof": "2026-12-22",
   "info_src": "明细推算",
   "series_days": 22,
-  "v7": 1
+  "v7": 2
  },
  {
   "key": "xhs--九方财经剧场",
@@ -642,7 +642,7 @@
   "avatar_local": "",
   "videos_asof": "2026-12-21",
   "info_src": "明细推算",
-  "series_days": 17,
+  "series_days": 18,
   "v7": 42
  },
  {
@@ -652,16 +652,16 @@
   "ip": "陈凯文",
   "fans": 992,
   "fans_source": "实测(xhs页面)",
-  "works": 14,
-  "plays_total": 6439,
-  "latest": "2026-12-15",
-  "n_videos": 14,
+  "works": 10,
+  "plays_total": 3203,
+  "latest": "2026-12-21",
+  "n_videos": 10,
   "link": "https://www.xiaohongshu.com/user/profile/69fc4b6c0000000001006c01",
   "avatar": "",
   "avatar_local": "avatars/xhs--九方陈凯文.jpg",
-  "videos_asof": "2026-12-21",
+  "videos_asof": "2026-12-22",
   "info_src": "明细推算",
-  "series_days": 25,
+  "series_days": 22,
   "v7": 0
  },
  {
@@ -671,17 +671,17 @@
   "ip": "余岳桐",
   "fans": 21000,
   "fans_source": "实测(xhs页面)",
-  "works": 38,
-  "plays_total": 15214,
-  "latest": "2026-12-18",
-  "n_videos": 38,
+  "works": 10,
+  "plays_total": 3153,
+  "latest": "2026-12-21",
+  "n_videos": 10,
   "link": "https://www.xiaohongshu.com/user/profile/64e0c159000000000200e124",
   "avatar": "",
   "avatar_local": "avatars/xhs--余岳桐余扬.jpg",
-  "videos_asof": "2026-12-21",
+  "videos_asof": "2026-12-22",
   "info_src": "明细推算",
-  "series_days": 25,
-  "v7": 5
+  "series_days": 21,
+  "v7": 7
  },
  {
   "key": "xhs--小lu财经",
@@ -690,16 +690,16 @@
   "ip": "小lu(小鹿)",
   "fans": 83,
   "fans_source": "实测(xhs页面)",
-  "works": 21,
-  "plays_total": 4413,
+  "works": 10,
+  "plays_total": 1482,
   "latest": "2026-12-20",
-  "n_videos": 21,
+  "n_videos": 10,
   "link": "https://www.xiaohongshu.com/user/profile/69131d1d0000000037005473",
   "avatar": "",
   "avatar_local": "avatars/xhs--小lu财经.jpg",
-  "videos_asof": "2026-12-21",
+  "videos_asof": "2026-12-22",
   "info_src": "明细推算",
-  "series_days": 25,
+  "series_days": 23,
   "v7": 63
  },
  {
@@ -718,8 +718,8 @@
   "avatar_local": "avatars/xhs--张盟主张志丹.jpg",
   "videos_asof": "2026-12-20",
   "info_src": "明细推算",
-  "series_days": 21,
-  "v7": 456
+  "series_days": 22,
+  "v7": 453
  },
  {
   "key": "xhs--财经小杨哥",
@@ -728,54 +728,54 @@
   "ip": "财经小杨哥",
   "fans": 1885,
   "fans_source": "实测(xhs页面)",
-  "works": 17,
-  "plays_total": 4102,
-  "latest": "2026-12-18",
-  "n_videos": 17,
+  "works": 10,
+  "plays_total": 2323,
+  "latest": "2026-12-21",
+  "n_videos": 10,
   "link": "https://www.xiaohongshu.com/user/profile/6936715f000000003702ae18",
   "avatar": "",
   "avatar_local": "avatars/xhs--财经小杨哥.jpg",
-  "videos_asof": "2026-12-21",
+  "videos_asof": "2026-12-22",
   "info_src": "明细推算",
-  "series_days": 23,
-  "v7": 12
+  "series_days": 21,
+  "v7": 11
  },
  {
   "key": "ks--余岳桐余扬",
   "name": "余岳桐余扬",
   "platform": "快手号",
   "ip": "余岳桐",
-  "fans": 323519,
+  "fans": 323742,
   "fans_source": "xhh日快照",
-  "works": 120,
-  "plays_total": 618869,
+  "works": 122,
+  "plays_total": 621947,
   "latest": "2026-12-18 18:19:22",
-  "n_videos": 120,
+  "n_videos": 122,
   "link": "https://www.kuaishou.com/profile/3x53bmg6bjp5fag",
   "avatar": "",
   "avatar_local": "avatars/ks--余岳桐余扬.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "明细推算",
-  "series_days": 65,
-  "v7": 5
+  "series_days": 66,
+  "v7": 2
  },
  {
   "key": "ks--张盟主张志丹",
   "name": "张盟主张志丹",
   "platform": "快手号",
   "ip": "张盟主张志丹",
-  "fans": 52756,
+  "fans": 52769,
   "fans_source": "xhh日快照",
-  "works": 115,
-  "plays_total": 187722,
+  "works": 117,
+  "plays_total": 190561,
   "latest": "2026-12-20 12:21:26",
-  "n_videos": 115,
+  "n_videos": 117,
   "link": "https://www.kuaishou.com/profile/3xgrhc2m27bd3ns",
   "avatar": "",
   "avatar_local": "avatars/ks--张盟主张志丹.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "明细推算",
-  "series_days": 74,
+  "series_days": 75,
   "v7": 5
  },
  {
@@ -783,18 +783,18 @@
   "name": "经伟论",
   "platform": "快手号",
   "ip": "黄伟(经伟论)",
-  "fans": 70802,
+  "fans": 70921,
   "fans_source": "xhh日快照",
-  "works": 54,
-  "plays_total": 123805,
+  "works": 55,
+  "plays_total": 124128,
   "latest": "2026-12-18 18:19:54",
-  "n_videos": 54,
+  "n_videos": 55,
   "link": "https://www.kuaishou.com/profile/3xjqgie8heij6k4",
   "avatar": "",
   "avatar_local": "avatars/ks--经伟论.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "明细推算",
-  "series_days": 59,
+  "series_days": 60,
   "v7": 1
  },
  {
@@ -802,18 +802,18 @@
   "name": "财经小杨哥",
   "platform": "快手号",
   "ip": "财经小杨哥",
-  "fans": 3070,
+  "fans": 3072,
   "fans_source": "xhh日快照",
-  "works": 51,
-  "plays_total": 644128,
+  "works": 52,
+  "plays_total": 654128,
   "latest": "2026-12-18 16:07:16",
-  "n_videos": 51,
+  "n_videos": 52,
   "link": "https://www.kuaishou.com/profile/3xgevbam3uy28ys",
   "avatar": "",
   "avatar_local": "avatars/ks--财经小杨哥.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "明细推算",
-  "series_days": 56,
+  "series_days": 57,
   "v7": 2
  },
  {
@@ -821,18 +821,18 @@
   "name": "陈凯文",
   "platform": "快手号",
   "ip": "陈凯文",
-  "fans": 1494,
+  "fans": 1492,
   "fans_source": "xhh日快照",
-  "works": 81,
+  "works": 82,
   "plays_total": 814058,
   "latest": "2026-12-18 16:53:49",
-  "n_videos": 81,
+  "n_videos": 82,
   "link": "https://www.kuaishou.com/profile/3x67syxug8ejvna",
   "avatar": "",
   "avatar_local": "avatars/ks--陈凯文.jpg",
   "videos_asof": "2026-12-21",
   "info_src": "明细推算",
-  "series_days": 70,
+  "series_days": 71,
   "v7": 1
  },
  {
@@ -843,15 +843,15 @@
   "fans": 8,
   "fans_source": "实测",
   "works": 10,
-  "plays_total": 1719,
-  "latest": "2026-12-19",
+  "plays_total": 510,
+  "latest": "2026-12-20",
   "n_videos": 10,
   "link": "https://www.toutiao.com/c/user/4456800545153312/",
   "avatar": "",
   "avatar_local": "avatars/tt--小lu说.jpg",
-  "videos_asof": "2026-12-21",
+  "videos_asof": "2026-12-22",
   "info_src": "明细推算",
-  "series_days": 38,
-  "v7": 2
+  "series_days": 39,
+  "v7": 3
  }
 ]
