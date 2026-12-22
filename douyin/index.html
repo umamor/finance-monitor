@@ -711,7 +711,7 @@ function renderCmp(ctx){
     if(s&&s.length)state.cmp=s;else state.cmp=ACCOUNTS.map(cmpStat).sort((x,y)=>y.play-x.play).slice(0,4).map((x,i)=>({k:x.a.key,c:i}));}
   const S=state.cmp.map(x=>cmpStat(BYKEY[x.k])).sort((x,y)=>y.play-x.play);CX.S=S;
   // 标题：谁在哪一项领先
-  const win={};if(S.length>1)[["播放最多",x=>x.play],["单条最高",x=>x.avg],["涨粉最多",x=>x.fd&&x.fd.v]].forEach(([l,f])=>{const b=S.filter(x=>f(x)>0).sort((x,y)=>f(y)-f(x))[0];if(b)(win[b.a.key]=win[b.a.key]||[]).push(l);});
+  const win={};if(S.length>1)[["播放最多",x=>x.play],["单条最高",x=>x.pub>=3?x.avg:0],["涨粉最多",x=>x.fd&&x.fd.v]].forEach(([l,f])=>{const b=S.filter(x=>f(x)>0).sort((x,y)=>f(y)-f(x))[0];if(b)(win[b.a.key]=win[b.a.key]||[]).push(l);});
   $("#cmpH").textContent=S.length>1?Object.entries(win).map(([k,l])=>`${cmpShort(BYKEY[k])} ${l.join("、")}`).join("；")||"选中的号在这个区间里没有数据":S.length?"再选一个号，就能对比":"选几个号来对比";
   $("#cmpChips").innerHTML=state.cmp.map(x=>{const a=BYKEY[x.k];return `<span class="cp" style="--k:${CC[x.c]}">${avatarHTML(a)}<b>${esc(a.name)}</b><small>${PN[a.platform]}</small><a onclick="cmpToggle('${esc(x.k)}')" aria-label="去掉 ${esc(a.name)}" title="去掉">×</a></span>`;}).join("")+
     `<span class="cp add" onclick="state.cmpOpen=!state.cmpOpen;renderCmp()">${state.cmpOpen?"收起":"＋ 选账号"}</span>`;
@@ -728,7 +728,7 @@ function renderCmp(ctx){
   const cols=[["粉丝",x=>x.a.fans,fmt],["区间涨粉",x=>x.fd?x.fd.v:null,sfmt,x=>x.fd&&x.fd.partial?'<small class="mut2" title="区间开始前没有粉丝记录，从区间内第一次记录算起"> 部分</small>':""],["发布",x=>x.pub,v=>v,x=>capped(x.a)&&x.pub?'<span class="mut2">+</span>':""],["播放",x=>x.play,fmt],["单条平均",x=>x.avg,fmt],["平时一条",x=>x.med,fmt],["爆款",x=>x.hit,v=>v],["互动率",x=>x.er,v=>pct(v,2)]];
   $("#cmpTbl").innerHTML=S.length?`<tr><th>账号</th>${cols.map(([h])=>`<th${h==="平时一条"?' title="区间内每条播放的中位数：不受一两条爆款影响"':h==="爆款"?` title="播放 ≥ 平时 3 倍且 ≥ ${HITMIN} 次"`:""}>${h}</th>`).join("")}<th title="只比两期都有明细的号">单条比上期</th></tr>`+
     S.map(x=>`<tr class="click" onclick="openDrawer('${esc(x.a.key)}')"><td><div class="an"><i class="ks" style="background:${cmpCol(x.a.key)};margin:0"></i>${avatarHTML(x.a)}<div style="min-width:0"><b title="${esc(x.a.name)}">${esc(x.a.name)}</b><span class="ss">${PN[x.a.platform]} · ${esc(x.a.ip)}</span></div></div></td>${cols.map(([h,f,ft,ex])=>{
-      const val=f(x),mx=Math.max(...S.map(y=>Math.abs(f(y)||0)),1e-9),best=S.length>1&&val>0&&val===Math.max(...S.map(y=>f(y)==null?-1e12:f(y)));
+      const val=f(x),mx=Math.max(...S.map(y=>Math.abs(f(y)||0)),1e-9),few=y=>y.pub<3&&(h==="单条平均"||h==="平时一条"||h==="互动率"),best=S.length>1&&val>0&&!few(x)&&val===Math.max(...S.map(y=>f(y)==null||few(y)?-1e12:f(y)));/* 不到 3 条的号不参与「单条」类比较 */
       return `<td><span class="cv${best?" best":""}">${val==null?"—":ft(val)}${ex?ex(x):""}</span><span class="cb"><i style="width:${val?Math.max(3,Math.abs(val)/mx*100).toFixed(0):0}%;background:${val<0?"#c4cad2":cmpCol(x.a.key)}"></i></span></td>`;}).join("")}<td>${x.cc?delta(x.cc.avg,x.cc.pavg)||"—":'<span class="mut2">—</span>'}</td></tr>`).join(""):'<tr><td class="nodata">点「＋ 选账号」开始</td></tr>';
   const sw=(id,key,opts)=>{$(id).innerHTML=opts.map(([v,l])=>`<a class="${state[key]===v?"on":""}" onclick="state.${key}='${v}';cmpUpd()">${l}</a>`).join("");};
   state.cmpL=state.cmpL||"play";state.cmpD=state.cmpD||"p";
