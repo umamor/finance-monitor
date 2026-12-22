@@ -6,13 +6,23 @@
 <link rel="icon" href="data:,">
 <title>账号矩阵</title>
 <style>
-/* ===== v4 报告式（2026-12-21，用户确认样张 _设计稿\改版样张_20261221.html）=====
-   白底 + 发丝线分区；不用卡片、不用彩色边框/顶条。颜色只用在数据上：
-   平台身份色只做小圆点（抖音 蓝 · 视频号 橙 · 小红书 青 · 快手 黄 · 头条 粉，已校验）；涨跌红涨绿跌；条形默认灰，强调用墨色。
-   v3 备份：_设计稿\index_v3_备份_20261221.html */
-:root{--ink:#1b1f24;--ink2:#4b5563;--mut:#6b7280;--mut2:#9aa1ab;--line:#e7e9ec;--line2:#f0f1f3;--bar:#c4cad2;--bar2:#3b4452;
+/* ===== v5 色块分区（2026-12-22，用户要求：用颜色区分板块，先直观再美观）=====
+   每个板块 = 一整块自己的浅底色 + 一个同色实底的名称标签；内容（表格、图表）放在白底上。不用彩色边条、顶条。
+   颜色跟着内容走，全站一致：蓝 总体数据 · 琥珀 内容复盘 · 青 播放/视频 · 紫 粉丝/账号 · 粉 平台 · 橄榄 IP/选题 · 珊瑚 热点/爆款 · 石板 辅助
+   平台身份色（抖音 蓝 · 视频号 橙 · 小红书 青 · 快手 黄 · 头条 粉）只用在平台点和按平台分的图上；涨跌红涨绿跌。
+   v4 备份：_设计稿\index_v4_备份_20261222.html */
+:root{--ink:#1b1f24;--ink2:#4b5563;--mut:#59616d;--mut2:#8b929d;--line:#e7e9ec;--line2:#f0f1f3;--bar:#c4cad2;--bar2:#3b4452;
   --red:#d92d34;--grn:#18a058;--amb:#b45309;--acc:#2f5bea;--hover:#f7f8fa;
-  --p-dy:#2a78d6;--p-sph:#eb6834;--p-xhs:#1baf7a;--p-ks:#eda100;--p-tt:#e87ba4}
+  --c:#4a5a73;--bg:#e6ebf2;--c2:#aab6c8;--ln:#e3e7ee}
+/* 板块色：--c 实色（标签、表头、强调条）· --bg 板块底色 · --c2 普通条 · --ln 分隔线 */
+.c-blue{--c:#2563c9;--bg:#e3edfc;--c2:#a9c5f2;--ln:#dfe8f7}
+.c-amber{--c:#a35600;--bg:#fdeed0;--c2:#efc583;--ln:#f5e8cf}
+.c-teal{--c:#0a6f73;--bg:#d8f1f0;--c2:#93cfcd;--ln:#d9ecec}
+.c-violet{--c:#6d47c7;--bg:#ebe4fb;--c2:#c4b1ee;--ln:#e8e2f6}
+.c-pink{--c:#b8327a;--bg:#fbe3ee;--c2:#eba9cb;--ln:#f6e1ec}
+.c-olive{--c:#567510;--bg:#e9f2d0;--c2:#b9cf7c;--ln:#e6edd4}
+.c-coral{--c:#b93c17;--bg:#fde3d9;--c2:#f2ab92;--ln:#f8e2da}
+.c-slate{--c:#4a5a73;--bg:#e6ebf2;--c2:#aab6c8;--ln:#e3e7ee}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#fff;color:var(--ink);font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none;cursor:pointer}a:hover{color:var(--acc)}
@@ -21,59 +31,64 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-
 .top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-top:16px}
 .top h1{font-size:20px;letter-spacing:.5px}
 .top .fr{font-size:12.5px;color:var(--mut)}.top .fr b{color:var(--red);font-weight:600}.top .fr span[title]{cursor:help}
-.navrow{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:6px}
-nav{display:flex;gap:26px;flex-wrap:wrap}
-nav .tab{padding:9px 0;color:var(--mut);cursor:pointer;font-size:14px;white-space:nowrap}
-nav .tab:hover{color:var(--ink)}
-nav .tab.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--ink)}
-nav .tab sup{color:var(--red);font-size:11px;margin-left:3px;font-weight:600}
-.range{margin-left:auto;display:flex;align-items:center;gap:8px;padding-bottom:9px;font-size:12.5px;color:var(--mut);flex-wrap:wrap}
-.range input[type=date]{border:0;border-bottom:1px solid var(--line);padding:1px 0;font:inherit;font-size:12.5px;color:var(--ink);background:none;width:118px}
+.navrow{display:flex;align-items:flex-start;gap:4px 14px;flex-wrap:wrap;margin-top:10px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:12px}
+nav .tab{padding:6px 11px;border-radius:8px;background:var(--bg);color:var(--c);font-weight:600;cursor:pointer;font-size:14px;white-space:nowrap}
+nav .tab:hover{background:var(--c2)}
+nav .tab.on{background:var(--c);color:#fff}
+nav .tab sup{background:var(--red);color:#fff;font-size:11px;line-height:1;padding:2px 6px;border-radius:8px;margin-left:6px;font-weight:600;vertical-align:1px}
+.range{margin-left:auto;display:flex;align-items:center;gap:6px;padding:5px 0 12px;font-size:12.5px;color:var(--mut);flex-wrap:wrap}
+.range input[type=date]{border:0;border-bottom:1px solid var(--line);padding:1px 0;font:inherit;font-size:12.5px;color:var(--ink);background:none;width:108px}
 .range .pre{cursor:pointer;padding:0 1px}.range .pre:hover{color:var(--ink)}.range .pre.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -1px var(--ink)}
 main{padding-bottom:80px}
 section.pg[hidden]{display:none}
-.blk{padding:28px 0 18px;border-bottom:1px solid var(--line)}
-.blk:last-child{border-bottom:0}
-.eb{font-size:12.5px;color:var(--mut);letter-spacing:.3px}
+.blk{background:var(--bg);border-radius:16px;padding:22px 26px 24px;margin-top:20px;min-width:0}
+/* 板块名称标签：实色底白字 */
+.lab{display:inline-block;background:var(--c);color:#fff;font-weight:650;font-size:15px;line-height:1.4;padding:4px 13px;border-radius:8px;letter-spacing:.3px;margin:0 10px 0 0}
+.eb{font-size:12.5px;color:var(--mut);letter-spacing:.3px;margin-bottom:8px}
+.blk>:last-child{margin-bottom:0}
+.g2.pair>.blk{display:flex;flex-direction:column}.g2.pair>.blk>.pan,.g2.pair>.blk>.tw{flex:1 0 auto}.g2.pair>.blk>h3.t{align-self:flex-start}
+.g2.hotp{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.pan{background:#fff;border-radius:12px;padding:14px 16px}
 h2{font-size:22px;line-height:1.4;margin:4px 0 6px;font-weight:700}
-h3.t{font-size:16px;margin:0 0 3px;font-weight:650}
-.sub{color:var(--ink2);margin:0 0 16px;max-width:880px}.sub .warn{color:var(--amb)}
+h3.t{display:table;background:var(--c);color:#fff;font-weight:650;font-size:15px;line-height:1.4;padding:4px 13px;border-radius:8px;letter-spacing:.3px;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 16px;max-width:880px}.sub .warn{color:#8a4600}
 .hint{color:var(--mut);font-size:12.5px;margin:0 0 10px;max-width:880px}.hint b{color:var(--ink2);font-weight:600}
 .mut{color:var(--mut)}.mut2{color:var(--mut2)}
 .up{color:var(--red)}.down{color:var(--grn)}
 .dl{font-weight:600;margin-right:4px;white-space:nowrap}
-/* 指标行：竖发丝线分隔 */
-.kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:6px 0 10px}
+/* 指标行：白底格子 */
+.kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .kpi.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.kpi>div{padding:2px 20px;min-width:0}.kpi>div+div{border-left:1px solid #eceef1}.kpi>div:first-child{padding-left:0}
+.kpi>div{background:#fff;border-radius:12px;padding:12px 16px;min-width:0}
 .kpi>div>span:first-child{font-size:12.5px;color:var(--mut);display:block}
 .kpi b{font-size:28px;font-weight:700;display:block;line-height:1.3;white-space:nowrap}
 .kpi b small{font-size:14px;font-weight:400;color:var(--mut)}
 .kpi>div>small{font-size:12.5px;color:var(--mut);display:block}
 /* 两栏 */
-.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
-.g2.cat{grid-template-columns:330px minmax(0,1fr)}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.g2.pair{margin-top:20px}.g2.pair>.blk{margin-top:0}
+.g2.cat{grid-template-columns:340px minmax(0,1fr);align-items:start}
 .hm td,.hm th{padding:8px 7px}
 /* 发现 */
-.fd{display:grid;grid-template-columns:64px minmax(0,1fr) 400px;gap:24px;padding:22px 0;border-top:1px solid var(--line2)}
-.fd.w{grid-template-columns:64px minmax(0,1fr)}.fd.w>div:last-child{grid-column:2}
-.fd .no{font-size:12.5px;color:var(--mut);padding-top:3px}.fd .no b{display:block;font-size:22px;color:var(--ink);line-height:1.1}
-.fd h3{font-size:16.5px;margin:0 0 6px}.fd p{margin:0 0 8px;color:var(--ink2)}
-.fd .go{color:var(--ink);font-weight:600}.fd .go::before{content:"下一步　";color:var(--mut);font-weight:400}
+.fd{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:26px;align-items:start}
+.fd.w{grid-template-columns:minmax(0,1fr);gap:14px}
+.fd h3{font-size:19px;line-height:1.45;margin:10px 0 6px}.fd p{margin:0 0 8px;color:var(--ink2)}
+.fd .go{color:var(--ink);font-weight:600;margin:10px 0 0}.fd .go::before,.nx{content:"下一步";color:var(--c);background:#fff;border-radius:6px;padding:1px 8px;margin-right:8px;font-size:12.5px;font-weight:600}
 .fd .eg{font-size:13px;color:var(--ink2);margin:0 0 8px;line-height:1.8}.fd .eg i{font-style:normal;color:var(--mut)}
-.nb{font-size:13px;color:var(--mut);padding:14px 0 4px;border-top:1px solid var(--line2)}.nb b{color:var(--ink)}
+.nb{font-size:13px;color:var(--mut);margin-top:14px}.nb b{color:var(--ink)}
 /* 发现列表（总览摘要） */
-.fl{list-style:none;counter-reset:f}
-.fl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:24px;padding:11px 0;border-top:1px solid var(--line2);cursor:pointer}
-.fl li:first-child{border-top:0}.fl li:hover b{color:var(--acc)}
-.fl li .no{font-size:12.5px;color:var(--mut)}
+.fl{list-style:none;display:grid;gap:8px}
+.fl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:11px 14px;background:#fff;border-radius:12px;cursor:pointer}
+.fl li:hover b{color:var(--c)}
+.fl li .no{background:var(--c);color:#fff;font-weight:650;font-size:13.5px;text-align:center;padding:4px 0;border-radius:8px}
 .fl li b{font-size:15px;font-weight:650;display:block}.fl li span.n{color:var(--ink2);font-size:13px}
-.more{display:inline-block;margin-top:10px;color:var(--acc);font-size:13px;cursor:pointer}
+.more{display:inline-block;margin-top:12px;color:var(--c);font-weight:600;font-size:13px;cursor:pointer}.more:hover{color:var(--c);text-decoration:underline}
 /* 横条（共用刻度，带 1× 参考线） */
 .bars{display:grid;gap:7px;padding-top:4px}
 .br,.db,.db-ax{display:grid;grid-template-columns:96px minmax(0,1fr) 96px;align-items:center;gap:10px;font-size:13px}
 .bl{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bt{position:relative;height:12px}.bt b{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:0 3px 3px 0}.bt b.s{background:var(--bar2)}
+.bt{position:relative;height:12px}.bt b{position:absolute;left:0;top:0;bottom:0;background:var(--c2);border-radius:0 3px 3px 0}.bt b.s{background:var(--c)}
 .bt em,.dt em{position:absolute;top:-4px;bottom:-4px;border-left:1px dashed var(--mut2)}
 .bv{text-align:right;font-weight:600;white-space:nowrap}.bv small{font-weight:400;color:var(--mut2);margin-left:6px;font-size:11.5px}
 .vk{font-size:12px;color:var(--mut);margin-top:8px}
@@ -81,30 +96,33 @@ h3.t{font-size:16px;margin:0 0 3px;font-weight:650}
 .vk i.rl{border-radius:0;width:0;height:11px;border-left:1px dashed var(--mut2);margin-right:7px}.vk span{margin-right:14px}
 .dt{position:relative;height:14px}.dt s{position:absolute;top:6px;height:2px;background:#d5d9df}
 .dt i{position:absolute;top:2px;width:10px;height:10px;margin-left:-5px;border-radius:50%}
-i.f{background:var(--ink)}i.o{background:#fff;box-shadow:inset 0 0 0 2px var(--mut2)}
-.db{cursor:pointer}.db:hover .bl{color:var(--acc)}
+i.f{background:var(--c)}i.o{background:#fff;box-shadow:inset 0 0 0 2px var(--mut2)}
+.db{cursor:pointer}.db:hover .bl{color:var(--c)}
 .db .bv{font-weight:400;color:var(--mut)}.db .bv b{color:var(--ink)}
 .db-ax{font-size:11px;color:var(--mut2);margin-top:2px}.db-ax .ax{position:relative;height:14px}.db-ax .ax s{position:absolute;text-decoration:none;transform:translateX(-50%)}
 /* 星期柱 */
 .wk{display:flex;align-items:flex-end;gap:10px;height:130px;padding-top:6px}
 .wc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mut)}
-.wc b{width:100%;max-width:34px;background:var(--bar);border-radius:3px 3px 0 0}.wc.s b{background:var(--bar2)}.wc.s span{color:var(--ink);font-weight:700}
-.wc.few b{background:repeating-linear-gradient(45deg,#dfe3e8 0 3px,#fff 3px 6px);box-shadow:inset 0 0 0 1px var(--bar)}
+.wc b{flex:none;width:100%;max-width:34px;background:var(--c2);border-radius:3px 3px 0 0}.wc.s b{background:var(--c)}.wc.s span{color:var(--ink);font-weight:700}
+.wc.few b{background:repeating-linear-gradient(45deg,var(--c2) 0 2px,#fff 2px 6px);box-shadow:inset 0 0 0 1px var(--c2)}
 .wc em{font-style:normal;margin-top:4px}
 /* 表格 */
-.tw{overflow-x:auto}
+.tw{overflow-x:auto;background:#fff;border-radius:12px;padding:4px 8px 6px}.pan .tw{padding:0;border-radius:0}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{font-weight:400;color:var(--mut);text-align:left;font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:#fff}
-td{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:middle;white-space:nowrap}
+th{font-weight:600;color:var(--c);text-align:left;font-size:12.5px;padding:9px 10px;border-bottom:1px solid var(--c2);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--ln);vertical-align:middle;white-space:nowrap}
 th.r,td.r{text-align:right}th.c,td.c{text-align:center}
 th.s{cursor:pointer}th.s:hover{color:var(--ink)}
 tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}
 td.tt{max-width:340px;overflow:hidden;text-overflow:ellipsis}
-tr.tot td{font-weight:650;border-bottom:0}
-.rep td.tt{max-width:330px}
-.hb{display:inline-block;height:8px;background:var(--bar);border-radius:0 2px 2px 0;vertical-align:middle;margin-right:8px}
+tr.tot td{font-weight:650;border-bottom:0}tr:last-child td{border-bottom:0}
+/* 账号表按状态分组的色带 */
+tr.grp td{font-weight:650;font-size:13px;padding:7px 12px;color:var(--gc);background:var(--gb);border-bottom:0}
+tr.grp td small{font-weight:400;margin-left:8px;color:var(--mut)}
+.rep td.tt{max-width:330px}#vidTbl td.tt{max-width:290px}#effTbl th,#effTbl td{padding-left:6px;padding-right:6px}
+.hb{display:inline-block;height:9px;background:var(--c2);border-radius:0 2px 2px 0;vertical-align:middle;margin-right:8px}
 /* 平台点、账号名、头像 */
-.pt{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--ink2);margin-right:10px;white-space:nowrap}.pt i{width:7px;height:7px;border-radius:50%;flex:none;background:var(--mut2)}
+.pt{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--ink2);margin-right:10px;white-space:nowrap}.pt i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--mut2)}
 .an{display:flex;align-items:center;gap:10px;min-width:0}
 .an b{display:block;font-weight:600;max-width:170px;overflow:hidden;text-overflow:ellipsis}
 .an .ss{font-size:12px;color:var(--mut);display:flex;gap:2px;align-items:center}
@@ -112,7 +130,9 @@ tr.tot td{font-weight:650;border-bottom:0}
 .ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ava.s40{width:40px;height:40px;font-size:15px}
 .sp{width:120px;height:26px;display:block}.sp polyline{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.sp .u{stroke:var(--bar2)}.sp .d{stroke:var(--grn)}
+.sp .u{stroke:var(--red)}.sp .d{stroke:var(--grn)}
+.sg{display:inline-block;font-size:12px;font-weight:600;line-height:1.5;padding:0 7px;border-radius:6px;margin-right:6px;color:var(--gc);background:var(--gb)}
+.s-bad{--gc:#b3151d;--gb:#fbdcdd}.s-warn{--gc:#8f4a00;--gb:#fce9c4}.s-good{--gc:#0a6f73;--gb:#d8f1f0}.s-ok{--gc:#4b5563;--gb:#eceff3}.s-mute{--gc:#6b7280;--gb:#f3f4f6}
 .st{font-size:13px;white-space:normal;display:block;max-width:300px;line-height:1.45}
 .st.bad{color:var(--red)}.st.warn{color:var(--amb)}.st.ok{color:var(--mut)}.st.mute{color:var(--mut2)}.st.good{color:var(--ink2)}
 .st small{color:var(--mut2);margin-left:4px}
@@ -120,11 +140,11 @@ tr.tot td{font-weight:650;border-bottom:0}
 .vt{font-size:12px;margin-left:6px;color:var(--amb);white-space:nowrap}.vt.r{color:var(--red);font-weight:600}.vt.g{color:var(--grn);font-weight:600}.vt.m{color:var(--mut2)}
 .rel{font-weight:650}.rel.hi{color:var(--red)}.rel.lo{color:var(--grn)}
 /* 筛选：下划线式控件 */
-.filters{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 12px;font-size:13px}
-.filters select,.filters input[type=text]{border:0;border-bottom:1px solid var(--line);padding:4px 0;font:inherit;font-size:13px;background:none;color:var(--ink);outline:none}
-.filters input[type=text]{width:150px}.filters select:focus,.filters input:focus{border-bottom-color:var(--ink)}
-.lk{color:var(--acc);cursor:pointer;font-size:13px}
-.seg span{cursor:pointer;color:var(--mut);margin-right:14px}.seg span.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -1px var(--ink)}
+.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px;font-size:13px}
+.filters select,.filters input[type=text]{border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;background:#fff;color:var(--ink);outline:none}
+.filters input[type=text]{width:150px}.filters select:focus,.filters input:focus{box-shadow:0 0 0 2px var(--c2)}
+.lk{color:var(--c);font-weight:600;cursor:pointer;font-size:13px}
+.seg span{cursor:pointer;color:var(--c);background:#fff;font-weight:600;padding:5px 13px;border-radius:8px;margin-right:8px;display:inline-block}.seg span.on{color:#fff;background:var(--c)}
 .pager{display:flex;gap:16px;align-items:center;justify-content:flex-end;margin-top:12px;color:var(--mut);font-size:13px}
 .pager a[disabled]{color:var(--mut2);pointer-events:none}
 .nodata{color:var(--mut);padding:24px 0;font-size:13px}
@@ -133,29 +153,29 @@ tr.tot td{font-weight:650;border-bottom:0}
 .hm td{text-align:center}.hm td.l{text-align:left}
 .hm td.c1{background:#fbe6e6}.hm td.c2{background:#f6cccc}.hm td.c3{background:#e4f3ea}.hm td.c4{background:#cbe9d7}
 /* 平台风向 */
-.pf{padding:16px 0;border-top:1px solid var(--line2)}.pf:first-child{border-top:0}
+.pf{background:#fff;border-radius:12px;padding:14px 18px;margin-top:10px}.pf .pl{color:#fff;font-weight:600;padding:1px 9px;border-radius:6px;font-size:12.5px}
 .pf .h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
 .pf .ti{font-weight:650;font-size:15.5px;color:var(--ink);display:block;margin-top:2px}a.ti:hover{color:var(--acc)}
-.pf p{color:var(--ink2);margin-top:4px;max-width:900px}.pf p.w b{color:var(--ink)}
+.pf p{color:var(--ink2);margin-top:4px}.pf p.w{background:#fdf3de;border-radius:8px;padding:8px 12px;margin-top:8px}.pf p.w b{color:#a35600}
 /* 抽屉 */
 .drawer{position:fixed;top:0;right:-840px;width:820px;max-width:97vw;height:100vh;background:#fff;border-left:1px solid var(--line);box-shadow:-16px 0 40px rgba(27,31,36,.08);z-index:60;transition:right .25s;overflow-y:auto}
 .drawer.open{right:0}
 .dhead{position:sticky;top:0;background:#fff;padding:14px 28px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;z-index:2}
 .dhead .x{margin-left:auto;cursor:pointer;font-size:20px;color:var(--mut);border:none;background:none}
 .dbody{padding:4px 28px 40px}
-.dbody .blk{padding:20px 0 14px}
-.iss{padding:8px 0;border-top:1px solid var(--line2)}.iss:first-of-type{border-top:0}.iss .a{color:var(--mut);font-size:12.5px}
+.dbody .blk{padding:16px 18px 18px;margin-top:14px;border-radius:14px}
+.iss{padding:9px 14px;background:#fff;border-radius:10px;margin-top:8px}.iss .a{color:var(--mut);font-size:12.5px}
 .fun{display:grid;grid-template-columns:110px 1fr 70px 80px;gap:6px 12px;align-items:center;font-size:13px}
 .fun .tr{height:8px;position:relative}
-.fun .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:0 3px 3px 0;background:var(--bar)}
-.fun .tr i.bad{background:var(--red)}.fun .tr i.good{background:var(--bar2)}
+.fun .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:0 3px 3px 0;background:var(--c2)}
+.fun .tr i.bad{background:var(--red)}.fun .tr i.good{background:var(--c)}
 .fun .tr em{position:absolute;top:-4px;bottom:-4px;border-left:1px dashed var(--ink)}
 .fun .bad{color:var(--red);font-weight:650}
 .dimmer{position:fixed;inset:0;background:rgba(27,31,36,.18);z-index:55;display:none}.dimmer.on{display:block}
-@media(max-width:1000px){.fd{grid-template-columns:48px minmax(0,1fr)}.fd>div:last-child{grid-column:2}.g2{grid-template-columns:minmax(0,1fr);gap:8px}.range{margin-left:0}}
-@media(max-width:640px){.wrap{padding:0 14px}header{position:static}nav{gap:18px;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
-  .kpi,.kpi.k4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.kpi>div{padding:2px 12px}.kpi>div:nth-child(odd){padding-left:0;border-left:0}.kpi b{font-size:24px}
-  .fd,.fl li{grid-template-columns:minmax(0,1fr);gap:6px}.fd>div:last-child{grid-column:1}.fd .no b{display:inline;margin-left:6px;font-size:16px}
+@media(max-width:1000px){.fd{grid-template-columns:minmax(0,1fr);gap:14px}.g2,.g2.cat,.g2.hotp{grid-template-columns:minmax(0,1fr)}.range{margin-left:0}}
+@media(max-width:640px){.wrap{padding:0 12px}.blk{padding:16px 12px 16px;margin-top:14px;border-radius:14px}.g2{gap:14px}.g2.pair{margin-top:14px}header{position:static}nav{gap:6px;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+  .kpi,.kpi.k4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi>div{padding:10px 12px}.kpi>div:first-child:nth-last-child(odd){grid-column:1/-1}.kpi b{font-size:23px}
+  .fl li{grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px}.fd h3{font-size:17px}
   .br,.db,.db-ax{grid-template-columns:74px minmax(0,1fr) 82px}h2{font-size:19px}.fun{grid-template-columns:90px 1fr 56px 70px}.dhead,.dbody{padding-left:14px;padding-right:14px}}
 </style>
 </head>
@@ -165,16 +185,16 @@ tr.tot td{font-weight:650;border-bottom:0}
     <div class="top"><h1>账号矩阵</h1><span class="fr" id="fresh">加载中…</span></div>
     <div class="navrow">
       <nav id="tabs">
-        <div class="tab on" data-tab="overview">数据总览</div>
-        <div class="tab" data-tab="review">内容复盘</div>
-        <div class="tab" data-tab="accounts">账号<sup id="nAlert" hidden></sup></div>
-        <div class="tab" data-tab="hot">热点联动</div>
-        <div class="tab" data-tab="videos">视频库</div>
-        <div class="tab" data-tab="platform">平台风向</div>
-        <div class="tab" data-tab="yt">海外 YouTube</div>
+        <div class="tab c-blue on" data-tab="overview">数据总览</div>
+        <div class="tab c-amber" data-tab="review">内容复盘</div>
+        <div class="tab c-violet" data-tab="accounts">账号<sup id="nAlert" hidden></sup></div>
+        <div class="tab c-coral" data-tab="hot">热点联动</div>
+        <div class="tab c-teal" data-tab="videos">视频库</div>
+        <div class="tab c-pink" data-tab="platform">平台风向</div>
+        <div class="tab c-slate" data-tab="yt">海外 YouTube</div>
       </nav>
       <div class="range" id="rangeBox">
-        <span>统计区间</span><input type="date" id="dFrom"><span>~</span><input type="date" id="dTo">
+        <span title="统计区间">区间</span><input type="date" id="dFrom"><span>~</span><input type="date" id="dTo">
         <span id="presets"><a class="pre" data-d="7">7日</a> · <a class="pre" data-d="30">30日</a> · <a class="pre" data-d="90">90日</a> · <a class="pre" data-d="0">全部</a></span>
       </div>
     </div>
@@ -183,43 +203,41 @@ tr.tot td{font-weight:650;border-bottom:0}
 <main class="wrap">
   <!-- ============ 数据总览（首页） ============ -->
   <section class="pg" id="tab-overview">
-    <div class="blk" id="ovHead"></div>
-    <div class="blk" id="ovFind"></div>
-    <div class="blk">
-      <div class="g2">
-        <div><h3 class="t">每日播放与发布</h3><p class="hint">播放按<b>发布日</b>归到当天（当天发的视频到现在的累计播放）；最近 2 天播放还在涨，灰底标出。</p>
-          <div id="ovPlay" style="height:210px"></div><div id="ovPub" style="height:110px"></div></div>
-        <div><h3 class="t">粉丝累计变化 · 按平台</h3><p class="hint" id="ovFansHint"></p><div id="ovFans" style="height:320px"></div></div>
-      </div>
+    <div class="blk c-blue" id="ovHead"></div>
+    <div class="blk c-amber" id="ovFind"></div>
+    <div class="g2 pair">
+      <div class="blk c-teal"><h3 class="t">每日播放与发布</h3><p class="hint">播放按<b>发布日</b>归到当天（当天发的视频到现在的累计播放）；最近 2 天播放还在涨，灰底标出。</p>
+        <div class="pan"><div id="ovPlay" style="height:210px"></div><div id="ovPub" style="height:110px"></div></div></div>
+      <div class="blk c-violet"><h3 class="t">粉丝累计变化 · 按平台</h3><p class="hint" id="ovFansHint"></p><div class="pan"><div id="ovFans" style="height:320px"></div></div></div>
     </div>
-    <div class="blk"><h3 class="t">各平台</h3><p class="hint" id="ovPlatHint"></p><div class="tw"><table id="ovPlat"></table></div></div>
-    <div class="blk"><h3 class="t">各 IP</h3><p class="hint">格内数字 = 区间发布条数；0 = 有号但区间内没发；· = 没开号。点 IP 名看它的账号。</p><div class="tw"><table id="ovIp"></table></div></div>
-    <div class="blk"><div class="g2">
-      <div><h3 class="t">区间播放最多的账号</h3><div class="tw"><table id="ovRankPlay"></table></div></div>
-      <div><h3 class="t">区间涨粉最多的账号</h3><div class="tw"><table id="ovRankFans"></table></div></div>
-    </div></div>
-    <div class="blk"><h3 class="t">区间播放最高的视频</h3><p class="hint">相对表现 = 播放 ÷ 这个号此前 30 条的中位数，1× = 跟平时一样。</p><div class="tw"><table id="ovTopV"></table></div></div>
+    <div class="blk c-pink"><h3 class="t">各平台</h3><p class="hint" id="ovPlatHint"></p><div class="tw"><table id="ovPlat"></table></div></div>
+    <div class="blk c-olive"><h3 class="t">各 IP</h3><p class="hint">格内数字 = 区间发布条数；0 = 有号但区间内没发；· = 没开号。点 IP 名看它的账号。</p><div class="tw"><table id="ovIp"></table></div></div>
+    <div class="g2 pair">
+      <div class="blk c-teal"><h3 class="t">播放最多的账号</h3><div class="tw"><table id="ovRankPlay"></table></div></div>
+      <div class="blk c-violet"><h3 class="t">涨粉最多的账号</h3><div class="tw"><table id="ovRankFans"></table></div></div>
+    </div>
+    <div class="blk c-coral"><h3 class="t">播放最高的视频</h3><p class="hint">相对表现 = 播放 ÷ 这个号此前 30 条的中位数，1× = 跟平时一样。</p><div class="tw"><table id="ovTopV"></table></div></div>
   </section>
 
   <!-- ============ 内容复盘 ============ -->
   <section class="pg" id="tab-review" hidden>
-    <div class="blk" id="rvFind"></div>
-    <div class="blk">
-      <div class="eb">选题 · 近 90 天全矩阵</div><h2 id="rvCatH">什么选题跑得好，哪个 IP 适合什么选题</h2>
+    <div id="rvFind"></div>
+    <div class="blk c-olive">
+      <div class="eb"><span class="lab">选题 × IP</span>近 90 天全矩阵</div><h2 id="rvCatH">什么选题跑得好，哪个 IP 适合什么选题</h2>
       <p class="sub">按标题关键词归类。左边是全矩阵的相对表现中位数；右边是每个 IP 在各选题上的中位数（至少 3 条才显示），红底 = 明显好于这个 IP 平时，绿底 = 明显差。</p>
-      <div class="g2 cat"><div id="rvCats"></div><div class="tw"><table class="hm" id="rvIpCat"></table></div></div>
+      <div class="g2 cat"><div class="pan" id="rvCats"></div><div class="tw"><table class="hm" id="rvIpCat"></table></div></div>
     </div>
-    <div class="blk">
-      <div class="eb">统计区间内 · 已成熟视频</div><h2>爆款和扑街</h2>
+    <div class="blk c-slate">
+      <div class="eb"><span class="lab">爆款和扑街</span>统计区间内 · 已成熟视频</div>
       <p class="sub" id="rvHitSub"></p>
       <div class="filters"><select id="cPlat"><option value="">全部平台</option></select><select id="cIp"><option value="">全部 IP</option></select><span class="mut" id="cCount"></span></div>
-      <div class="g2">
-        <div><h3 class="t">爆款</h3><p class="hint">先看选题和开头，再决定要不要做续集。</p><div class="tw"><table id="topTbl"></table></div></div>
-        <div><h3 class="t">扑街</h3><p class="hint" id="flopHint"></p><div class="tw"><table id="flopTbl"></table></div></div>
-      </div>
     </div>
-    <div class="blk">
-      <div class="eb">统计区间内 · 抖音</div><h2>留存问题出在哪一环</h2>
+    <div class="g2 pair">
+        <div class="blk c-coral"><h3 class="t">爆款</h3><p class="hint">先看选题和开头，再决定要不要做续集。</p><div class="tw"><table id="topTbl"></table></div></div>
+        <div class="blk c-teal"><h3 class="t">扑街</h3><p class="hint" id="flopHint"></p><div class="tw"><table id="flopTbl"></table></div></div>
+    </div>
+    <div class="blk c-blue">
+      <div class="eb"><span class="lab">抖音留存</span>统计区间内</div><h2>留存问题出在哪一环</h2>
       <p class="sub">每条抖音视频和矩阵基准比：开头流失（2 秒跳出高）→ 钩子弱（5 秒完播低）→ 中段流失（完播率低）→ 互动弱 → 转粉弱。数字 = 有这个问题的视频占比，30% 以上标黄、50% 以上标红。</p>
       <div class="tw"><table id="funTbl"></table></div>
     </div>
@@ -227,8 +245,8 @@ tr.tot td{font-weight:650;border-bottom:0}
 
   <!-- ============ 账号（含体检） ============ -->
   <section class="pg" id="tab-accounts" hidden>
-    <div class="blk" id="acHead"></div>
-    <div class="blk">
+    <div class="blk c-violet" id="acHead"></div>
+    <div class="blk c-blue"><h3 class="t">全部账号</h3>
       <div class="filters">
         <select id="fPlat"><option value="">全部平台</option></select>
         <select id="fIp"><option value="">全部 IP</option></select>
@@ -240,26 +258,26 @@ tr.tot td{font-weight:650;border-bottom:0}
       <div class="tw"><table id="accTbl"></table></div>
       <p class="hint" style="margin-top:12px"><b>怎么读：</b>「自身基准」= 这个号最近 30 条已成熟视频（发布超过 2 天）的播放中位数；「近期 vs 以前」= 最近 10 条中位数 ÷ 之前 20 条；「短视频涨粉」= 近 7 日发布作品带来的涨粉合计（作品级口径，不含直播等其他关注方式）；「状态」按每个号<b>自己</b>的平时水平判断。点一行看详细诊断。</p>
     </div>
-    <div class="blk"><h3 class="t">数据新鲜度</h3><p class="hint">诊断只能和数据一样新。视频明细由 Hermes 每天采集，粉丝每天建档。</p><div class="tw"><table id="freshTbl"></table></div></div>
+    <div class="blk c-slate"><h3 class="t">数据新鲜度</h3><p class="hint">诊断只能和数据一样新。视频明细由 Hermes 每天采集，粉丝每天建档。</p><div class="tw"><table id="freshTbl"></table></div></div>
   </section>
 
   <!-- ============ 热点联动 ============ -->
   <section class="pg" id="tab-hot" hidden>
-    <div class="blk"><div class="eb" id="hotEb"></div><h2>今日热点，我们跟了没有</h2><p class="sub" id="hotHint"></p>
+    <div class="blk c-coral"><div class="eb"><span class="lab">热点联动</span><span id="hotEb"></span></div><h2>今日热点，我们跟了没有</h2><p class="sub" id="hotHint"></p>
       <div class="kpi k4" id="hotKpis"></div></div>
-    <div class="blk">
+    <div class="blk c-amber"><h3 class="t">今日热点清单</h3>
       <div class="filters"><span class="seg" id="hotFilter"><span data-f="all" class="on">全部</span><span data-f="gap">还没人做</span><span data-f="ai">AI 推荐的</span></span></div>
       <div class="tw"><table id="todayTbl"></table></div><a class="more" id="hotMore" hidden></a>
     </div>
-    <div class="blk"><div class="g2">
-      <div><h3 class="t">跟了热点的视频</h3><p class="hint">近 30 天标题和当天或前一天财经热点同题的视频。相对表现 &gt;1 = 比这个号平时好。</p><div class="tw"><table id="matchTbl"></table></div></div>
-      <div><h3 class="t">跟热点有没有用</h3><p class="hint" id="effHint"></p><div class="tw"><table id="effTbl"></table></div></div>
-    </div></div>
+    <div class="g2 pair hotp">
+      <div class="blk c-teal"><h3 class="t">跟了热点的视频</h3><p class="hint">近 30 天标题和当天或前一天财经热点同题的视频。相对表现 &gt;1 = 比这个号平时好。</p><div class="tw"><table id="matchTbl"></table></div></div>
+      <div class="blk c-violet"><h3 class="t">跟热点有没有用</h3><p class="hint" id="effHint"></p><div class="tw"><table id="effTbl"></table></div></div>
+    </div>
   </section>
 
   <!-- ============ 视频库 ============ -->
   <section class="pg" id="tab-videos" hidden>
-    <div class="blk">
+    <div class="blk c-teal"><h3 class="t">视频库</h3>
       <div class="filters">
         <select id="vPlat"><option value="">全部平台</option></select>
         <select id="vAcc"><option value="">全部账号</option></select>
@@ -276,7 +294,7 @@ tr.tot td{font-weight:650;border-bottom:0}
 
   <!-- ============ 平台风向 ============ -->
   <section class="pg" id="tab-platform" hidden>
-    <div class="blk"><div class="eb">平台规则 · 功能 · 政策</div><h2>平台风向</h2>
+    <div class="blk c-pink"><div class="eb"><span class="lab">平台风向</span>平台规则 · 功能 · 政策</div>
       <p class="sub">监控各平台的规则、功能、政策更新，每条附「变现点」：从平台变化里找能用上的流量扶持、电商路径和合规红线。来源：官方公告 + 权威媒体（自动采集 + 人工复核）。</p>
       <div class="filters"><select id="pfPlat"><option value="">全部平台</option></select><select id="pfTag"><option value="">全部类型</option></select><span class="mut" id="pfCount"></span></div>
       <div id="pfList"></div><a class="more" id="pfMore" hidden></a>
@@ -285,8 +303,8 @@ tr.tot td{font-weight:650;border-bottom:0}
 
   <!-- ============ YouTube ============ -->
   <section class="pg" id="tab-yt" hidden>
-    <div class="blk"><div class="eb">海外</div><h2>YouTube 频道</h2><div class="kpi k4" id="ytKpis"></div></div>
-    <div class="blk"><div class="g2"><div><h3 class="t">订阅走势</h3><div id="ytChart" style="height:300px"></div></div><div><h3 class="t">频道</h3><div class="tw"><table id="ytTbl"></table></div></div></div></div>
+    <div class="blk c-slate"><div class="eb"><span class="lab">YouTube 频道</span>海外</div><div class="kpi k4" id="ytKpis"></div></div>
+    <div class="g2 pair"><div class="blk c-violet"><h3 class="t">订阅走势</h3><div class="pan"><div id="ytChart" style="height:300px"></div></div></div><div class="blk c-blue"><h3 class="t">频道明细</h3><div class="tw"><table id="ytTbl"></table></div></div></div>
   </section>
 </main>
 
@@ -303,6 +321,8 @@ let ACCOUNTS=[],SERIES={},VIDEOS={},YT=null,ALLVIDS=[],INS=null,HOT=null,BYKEY={
 const PLAT_CLS={"抖音号":"dy","视频号":"sph","小红书":"xhs","快手号":"ks","头条号":"tt"};
 const PCOL={"抖音号":"#2a78d6","视频号":"#eb6834","小红书":"#1baf7a","快手号":"#eda100","头条号":"#e87ba4"};
 const PN={"抖音号":"抖音","视频号":"视频号","小红书":"小红书","快手号":"快手","头条号":"头条"};
+/* 发现的类型 → 颜色：总览摘要和内容复盘页用同一个颜色 */
+const FCOL={题材:"coral",开头:"blue",涨粉:"violet",分发:"pink",时间:"teal"},FALT=["olive","slate"],fcol=(f,i)=>"c-"+(FCOL[f.tag]||FALT[i%2]);
 const PORDER=["抖音号","视频号","小红书","快手号","头条号"];
 const state={from:"",to:"",tab:"overview",hotf:"all",hotAll:false,sortA:{k:"lv",d:1},sortV:{k:"d",d:-1},page:0,pageSize:50,
   fPlat:"",fIp:"",fQ:"",fSt:"",cPlat:"",cIp:"",vPlat:"",vAcc:"",vTag:"",vQ:"",vMore:false};
@@ -472,7 +492,7 @@ function renderOverview(){
   const say=(r,a,b,c)=>Math.abs(r)<0.03?a:(r<0?b:c).replace("%",Math.abs(r*100).toFixed(0)+"%");
   const h2=cmp?`同一批号：${say(rp,"发布基本持平","发得少了 %","多发了 %")}，${say(ra,"单条播放基本持平","单条播放降了 %","单条播放涨了 %")}`:`区间内发布 ${pub.toLocaleString()} 条，播放 ${fmt(play)}`;
   const lab='<small style="display:inline">同口径</small>';
-  $("#ovHead").innerHTML=`<div class="eb">${len} 天 · ${state.from.slice(5)} ~ ${state.to.slice(5)}</div><h2>${h2}</h2>
+  $("#ovHead").innerHTML=`<div class="eb"><span class="lab">核心数据</span>${len} 天 · ${state.from.slice(5)} ~ ${state.to.slice(5)}</div><h2>${h2}</h2>
     <p class="sub">${cmp?`环比只算两期都有视频明细覆盖的 <b>${coh.size}</b> 个号（${pf.slice(5)} ~ ${pt.slice(5)} 对比本期）${ACCOUNTS.length-coh.size?`；另 ${ACCOUNTS.length-coh.size} 个号上期还没有明细，只计入下面的合计`:""}${clipTxt()}。`:hasPrev?"上期样本太少，不做环比。":"区间覆盖了全部历史，没有上期可比。"}</p>
     <div class="kpi">
       <div><span>在更账号</span><b>${S.act}<small> / ${ACCOUNTS.length}</small></b><small>${gtxt?"另 "+gtxt:"全部在更"}</small></div>
@@ -483,9 +503,9 @@ function renderOverview(){
     </div>`;
   // 内容反馈摘要
   const F=(INS&&INS.feedback&&INS.feedback.findings)||[];
-  $("#ovFind").innerHTML=F.length?`<div class="eb">本期内容反馈 · 数据更新时自动重算</div><h2>${F.length} 个发现，每个都对应一件可以马上改的事</h2>
-    <ol class="fl">${F.map((f,i)=>`<li onclick="goTab('review')"><span class="no">${esc(f.tag)} ${String(i+1).padStart(2,"0")}</span><div><b>${esc(f.title)}</b><span class="n">下一步：${esc(f.next)}</span></div></li>`).join("")}</ol>
-    <a class="more" onclick="goTab('review')">看完整复盘和依据 →</a>`:`<div class="eb">本期内容反馈</div><h2>样本不够，暂时没有可靠的发现</h2>`;
+  $("#ovFind").innerHTML=F.length?`<div class="eb"><span class="lab">内容反馈</span>数据更新时自动重算</div><h2>${F.length} 个发现，每个都对应一件可以马上改的事</h2>
+    <ol class="fl">${F.map((f,i)=>`<li class="${fcol(f,i)}" onclick="goTab('review');const el=document.getElementById('fd${i}');el&&el.scrollIntoView({block:'center'})"><span class="no">${esc(f.tag)}</span><div><b>${esc(f.title)}</b><span class="n">下一步：${esc(f.next)}</span></div></li>`).join("")}</ol>
+    <a class="more" onclick="goTab('review')">看完整复盘和依据 →</a>`:`<div class="eb"><span class="lab">内容反馈</span></div><h2>样本不够，暂时没有可靠的发现</h2>`;
   // 各平台
   const P=p=>{const ac=ACCOUNTS.filter(a=>a.platform===p),ks=new Set(ac.map(a=>a.key));const v=vs.filter(x=>ks.has(x.key));
     let f=0,c=0;ac.forEach(a=>{const d=fansDeltaW(a,state.from,state.to);if(d){f+=d.v;c++;}});const pl=sumP(v);const er=v.filter(x=>x.e!=null&&x.p>0);
@@ -494,7 +514,7 @@ function renderOverview(){
   const PS=PORDER.filter(p=>ACCOUNTS.some(a=>a.platform===p)).map(P),mxp=Math.max(1,...PS.map(x=>x.play));
   $("#ovPlat").innerHTML=`<tr><th>平台</th><th class="r">在更</th><th class="r">粉丝</th><th class="r">区间涨粉</th><th class="r">发布</th><th>播放</th><th class="r">条均播放</th><th class="r" title="只算两期都有明细的号">条均 vs 上期</th><th class="r">互动率</th><th class="r" title="播放 ≥ 平时 3 倍且 ≥ ${HITMIN} 次">爆款</th></tr>`+
     PS.map(x=>`<tr><td>${pdot(x.p)}</td><td class="r">${x.act} / ${x.n}</td><td class="r">${fmt(x.fans)}</td><td class="r ${x.c?(x.f>=0?"up":"down"):"mut"}">${x.c?sfmt(x.f):"—"}</td><td class="r">${x.pub}</td>
-      <td><span class="hb" style="width:${Math.round(x.play/mxp*110)}px"></span>${fmt(x.play)} <span class="mut2">${play?(x.play/play*100).toFixed(0):0}%</span></td><td class="r">${fmt(x.avg)}</td>
+      <td><span class="hb" style="background:${PCOL[x.p]};width:${Math.round(x.play/mxp*110)}px"></span>${fmt(x.play)} <span class="mut2">${play?(x.play/play*100).toFixed(0):0}%</span></td><td class="r">${fmt(x.avg)}</td>
       <td class="r">${cmp&&x.cc.ppub>=5&&x.cc.pub?delta(x.cc.avg,x.cc.pavg):'<span class="mut2">—</span>'}</td><td class="r">${x.er==null?"—":pct(x.er,2)}</td><td class="r">${x.hit||'<span class="mut2">0</span>'}</td></tr>`).join("")+
     `<tr class="tot"><td>合计</td><td class="r">${S.act} / ${ACCOUNTS.length}</td><td class="r">${fmt(totalFans)}</td><td class="r">${sfmt(fs)}</td><td class="r">${pub}</td><td>${fmt(play)}</td><td class="r">${fmt(avg)}</td><td class="r">${cmp?delta(C.avg,C.pavg):""}</td><td></td><td class="r">${vs.filter(v=>v.hit).length}</td></tr>`;
   const pc=cmp?PS.filter(x=>x.cc.ppub>=10&&x.cc.pub>=10).map(x=>({x,r:x.cc.avg/x.cc.pavg-1})).sort((a,b)=>b.r-a.r):[];
@@ -540,11 +560,11 @@ function drawOverview(){
   if(!ovPlay)ovPlay=echarts.init($("#ovPlay"));
   ovPlay.setOption({tooltip:{trigger:"axis",axisPointer:{type:"line",lineStyle:{color:"#c4cad2"}},valueFormatter:v=>fmt(v)+" 播放"},grid:{left:52,right:12,top:12,bottom:6},
     xAxis:{type:"category",data:X,axisLabel:{show:false},axisTick:{show:false},axisLine:ALINE},yAxis:{type:"value",axisLabel:Object.assign({formatter:v=>fmt(v)},AX),splitLine:GRID},
-    series:[{name:"播放",type:"line",data:days.map(d=>byDay[d].play),smooth:.3,showSymbol:false,lineStyle:{width:2,color:"#3b4452"},itemStyle:{color:"#3b4452"},areaStyle:{color:"rgba(59,68,82,.06)"},markArea:mark}]},true);
+    series:[{name:"播放",type:"line",data:days.map(d=>byDay[d].play),smooth:.3,showSymbol:false,lineStyle:{width:2.4,color:"#0a6f73"},itemStyle:{color:"#0a6f73"},areaStyle:{color:"rgba(10,111,115,.12)"},markArea:mark}]},true);
   if(!ovPub)ovPub=echarts.init($("#ovPub"));
   ovPub.setOption({tooltip:{trigger:"axis",axisPointer:{type:"shadow",shadowStyle:{color:"rgba(59,68,82,.05)"}},valueFormatter:v=>v+" 条"},grid:{left:52,right:12,top:6,bottom:22},
     xAxis:{type:"category",data:X,axisLabel:Object.assign({interval:iv},AX),axisTick:{show:false},axisLine:ALINE},yAxis:{type:"value",minInterval:1,splitNumber:2,axisLabel:AX,splitLine:GRID},
-    series:[{name:"发布",type:"bar",data:days.map(d=>byDay[d].pub),barMaxWidth:12,itemStyle:{color:"#c4cad2",borderRadius:[3,3,0,0]}}]},true);
+    series:[{name:"发布",type:"bar",data:days.map(d=>byDay[d].pub),barMaxWidth:12,itemStyle:{color:"#93cfcd",borderRadius:[3,3,0,0]}}]},true);
   ovPlay.resize();ovPub.resize();echarts.connect([ovPlay,ovPub]);
   // 粉丝：每平台把「窗口内有记录」的号逐日求和；记录晚于区间起点的号从其首条记录起算；缺记录的天沿用前一天
   const fdays=days.filter(x=>x<=state.maxD);const ser=[],cov=[],lateNote=[];
@@ -568,6 +588,8 @@ function drawOverview(){
 function dayList(from,to){const L=[];let d=from,g=0;while(d<=to&&g++<4000){L.push(d);d=dayAdd(d,1);}return L;}
 
 /* ================= 内容复盘 ================= */
+/* 两位小数，恰好一半时取偶：和分析层 Python 的写法一致，图上的数和文字对得上 */
+const r2=v=>{const x=v*100,f=Math.floor(x);return ((Math.abs(x-f-.5)<1e-6?(f%2?f+1:f):Math.round(x))/100).toFixed(2);};
 function vizHTML(v){
   if(!v)return"";
   if(v.type==="bars"){const mx=v.max||Math.max(...v.rows.map(r=>r.v))*1.05,f=v.unit==="fans"?(x=>x.toFixed(1)+" 粉"):(x=>x.toFixed(1)+"×");
@@ -583,19 +605,19 @@ function vizHTML(v){
     return `<div class="tw"><table class="rep"><tr><th>爆款</th><th>账号</th><th class="r">日期</th><th class="r">表现</th><th>还没发</th></tr>${v.rows.slice(0,6).map(row).join("")}<tbody id="repMore" hidden>${v.rows.slice(6).map(row).join("")}</tbody></table></div>`+
       (v.rows.length>6?`<a class="more" onclick="const t=document.getElementById('repMore');t.hidden=!t.hidden;this.textContent=t.hidden?'展开全部 ${v.rows.length} 条':'收起'">展开全部 ${v.rows.length} 条</a>`:"");}
   if(v.type==="weekday"){const WD="一二三四五六日",mx=Math.max(...v.rows.map(r=>r.v));
-    return `<div class="wk">${v.rows.map(r=>`<div class="wc${r.w===v.best?" s":""}${r.n<v.few?" few":""}" title="周${WD[r.w]}：中位 ${r.v.toFixed(2)}×（${r.n} 条）"><span>${r.v.toFixed(2)}×</span><b style="height:${(r.v/mx*100).toFixed(0)}%"></b><em>周${WD[r.w]}</em></div>`).join("")}</div>`+
+    return `<div class="wk">${v.rows.map(r=>`<div class="wc${r.w===v.best?" s":""}${r.n<v.few?" few":""}" title="周${WD[r.w]}：中位 ${r2(r.v)}×（${r.n} 条）"><span>${r2(r.v)}×</span><b style="height:${(r.v/mx*82).toFixed(0)}px"></b><em>周${WD[r.w]}</em></div>`).join("")}</div>`+
       `<div class="vk">斜线柱 = 样本不到 ${v.few} 条，只看不下结论</div>`;}
   return"";
 }
 function renderReview(){
   const fb=INS&&INS.feedback;
-  if(!fb||!(fb.findings||[]).length)$("#rvFind").innerHTML=`<div class="eb">内容反馈</div><h2>本期样本不够，暂时没有可靠的发现</h2><p class="sub">每条发现都有最低样本要求，数据积累后会自动出现。</p>`;
-  else $("#rvFind").innerHTML=`<div class="eb">本期内容反馈 · 每条都是「跟自己平时比」，排除了大号小号的差别 · 生成于 ${esc(fb.generated_at)}</div>
+  if(!fb||!(fb.findings||[]).length)$("#rvFind").innerHTML=`<div class="blk c-amber"><div class="eb"><span class="lab">内容反馈</span></div><h2>本期样本不够，暂时没有可靠的发现</h2><p class="sub">每条发现都有最低样本要求，数据积累后会自动出现。</p></div>`;
+  else $("#rvFind").innerHTML=`<div class="blk c-amber"><div class="eb"><span class="lab">内容反馈</span>每条都是「跟自己平时比」，排除了大号小号的差别 · 生成于 ${esc(fb.generated_at)}</div>
     <h2>${fb.findings.length} 个发现，每个都对应一件可以马上改的事</h2><p class="sub">${esc(fb.def)}，2× 是平时的两倍。每次数据更新自动重算，样本不够的发现不显示。</p>`+
-    fb.findings.map((f,i)=>`<div class="fd${f.wide?" w":""}"><div class="no">${esc(f.tag)}<b>${String(i+1).padStart(2,"0")}</b></div><div><h3>${esc(f.title)}</h3><p>${esc(f.body)}</p>
+    ((fb.null||[]).length?`<p class="nb"><b>试过、但没看到规律的：</b>${fb.null.map(esc).join("；")}。</p>`:"")+`</div>`+
+    fb.findings.map((f,i)=>`<div class="blk fd ${fcol(f,i)}${f.wide?" w":""}" id="fd${i}"><div><span class="lab">${i+1} · ${esc(f.tag)}</span><h3>${esc(f.title)}</h3><p>${esc(f.body)}</p>
       ${(f.eg||[]).length?`<div class="eg">${f.eg.map(e=>`<i>${esc(e.lab)}：</i><a onclick="openDrawer('${esc(e.key)}')">《${esc(e.t)}》</a> ${e.d.slice(5)} · 跳出 ${pct(e.b,0)} · ${fx(e.rel)}`).join("<br>")}</div>`:""}
-      <p class="go">${esc(f.next)}</p></div><div>${vizHTML(f.viz)}</div></div>`).join("")+
-    ((fb.null||[]).length?`<p class="nb"><b>试过、但没看到规律的：</b>${fb.null.map(esc).join("；")}。</p>`:"");
+      <p class="go">${esc(f.next)}</p></div><div class="pan">${vizHTML(f.viz)}</div></div>`).join("");
   // 选题 + IP×选题
   const C=(INS&&INS.content)||{cats:[],ip_cat:[]},SH={"黄金贵金属":"黄金"};
   const cats=C.cats.filter(c=>c.k!=="其他"&&c.k!=="通知预告");
@@ -608,7 +630,7 @@ function renderReview(){
 }
 const JUNK=t=>!clean(t)||/投资者教育|风险提示|不构成.{0,4}建议|仅供参考/.test(t||"");
 function cv(){return ALLVIDS.filter(v=>inRange(v.d)&&v.mature&&v.rel!=null&&(!state.cPlat||v.plat===state.cPlat)&&(!state.cIp||v.ip===state.cIp));}
-function vrow(v,tags){return `<tr class="click" onclick="openDrawer('${esc(v.key)}')"><td class="tt" style="max-width:300px" title="${esc(v.t)}">${esc(clean(v.t).slice(0,24)||"（无标题）")}
+function vrow(v,tags){return `<tr class="click" onclick="openDrawer('${esc(v.key)}')"><td class="tt" style="max-width:260px" title="${esc(v.t)}">${esc(clean(v.t).slice(0,24)||"（无标题）")}
   <div style="font-size:12px">${pdot(v.plat)}<span class="mut">${esc(v.acc)}</span>${tags?tagsHTML({tags:v.tags},2):""}</div></td><td class="r mut">${(v.d||"").slice(5)}</td><td class="r">${fmt(v.p)}</td><td class="r">${relHTML(v)}</td></tr>`;}
 function renderHitsFlops(){
   const vs=cv();$("#cCount").textContent=`区间内已成熟视频 ${vs.length.toLocaleString()} 条`;
@@ -637,12 +659,13 @@ function accStatus(a){const x=(INS&&INS.accounts[a.key])||{},iss=x.issues||[];
   if(!(VIDEOS[a.key]||[]).length)return {lv:4,cls:"mute",t:"没有视频明细",n:0};
   if(grn.length)return {lv:2,cls:"good",t:grn[0].text,n:0};
   return {lv:3,cls:"ok",t:"正常",n:0};}
+const SN={bad:"紧急",warn:"注意",good:"亮点",ok:"正常",mute:"停更 / 待核实"},SD={bad:"先处理这些",warn:"这周留意",good:"出了爆款或明显回升，可以总结经验",ok:"和自己平时差不多",mute:"不参与诊断"};
 function renderAccounts(){
   const ia=INS?INS.accounts:{};const ST={};ACCOUNTS.forEach(a=>ST[a.key]=accStatus(a));
   const cnt=c=>ACCOUNTS.filter(a=>ST[a.key].cls===c).length,S=stopInfo();
   const nRed=cnt("bad");const b=$("#nAlert");b.hidden=!nRed;b.textContent=nRed?nRed+" 紧急":"";b.title=`${nRed} 个号有紧急问题`;
   const fr=((INS&&INS.freshness)||[]).filter(f=>f.video_lag!=null&&f.video_lag>2);
-  $("#acHead").innerHTML=`<div class="eb">${ACCOUNTS.length} 个账号 · 状态按每个号自己的平时水平判断</div>
+  $("#acHead").innerHTML=`<div class="eb"><span class="lab">账号体检</span>${ACCOUNTS.length} 个账号 · 状态按每个号自己的平时水平判断</div>
     <h2>${nRed?`${nRed} 个号要马上处理，${cnt("warn")} 个号需要注意`:cnt("warn")?`没有紧急问题，${cnt("warn")} 个号需要注意`:"全部正常"}</h2>
     <p class="sub">近 ${ddiff(state.from,state.to)+1} 天在更 <b>${S.act}</b> 个${Object.entries(S.g).filter(([k,n])=>n).map(([k,n])=>`，${k} ${n} 个`).join("")}。${cnt("good")?`另有 ${cnt("good")} 个号出了爆款或明显回升。`:""}${fr.length?`<span class="mut">${fr.map(f=>`${PN[f.platform]}明细只到 ${f.video.slice(5)}${syncOf(f.platform)}`).join("、")}，这些号的「距上次发布」按同步当天算。</span>`:""}</p>`;
   let rows=ACCOUNTS.filter(a=>(!state.fPlat||a.platform===state.fPlat)&&(!state.fIp||a.ip===state.fIp)&&(!state.fQ||(a.name+a.ip).toLowerCase().includes(state.fQ.toLowerCase()))
@@ -653,16 +676,17 @@ function renderAccounts(){
   rows.sort((a,b)=>{if(s.k==="name")return s.d*a.name.localeCompare(b.name,"zh");const x=MM[a.key],y=MM[b.key];if(s.k==="lv")return s.d*(x.lv-y.lv)||(y.fans-x.fans);return s.d*(x[s.k]-y[s.k]);});
   $("#accCount").textContent=`${rows.length} 个账号`;
   const th=(k,l,cls,tip)=>`<th class="s ${cls||""}" onclick="thClick('sortA','${k}')"${tip?` title="${esc(tip)}"`:""}>${l}${arrow("sortA",k)}</th>`;
+  let g0=null;const grp=a=>{if(s.k!=="lv")return"";const c=ST[a.key].cls;if(c===g0)return"";g0=c;const n=rows.filter(r=>ST[r.key].cls===c).length;return `<tr class="grp s-${c}"><td colspan="10">${SN[c]} ${n} 个<small>${SD[c]}</small></td></tr>`;};
   $("#accTbl").innerHTML=`<tr>${th("name","账号")}${th("fans","粉丝","r")}<th>近 30 天粉丝</th>${th("fd","区间涨粉","r")}${th("v7","短视频涨粉","r","近 7 日发布作品带来的涨粉（作品级口径，Hermes H13）")}${th("pub","区间发布","r")}${th("base","自身基准","r","最近 30 条已成熟视频的播放中位数")}${th("trend","近期 vs 以前","r","最近 10 条播放中位数 ÷ 之前 20 条")}${th("idle","距上次发布","r")}${th("lv","状态")}</tr>`+
     rows.map(a=>{const x=ia[a.key]||{},m=MM[a.key],fd=fansDeltaW(a,state.from,state.to),st=ST[a.key];const tr=x.trend;
       const idleC=st.iss&&st.iss.some(i=>i.code==="stopped")?"up":st.iss&&st.iss.some(i=>i.code==="slow")?"":"mut";
       const others=(st.iss||[]).filter(i=>i.level==="red"||i.level==="amber").slice(1).map(i=>i.text).join("；");
-      return `<tr class="click" onclick="openDrawer('${esc(a.key)}')"><td>${nameHTML(a,a.ip)}</td><td class="r">${fmt(a.fans)}</td><td>${spark(a.key)}</td>
+      return grp(a)+`<tr class="click" onclick="openDrawer('${esc(a.key)}')"><td>${nameHTML(a,a.ip)}</td><td class="r">${fmt(a.fans)}</td><td>${spark(a.key)}</td>
       <td class="r ${fd?(fd.v>0?"up":fd.v<0?"down":""):"mut2"}">${fd?sfmt(fd.v):"—"}${fd&&fd.partial?'<span class="mut2" style="font-size:11px" title="区间开始前没有粉丝记录"> 部分</span>':""}</td>
       <td class="r ${a.v7==null?"mut2":a.v7>0?"up":a.v7<0?"down":""}">${a.v7==null?"—":sfmt(a.v7)}</td>
       <td class="r">${m.pub}</td><td class="r">${fmt(x.base)}</td><td class="r ${tr==null?"mut2":tr>=1.15?"up":tr<0.85?"down":""}">${tr==null?"—":Math.round(tr*100)+"%"}</td>
       <td class="r ${idleC}">${x.idle==null?"—":x.idle===0?"当天":x.idle+" 天"}</td>
-      <td><span class="st ${st.cls}" title="${esc(others)}">${esc(st.t)}${st.n>0?`<small>+${st.n}</small>`:""}</span></td></tr>`;}).join("")+(rows.length?"":`<tr><td colspan="10" class="nodata">没有符合筛选的账号</td></tr>`);
+      <td><span class="st ${st.cls}" title="${esc(others)}">${s.k==="lv"?esc(st.t):`<span class="sg s-${st.cls}">${SN[st.cls]}</span>${st.cls==="ok"?"":esc(st.t)}`}${st.n>0?`<small>+${st.n}</small>`:""}</span></td></tr>`;}).join("")+(rows.length?"":`<tr><td colspan="10" class="nodata">没有符合筛选的账号</td></tr>`);
   // 新鲜度
   const F=(INS&&INS.freshness)||[];
   $("#freshTbl").innerHTML=`<tr><th>平台</th><th class="r">账号数</th><th class="r">视频明细最新</th><th class="r">近 2 天采集到的号</th><th class="r">最旧一份</th><th class="r">粉丝最新</th><th>状态</th></tr>`+
@@ -684,8 +708,8 @@ function renderHot(){
     .map(([l,v,s])=>`<div><span>${l}</span><b>${v}</b><small>${s}</small></div>`).join("");
   renderToday();
   const M=HOT.matched||[];
-  $("#matchTbl").innerHTML=`<tr><th>视频</th><th>对应热点</th><th class="r">日期</th><th class="r">相对表现</th></tr>`+M.slice(0,40).map(m=>`<tr class="click" onclick="openDrawer('${esc(m.key)}')"><td class="tt" style="max-width:260px" title="${esc(m.t)}">${pdot(m.platform)}<span class="mut">${esc(m.name.slice(0,6))}</span><br>${esc(clean(m.t).slice(0,24))}</td>
-    <td style="white-space:normal;max-width:220px">${esc(m.topic)}<div class="mut" style="font-size:12px">${m.lag?"晚一天跟进":"当天跟进"} · ${m.nplat} 个平台在热</div></td><td class="r mut">${m.d.slice(5)}</td><td class="r">${m.mature?`<span class="rel ${m.rel>=3?"hi":m.rel<=1/3?"lo":""}">${fx(m.rel)}</span>`:'<span class="mut2">—</span>'}</td></tr>`).join("")||'<tr><td class="nodata" colspan="4">近 30 天没有匹配到</td></tr>';
+  $("#matchTbl").innerHTML=`<tr><th>视频</th><th>对应热点</th><th class="r">日期</th><th class="r">相对表现</th></tr>`+M.slice(0,40).map(m=>`<tr class="click" onclick="openDrawer('${esc(m.key)}')"><td class="tt" style="max-width:220px" title="${esc(m.t)}">${pdot(m.platform)}<span class="mut">${esc(m.name.slice(0,6))}</span><br>${esc(clean(m.t).slice(0,24))}</td>
+    <td style="white-space:normal;min-width:190px">${esc(m.topic)}<div class="mut" style="font-size:12px">${m.lag?"晚一天跟进":"当天跟进"} · ${m.nplat} 个平台在热</div></td><td class="r mut">${m.d.slice(5)}</td><td class="r">${m.mature?`<span class="rel ${m.rel>=3?"hi":m.rel<=1/3?"lo":""}">${fx(m.rel)}</span>`:'<span class="mut2">—</span>'}</td></tr>`).join("")||'<tr><td class="nodata" colspan="4">近 30 天没有匹配到</td></tr>';
   const E=HOT.effect||[];
   $("#effHint").innerHTML=`同一个号里，跟了热点的视频 vs 没跟的，相对表现中位数之比（&gt;1 = 跟热点更好）。当前样本 ${all?all.hot_n:0} 条，<b>只看方向，别下结论</b>。热榜站回测：2 个平台在热的「早期话题」效果最好，5 个平台以上的大热点反而偏差。`;
   $("#effTbl").innerHTML=`<tr><th>平台</th><th class="r">跟热点</th><th class="r">不跟</th><th class="r">倍数</th><th class="r">当天跟</th><th class="r">晚一天</th></tr>`+E.map(e=>`<tr><td>${e.platform==="全部"?"<b>全部</b>":pdot(e.platform)}</td><td class="r">${e.hot_med.toFixed(2)}× <span class="mut2">${e.hot_n}</span></td><td class="r">${e.plain_med.toFixed(2)}× <span class="mut2">${e.plain_n}</span></td>
@@ -696,8 +720,8 @@ function renderToday(){
   const LIM=12,show=state.hotAll?T:T.slice(0,LIM);
   $("#todayTbl").innerHTML=`<tr><th>热点</th><th class="r">综合分</th><th class="r">平台数</th><th>我们的跟进</th><th>适合的 IP（历史表现）</th></tr>`+show.map(t=>`<tr>
     <td style="white-space:normal;max-width:340px">${t.url?`<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>`:esc(t.title)} <span class="mut2" style="font-size:12px">${esc(t.cat)}</span>${t.ai?`<div style="font-size:12px;color:var(--acc)" title="${esc(t.ai.angle||"")}">AI 推荐 ${t.ai.total||""} 分 · ${esc(t.ai.format||"")}</div>`:""}</td>
-    <td class="r">${t.score}</td><td class="r" title="${esc(Object.entries(t.plats||{}).map(([k,v])=>k+" #"+v).join("、"))}">${t.nplat}${t.nplat>=5?' <span class="vt">扎堆</span>':t.nplat===2?' <span class="vt" style="color:var(--grn)">甜区</span>':""}</td>
-    <td style="white-space:normal;max-width:280px">${t.n_cov?t.covered.map(c=>`${pdot(c.platform)}${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.t)}">${esc(c.name.slice(0,6))}</a>`:`<span title="${esc(c.t)}">${esc(c.name.slice(0,6))}</span>`}${c.live?'<span class="vt" style="color:var(--grn)">刚发</span>':""}`).join(" ")+(t.n_cov>4?` 等 ${t.n_cov} 条`:""):t.state==="pending"?'<span class="mut" title="各平台明细都还没覆盖到今天">待核验</span>':'<span class="up">还没人做</span>'}</td>
+    <td class="r">${t.score}</td><td class="r" title="${esc(Object.entries(t.plats||{}).map(([k,v])=>k+" #"+v).join("、"))}">${t.nplat}${t.nplat>=5?' <span class="sg s-warn" style="margin:0 0 0 6px">扎堆</span>':t.nplat===2?' <span class="sg s-good" style="margin:0 0 0 6px">甜区</span>':""}</td>
+    <td style="white-space:normal;max-width:280px">${t.n_cov?t.covered.map(c=>`${pdot(c.platform)}${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.t)}">${esc(c.name.slice(0,6))}</a>`:`<span title="${esc(c.t)}">${esc(c.name.slice(0,6))}</span>`}${c.live?'<span class="vt" style="color:var(--grn)">刚发</span>':""}`).join(" ")+(t.n_cov>4?` 等 ${t.n_cov} 条`:""):t.state==="pending"?'<span class="mut" title="各平台明细都还没覆盖到今天">待核验</span>':'<span class="sg s-bad">还没人做</span>'}</td>
     <td>${(t.fit||[]).length?t.fit.map(f=>`<b>${esc(f.ip)}</b> <span class="mut">${fx(f.med)}</span>`).join("　"):'<span class="mut2">没有明显占优的 IP</span>'}</td></tr>`).join("")||'<tr><td colspan="5" class="nodata">无</td></tr>';
   const mb=$("#hotMore");mb.hidden=T.length<=LIM;mb.textContent=state.hotAll?"收起":`展开全部 ${T.length} 条`;mb.onclick=()=>{state.hotAll=!state.hotAll;renderToday();};
 }
@@ -730,6 +754,7 @@ function exportCsv(){
 }
 
 /* ================= 平台风向（Hermes H14；默认近 30 天，其余折叠） ================= */
+const npCol=p=>/抖音/.test(p)?"#2563c9":/视频号|微信/.test(p)?"#b93c17":/小红书/.test(p)?"#0a6f73":/快手/.test(p)?"#a35600":/头条/.test(p)?"#b8327a":/监管/.test(p)?"#1b1f24":"#4a5a73";
 function drawPlatform(){
   if(!PNEWS){$("#pfList").innerHTML='<div class="nodata">暂无平台动态数据（platform_news.json 未生成）</div>';return;}
   const items=PNEWS.items||[],sp=$("#pfPlat"),st=$("#pfTag");
@@ -738,7 +763,7 @@ function drawPlatform(){
   const list=items.filter(x=>(!PF.plat||x.plat===PF.plat)&&(!PF.tag||(x.tags||[]).includes(PF.tag)));
   const n=PF.n||20,show=list.slice(0,n);
   $("#pfCount").textContent=`更新于 ${PNEWS.updated||"—"} · 共 ${items.length} 条 · 筛选后 ${list.length} 条`;
-  $("#pfList").innerHTML=show.map(x=>`<div class="pf"><div class="h"><span>${esc(x.d)}</span><span style="color:var(--ink2)">${esc(x.plat)}</span>${(x.tags||[]).map(t=>`<span>${esc(t)}</span>`).join("")}${x.src?`<span>来源：${esc(x.src)}</span>`:""}</div>
+  $("#pfList").innerHTML=show.map(x=>`<div class="pf"><div class="h"><span>${esc(x.d)}</span><span class="pl" style="background:${npCol(x.plat)}">${esc(x.plat)}</span>${(x.tags||[]).map(t=>`<span>${esc(t)}</span>`).join("")}${x.src?`<span>来源：${esc(x.src)}</span>`:""}</div>
     ${x.url?`<a class="ti" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:`<span class="ti">${esc(x.title)}</span>`}
     <p>${esc(x.sum)}</p>${x.why?`<p class="w"><b>变现点　</b>${esc(x.why)}</p>`:""}</div>`).join("")||'<div class="nodata">无匹配条目</div>';
   const mb=$("#pfMore");mb.hidden=list.length<=n;mb.textContent=`再看 ${Math.min(20,list.length-n)} 条（还剩 ${list.length-n} 条）`;mb.onclick=()=>{PF.n=n+20;drawPlatform();};
@@ -749,12 +774,12 @@ function renderYt(){if(!YT)return;const chs=YT.channels||[];
   $("#ytKpis").innerHTML=[["频道",chs.length],["订阅合计",fmt(chs.reduce((s,c)=>s+(c.subs||0),0))],["累计播放",fmt(chs.reduce((s,c)=>s+(c.views||0),0))],["视频总数",fmt(chs.reduce((s,c)=>s+(c.videos||0),0))]].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join("");
   $("#ytTbl").innerHTML=`<tr><th>频道</th><th class="r">订阅</th><th class="r">近 7 天</th><th class="r">累计播放</th><th class="r">视频</th><th class="r">数据日期</th></tr>`+chs.map(c=>{const h=(YT.history||{})[c.id]||[];const last=h[h.length-1],ref=h.filter(r=>r.date<=dayAdd(last?last.date:"2000-01-01",-7)).pop();
     const d=(last&&ref&&last.subs!=null&&ref.subs!=null)?last.subs-ref.subs:null;
-    return `<tr><td><b>${esc(c.title)}</b><div class="mut" style="font-size:12px">${esc(c.handle||"")}</div></td><td class="r">${fmt(c.subs)}</td><td class="r ${d==null?"mut2":d>=0?"up":"down"}">${d==null?"—":sfmt(d)}</td><td class="r">${fmt(c.views)}</td><td class="r">${c.videos||"—"}</td><td class="r mut">${(c.asof||"").slice(5)}</td></tr>`;}).join("");}
+    return `<tr><td><b>${esc(c.title)}</b><div class="mut" style="font-size:12px">${esc(c.handle||"")}</div></td><td class="r">${fmt(c.subs)}</td><td class="r ${!d?"mut2":d>0?"up":"down"}">${d==null?"—":sfmt(d)}</td><td class="r">${fmt(c.views)}</td><td class="r">${c.videos||"—"}</td><td class="r mut">${(c.asof||"").slice(5)}</td></tr>`;}).join("");}
 let ytChart=null;
 function drawYt(){if(!YT||!window.echarts)return;const hist=YT.history||{},chs=YT.channels||[];const days=[...new Set(Object.values(hist).flat().map(r=>r.date))].sort();
-  const colors=["#3b4452","#2a78d6","#eb6834","#1baf7a","#eda100"];
+  const colors=["#6d47c7","#2a78d6","#eb6834","#1baf7a","#eda100"];
   if(!ytChart)ytChart=echarts.init($("#ytChart"));
-  ytChart.setOption({tooltip:{trigger:"axis",valueFormatter:v=>fmt(v)},legend:{top:0,left:0,icon:"circle",itemWidth:7,itemHeight:7,textStyle:{color:"#4b5563"}},grid:{left:56,right:16,top:34,bottom:22},
+  ytChart.setOption({tooltip:{trigger:"axis",valueFormatter:v=>fmt(v)},legend:{top:0,left:0,icon:"circle",itemWidth:7,itemHeight:7,textStyle:{color:"#4b5563"}},grid:{left:56,right:16,top:62,bottom:22},
     xAxis:{type:"category",data:days.map(x=>x.slice(5)),axisLabel:AX,axisTick:{show:false},axisLine:ALINE},yAxis:{type:"value",scale:true,axisLabel:Object.assign({formatter:v=>fmt(v)},AX),splitLine:GRID},
     series:chs.map((c,i)=>{const mp={};(hist[c.id]||[]).forEach(r=>mp[r.date]=r.subs);return{name:c.title,type:"line",smooth:.3,showSymbol:false,lineStyle:{width:2},itemStyle:{color:colors[i%5]},data:days.map(d=>mp[d]??null),connectNulls:true};})},true);ytChart.resize();}
 
@@ -767,18 +792,18 @@ function openDrawer(key){
   const iss=(x.issues||[]),f=x.fun||{};
   const FUN=[["2 秒跳出率","bounce2s",true,1],["5 秒完播率","comp5s",false,1],["完播率","comp",false,1],["互动率","eng",false,2],["封面点击率","ctr",false,1],["千次播放涨粉","fans_per_k",false,-1],["平均观看(秒)","avgsec",false,-1]].filter(([_,k])=>f[k]!=null&&b[k]!=null);
   const fv=(k,v,d)=>d<0?v.toFixed(k==="avgsec"?0:2):pct(v,d);
-  const LVT={red:"紧急",amber:"注意",green:"亮点",gray:"数据"},LVC={red:"up",amber:"",green:"",gray:"mut"};
+  const LVT={red:"紧急",amber:"注意",green:"亮点",gray:"数据"},LVC={red:"bad",amber:"warn",green:"good",gray:"mute"};
   $("#drBody").innerHTML=`
-    <div class="blk"><div class="kpi k4">${[["粉丝",fmt(a.fans),x.fans7==null?"近 7 天 —":`近 7 天 <span class="${x.fans7>=0?"up":"down"}">${sfmt(x.fans7)}</span>`],
+    <div class="blk c-blue"><div class="kpi k4">${[["粉丝",fmt(a.fans),x.fans7==null?"近 7 天 —":`近 7 天 <span class="${x.fans7>=0?"up":"down"}">${sfmt(x.fans7)}</span>`],
       ["距上次发布",x.idle==null?"—":x.idle+" 天",x.gap?`平时约 ${x.gap} 天一更 · 近 30 天 ${x.n30} 条`:""],
       ["自身基准播放",fmt(x.base),`最近 ${x.nmat||0} 条成熟视频中位数`],
       ["近期 vs 以前",x.trend==null?"—":Math.round(x.trend*100)+"%","最近 10 条 ÷ 之前 20 条"]].map(([l,v,s])=>`<div><span>${l}</span><b style="font-size:22px">${v}</b><small>${s}</small></div>`).join("")}</div></div>
-    <div class="blk"><h3 class="t">诊断 <span class="st ${st.cls}" style="display:inline;font-weight:400;font-size:13px;margin-left:6px">${esc(st.t)}</span></h3>${iss.length?iss.map(i=>`<div class="iss"><span class="${LVC[i.level]}" style="${i.level==="amber"?"color:var(--amb)":""}">${LVT[i.level]}　</span><b>${esc(i.text)}</b><div class="a">建议：${esc(i.advice)}</div></div>`).join(""):'<div class="mut">没有发现问题</div>'}</div>
-    ${FUN.length?`<div class="blk"><h3 class="t">留存与转化 · 对比同平台</h3><p class="hint">近 20 条成熟视频的中位数；虚线 = 同平台各号的中位数。红 = 明显差于同平台。</p><div class="fun">${FUN.map(([l,k,inv,d])=>{const v=f[k],bv=b[k],mx=Math.max(v,bv)*1.25||1;const worse=inv?v>bv*1.15:v<bv*0.85,better=inv?v<bv*0.9:v>bv*1.15;
-      return `<span>${l}</span><span class="tr"><i class="${worse?"bad":better?"good":""}" style="width:${v/mx*100}%"></i><em style="left:${bv/mx*100}%"></em></span><span class="${worse?"bad":""}">${fv(k,v,d)}</span><span class="mut">同平台 ${fv(k,bv,d)}</span>`;}).join("")}</div></div>`:""}
-    <div class="blk"><h3 class="t">每条视频的相对表现</h3><p class="hint">每个点一条视频（近 90 条），纵轴 = 播放 ÷ 此前 30 条中位数（对数刻度），虚线 = 1 倍、3 倍。红 = 爆款，绿 = 扑街，浅灰 = 还没成熟。</p><div id="drScatter" style="height:230px"></div></div>
-    <div class="blk" id="drFansCard"><h3 class="t">粉丝走势</h3><div id="drFans" style="height:180px"></div></div>
-    <div class="blk"><h3 class="t">最近视频</h3><div class="tw"><table><tr><th>标题</th><th class="r">日期</th><th class="r">播放</th><th class="r">相对</th><th>诊断</th></tr>${vs.slice(0,40).map(v=>`<tr><td class="tt" style="max-width:300px" title="${esc(v.t)}">${esc(clean(v.t).slice(0,30)||"（无标题）")}</td><td class="r mut">${(v.d||"").slice(5)}</td><td class="r">${fmt(v.p)}</td><td class="r">${relHTML(v)}</td><td>${tagsHTML(v,2)}</td></tr>`).join("")||'<tr><td class="nodata" colspan="5">无视频明细</td></tr>'}</table></div></div>`;
+    <div class="blk c-amber"><h3 class="t">诊断</h3>${iss.length?iss.map(i=>`<div class="iss"><span class="sg s-${LVC[i.level]}">${LVT[i.level]}</span><b>${esc(i.text)}</b><div class="a">建议：${esc(i.advice)}</div></div>`).join(""):'<div class="mut">没有发现问题</div>'}</div>
+    ${FUN.length?`<div class="blk c-pink"><h3 class="t">留存与转化 · 对比同平台</h3><p class="hint">近 20 条成熟视频的中位数；虚线 = 同平台各号的中位数。红 = 明显差于同平台。</p><div class="pan"><div class="fun">${FUN.map(([l,k,inv,d])=>{const v=f[k],bv=b[k],mx=Math.max(v,bv)*1.25||1;const worse=inv?v>bv*1.15:v<bv*0.85,better=inv?v<bv*0.9:v>bv*1.15;
+      return `<span>${l}</span><span class="tr"><i class="${worse?"bad":better?"good":""}" style="width:${v/mx*100}%"></i><em style="left:${bv/mx*100}%"></em></span><span class="${worse?"bad":""}">${fv(k,v,d)}</span><span class="mut">同平台 ${fv(k,bv,d)}</span>`;}).join("")}</div></div></div>`:""}
+    <div class="blk c-teal"><h3 class="t">每条视频的相对表现</h3><p class="hint">每个点一条视频（近 90 条），纵轴 = 播放 ÷ 此前 30 条中位数（对数刻度），虚线 = 1 倍、3 倍。红 = 爆款，绿 = 扑街，浅灰 = 还没成熟。</p><div class="pan"><div id="drScatter" style="height:230px"></div></div></div>
+    <div class="blk c-violet" id="drFansCard"><h3 class="t">粉丝走势</h3><div class="pan"><div id="drFans" style="height:180px"></div></div></div>
+    <div class="blk c-coral"><h3 class="t">最近视频</h3><div class="tw"><table><tr><th>标题</th><th class="r">日期</th><th class="r">播放</th><th class="r">相对</th><th>诊断</th></tr>${vs.slice(0,40).map(v=>`<tr><td class="tt" style="max-width:300px" title="${esc(v.t)}">${esc(clean(v.t).slice(0,30)||"（无标题）")}</td><td class="r mut">${(v.d||"").slice(5)}</td><td class="r">${fmt(v.p)}</td><td class="r">${relHTML(v)}</td><td>${tagsHTML(v,2)}</td></tr>`).join("")||'<tr><td class="nodata" colspan="5">无视频明细</td></tr>'}</table></div></div>`;
   $("#drawer").classList.add("open");$("#dimmer").classList.add("on");$("#drawer").scrollTop=0;
   setTimeout(()=>{if(!window.echarts)return;drCharts.forEach(c=>c.dispose());drCharts=[];
     const pts=vs.filter(v=>v.rel!=null&&v.p>0).slice(0,90).reverse();
@@ -793,7 +818,7 @@ function openDrawer(key){
     if(fp.length>=2){const c=echarts.init($("#drFans"));drCharts.push(c);
       c.setOption({tooltip:{trigger:"axis",valueFormatter:v=>fmt(v)},grid:{left:56,right:16,top:14,bottom:24},xAxis:{type:"category",data:fp.map(p=>p[0].slice(5)),axisLabel:AX,axisTick:{show:false},axisLine:ALINE},
         yAxis:{type:"value",scale:true,axisLabel:Object.assign({formatter:v=>Math.abs(v)>=1e4?(v/1e4).toFixed(2).replace(/\.?0+$/,"")+"万":Math.round(v).toLocaleString()},AX),splitLine:GRID},
-        series:[{type:"line",data:fp.map(p=>p[1]),smooth:.3,showSymbol:false,lineStyle:{width:2,color:"#3b4452"},itemStyle:{color:"#3b4452"},areaStyle:{color:"rgba(59,68,82,.06)"}}]});}
+        series:[{type:"line",data:fp.map(p=>p[1]),smooth:.3,showSymbol:false,lineStyle:{width:2.4,color:"#6d47c7"},itemStyle:{color:"#6d47c7"},areaStyle:{color:"rgba(109,71,199,.12)"}}]});}
     else $("#drFansCard").innerHTML='<h3 class="t">粉丝走势</h3><div class="nodata">粉丝历史不足 2 天</div>';
   },60);
 }
