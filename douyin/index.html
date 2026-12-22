@@ -225,7 +225,7 @@ tr.grp td small{font-weight:400;margin-left:8px;color:var(--mut)}
         <div class="pan"><div id="ovPlay" style="height:210px"></div><div id="ovPub" style="height:110px"></div></div></div>
       <div class="blk c-violet"><h3 class="t">粉丝累计变化 · 按平台</h3><p class="hint">从区间第一天起，各平台一共涨了多少粉。</p><details class="how"><summary>怎么算的</summary><p id="ovFansHint"></p></details><div class="pan"><div id="ovFans" style="height:320px"></div></div></div>
     </div>
-    <div class="blk c-pink"><h3 class="t">各平台</h3><p class="hint" id="ovPlatHint"></p><details class="how"><summary>怎么算的</summary><p>「比上期」只比两期都有明细的号；爆款 = 播放 ≥ 平时 3 倍且 ≥ <span id="hmT"></span> 次。带 + 的发布数是下限：小红书、头条每个号只采得到最近 10 条，更早的没算进来，播放合计也因此偏低。</p></details><div class="tw"><table id="ovPlat"></table></div></div>
+    <div class="blk c-pink"><h3 class="t">各平台</h3><p class="hint" id="ovPlatHint"></p><details class="how"><summary>怎么算的</summary><p>「比上期」只比两期都有明细的号；爆款 = 播放 ≥ 平时 3 倍且 ≥ <span id="hmT"></span> 次。带 + 的发布数是下限：头条每个号只采得到最近 10 条，小红书从 2026-10-27 起才有完整明细，更早的没算进来，播放合计也因此偏低。小红书旧笔记的播放停在最后一次采到的那天，会比实际略低。</p></details><div class="tw"><table id="ovPlat"></table></div></div>
     <div class="blk c-olive"><h3 class="t">各 IP</h3><p class="hint">格内数字 = 发布条数（一个数字一个号，0 = 没发，· = 没开号，+ = 至少）。点 IP 名看它的账号。</p><div class="tw"><table id="ovIp"></table></div></div>
     <div class="g2 pair">
       <div class="blk c-teal"><h3 class="t">播放最多的账号</h3><div class="tw"><table id="ovRankPlay"></table></div></div>
@@ -239,7 +239,7 @@ tr.grp td small{font-weight:400;margin-left:8px;color:var(--mut)}
     <div id="rvFind"></div>
     <div class="blk c-olive">
       <div class="eb"><span class="lab">选题 × IP</span>近 90 天全矩阵</div><h2 id="rvCatH"></h2>
-      <p class="hint">右表：<b>红底 = 明显好于这个 IP 平时，绿底 = 明显差</b>；灰色小字 = 不到 5 条，先不看。</p><details class="how"><summary>怎么算的</summary><p>按标题关键词归类。左边是全矩阵的相对表现中位数，右边是每个 IP 在各选题上的中位数，至少 3 条才显示。</p></details>
+      <p class="hint">右表：<b>红底 = 明显好于这个 IP 平时，绿底 = 明显差</b>；灰色小字 = 不到 5 条，先不看。</p><details class="how"><summary>怎么算的</summary><p>「可以多做 / 先少做」只列多数视频都高于（低于）平时的组合，靠一两条爆款撑起来的不算。按标题关键词归类。左边是全矩阵的相对表现中位数，右边是每个 IP 在各选题上的中位数，至少 3 条才显示。</p></details>
       <div class="g2 cat"><div><div class="pan" id="rvCats"></div><div class="pan" id="rvDo" style="margin-top:14px"></div></div><div class="tw"><table class="hm" id="rvIpCat"></table></div></div>
     </div>
     <div class="blk c-slate">
@@ -356,8 +356,8 @@ const pdot=p=>`<span class="pt"><i style="background:${PCOL[p]||"#9aa1ab"}"></i>
 function delta(cur,prev,lab){if(cur==null||!prev)return"";const r=(cur/prev-1)*100;if(Math.abs(r)<0.5)return `<span class="dl mut">持平</span>${lab||""}`;if(r>=100)return `<span class="dl up" title="是上期的 ${(cur/prev).toFixed(1)} 倍">▲ ${(cur/prev).toFixed(1)}倍</span>${lab||""}`;return `<span class="dl ${r>0?"up":"down"}">${r>0?"▲":"▼"} ${Math.abs(r).toFixed(0)}%</span>${lab||""}`;}
 const how=(t,l)=>`<details class="how"><summary>${l||"怎么算的"}</summary><p>${t}</p></details>`;
 const accBy=k=>BYKEY[k];
-/* 只采得到最近 10 条的平台：区间内的发布数是下限 */
-const capped=a=>(a.platform==="小红书"||a.platform==="头条号")&&(VIDEOS[a.key]||[]).length>=9&&FIRST[a.key]>state.from;
+/* 明细没覆盖整个区间的号：发布数是下限。头条只采得到最近 10 条；小红书合并历次快照，videos_from 起是全的 */
+const capped=a=>(a.platform==="小红书"||a.platform==="头条号")&&(VIDEOS[a.key]||[]).length>=9&&(a.videos_from||FIRST[a.key])>state.from;
 /* 共创作品：同一条视频挂在几个号上（同平台、同一天、同标题、播放差 < 2%）；列表里只留粉丝最多的那个号，标「共创 N 号」 */
 function markCollab(){const g={};ALLVIDS.forEach(v=>{const t=String(v.t||"").replace(/\s+/g,"");if(v.d&&t.length>=4&&v.p>=500)(g[v.plat+v.d+t]=g[v.plat+v.d+t]||[]).push(v);});
   Object.values(g).forEach(L=>{if(L.length<2)return;L.sort((a,b)=>(BYKEY[b.key].fans||0)-(BYKEY[a.key].fans||0));L.forEach(v=>{const s=L.filter(x=>Math.abs(x.p-v.p)<=.02*Math.max(x.p,v.p));if(new Set(s.map(x=>x.key)).size>1){v.co=s.length;v.coMain=s[0]===v;}});});}
@@ -520,7 +520,7 @@ function renderOverview(){
   const h2=cmp?`同一批号：${say(rp,"发布基本持平","发得少了 %","多发了 %")}，${say(ra,"单条播放基本持平","单条播放降了 %","单条播放涨了 %")}`:`区间内发布 ${pub.toLocaleString()} 条，播放 ${fmt(play)}`;
   const lab='<small style="display:inline">比上期</small>';
   $("#ovHead").innerHTML=`<div class="eb"><span class="lab">核心数据</span>${len} 天 · ${state.from.slice(5)} ~ ${state.to.slice(5)}</div><h2>${h2}</h2>
-    ${how(cmp?`「比上期」只比两期都有视频明细的 <b>${coh.size}</b> 个号（上期 = ${pf.slice(5)} ~ ${pt.slice(5)}）${ACCOUNTS.length-coh.size?`；另 ${ACCOUNTS.length-coh.size} 个号上期还没有明细，只计入合计`:""}${clipTxt()}。${fpart?`涨粉里有 ${fpart} 个号从区间内第一次记录算起。`:""}`:hasPrev?"上期样本太少，不做环比。":"区间覆盖了全部历史，没有上期可比。")}
+    ${how(cmp?`「比上期」只比两期都有视频明细的 <b>${coh.size}</b> 个号（上期 = ${pf.slice(5)} ~ ${pt.slice(5)}）${ACCOUNTS.length-coh.size?`；另 ${ACCOUNTS.length-coh.size} 个号上期的明细不全，只计入合计`:""}${clipTxt()}。${fpart?`涨粉里有 ${fpart} 个号从区间内第一次记录算起。`:""}`:hasPrev?"上期样本太少，不做环比。":"区间覆盖了全部历史，没有上期可比。")}
     <div class="kpi">
       <div><span>在更账号</span><b>${S.act}<small> / ${ACCOUNTS.length}</small></b><small>${gtxt?"另 "+gtxt:"全部在更"}</small></div>
       <div><span>发布</span><b>${pub.toLocaleString()}</b>${cmp?delta(C.pub,C.ppub,lab):""}</div>
@@ -689,10 +689,13 @@ function renderReview(){
   const get=(ip,c)=>C.ip_cat.find(r=>r.ip===ip&&r.cat===c);
   const cl=m=>m>=1.5?"c2":m>=1.15?"c1":m<=0.67?"c4":m<0.9?"c3":"";
   $("#rvIpCat").innerHTML=`<tr><th>IP</th>${ck.map(c=>`<th class="c">${esc(SH[c]||c)}</th>`).join("")}</tr>`+ipL.map(ip=>`<tr><td class="l">${esc(ip)}</td>${ck.map(c=>{const r=get(ip,c);return r?`<td class="${r.n<5?"few":cl(r.med)}" title="${esc(ip)} · ${esc(c)}：${r.n} 条，中位 ${r.med.toFixed(2)}×">${r.med.toFixed(1)}</td>`:'<td class="empty">·</td>';}).join("")}</tr>`).join("");
-  const ok=C.ip_cat.filter(r=>ck.includes(r.cat)&&ipL.includes(r.ip)&&r.n>=5),more=ok.filter(r=>r.med>=1.3).sort((a,b)=>b.med-a.med),less=ok.filter(r=>r.med<=.67&&r.n>=8).sort((a,b)=>a.med-b.med),cn=c=>SH[c]||c;
-  const sure=more.filter(r=>r.n>=8);$("#rvCatH").textContent=sure.length?sure.slice(0,3).map(r=>`${r.ip}适合做${cn(r.cat)}`).join("，"):"没有哪个 IP 在某个选题上明显占优";
+  const ok=C.ip_cat.filter(r=>ck.includes(r.cat)&&ipL.includes(r.ip)&&r.n>=5),cn=c=>SH[c]||c;
+  /* 只有方向稳定的（side：多数视频都在平时水平同一侧）才下结论；倍数高但说不准的放「再试几条」 */
+  const more=ok.filter(r=>r.side>0&&r.med>=1.15).sort((a,b)=>b.med-a.med),less=ok.filter(r=>r.side<0&&r.med<=.75).sort((a,b)=>a.med-b.med),tryL=ok.filter(r=>!r.side&&r.med>=1.3&&r.up>=.6).sort((a,b)=>b.med-a.med);
+  const by=(L,k)=>{const m=new Map();L.forEach(r=>m.set(r[k],[...(m.get(r[k])||[]),r]));return [...m.values()].sort((a,b)=>b.length-a.length);};
+  $("#rvCatH").textContent=[...by(more,"ip").slice(0,2).map(L=>`${L[0].ip}多做${L.map(r=>cn(r.cat)).join("、")}`),...by(less,"cat").slice(0,1).map(L=>`${L.map(r=>r.ip).join("、")}少做${cn(L[0].cat)}`)].join("；")||"没有哪个 IP 在某个选题上明显占优";
   const li=(L,c)=>L.map(r=>`<div style="display:flex;gap:8px;font-size:13px;padding:3px 0"><span style="flex:1;min-width:0">${esc(r.ip)} · ${esc(cn(r.cat))}</span><b class="${c}">${fx(r.med)}</b><span class="mut2" style="width:42px;text-align:right">${r.n} 条</span></div>`).join("")||'<div class="mut">没有</div>';
-  $("#rvDo").innerHTML=`<h4>可以多做</h4>${li(more.slice(0,5),"up")}<h4 style="margin-top:12px">先少做</h4>${li(less.slice(0,5),"down")}`;
+  $("#rvDo").innerHTML=`<h4>可以多做</h4>${li(more.slice(0,5),"up")}<h4 style="margin-top:12px">先少做</h4>${li(less.slice(0,5),"down")}${tryL.length?`<h4 style="margin-top:12px">再试几条才知道</h4>${li(tryL.slice(0,3),"")}`:""}`;
   renderHitsFlops();
 }
 const JUNK=t=>!clean(t)||/投资者教育|风险提示|不构成.{0,4}建议|仅供参考/.test(t||"");
