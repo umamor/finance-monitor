@@ -584,6 +584,7 @@ tr.grp td{padding:7px 12px;border-radius:10px;background:var(--gb);color:var(--g
 @media(max-width:1320px){#ovIp th,#ovIp td{padding-left:5px;padding-right:5px}#ovIp .hc{min-width:27px;padding:0 3px}#ovIp .hcs{gap:2px}#apVT th,#apVT td{padding-left:7px;padding-right:7px}}
 @media(max-width:640px){.range{flex:1 1 auto;min-width:0;max-width:100%}.range .rp{flex:1 1 auto;display:flex;min-width:0}.range .rp .pre{flex:1 1 auto;padding-left:6px;padding-right:6px;text-align:center;white-space:nowrap}.range .rd summary{padding-left:8px;padding-right:8px;gap:5px}.range #rgTxt{font-size:12px;letter-spacing:-.1px}}
 @media(max-width:380px){.top .fr{gap:3px;font-size:11.5px}.top .fr .fc{padding:0 4px 0 3px;gap:3px}.top .fr .fc b{font-size:11.5px;letter-spacing:-.2px}.top .fr .fc .psq{width:14px;height:14px;font-size:9.5px}}
+.apnw{white-space:nowrap}@media (max-width:760px){.apk .r{font-size:12px;letter-spacing:-.15px}}
 </style>
 </head>
 <body class="ld">
@@ -1596,7 +1597,7 @@ const apEr=a=>{const r=ACCOUNTS.filter(b=>b.platform===a.platform).map(b=>cmpSta
 function apStrip(d,f,ft,lg,few){const self=d.a,same=ACCOUNTS.filter(b=>b.platform===self.platform),L0=state.apAll||same.length<4?ACCOUNTS:same,L=L0.map(b=>cmpStat(b)).filter(s=>s.pub>0&&(!few||s.pub>=3)&&f(s)!=null&&(!lg||f(s)>0));
   const me=L.find(s=>s.a===self);if(!me||L.length<4)return `<span class="r mut">${d.W.length&&few&&d.W.length<3?"不到 3 条，不排名":"没有可比的"}</span>`;
   const tr=v=>lg?Math.log10(v):Math.sign(v)*Math.log10(1+Math.abs(v)),lin=!lg&&ft!==sfmt,q=v=>lin?v:tr(v),xs=L.map(s=>q(f(s))),lo=Math.min(...xs,ft===sfmt?0:Infinity),hi=Math.max(...xs),X=v=>hi>lo?(q(v)-lo)/(hi-lo):.5,rk=1+L.filter(s=>f(s)>f(me)).length;
-  return `<span class="stp">${ft===sfmt&&lo<0?`<s style="left:${((0-lo)/(hi-lo)*100).toFixed(1)}%" title="0"></s>`:""}${L.filter(s=>s!==me).map(s=>apDot(X(f(s)),`${s.a.name} · ${PN[s.a.platform]}　${ft(f(s))}`,s.a.key)).join("")}${apDot(X(f(me)),`${self.name}　${ft(f(me))}`,"","me",self.avatar_local?"data/"+self.avatar_local:"")}</span><span class="r">${L0===ACCOUNTS?"全部":PN[self.platform]} ${L.length} 个在发的号里第 <b>${rk}</b></span>`;}
+  return `<span class="stp">${ft===sfmt&&lo<0?`<s style="left:${((0-lo)/(hi-lo)*100).toFixed(1)}%" title="0"></s>`:""}${L.filter(s=>s!==me).map(s=>apDot(X(f(s)),`${s.a.name} · ${PN[s.a.platform]}　${ft(f(s))}`,s.a.key)).join("")}${apDot(X(f(me)),`${self.name}　${ft(f(me))}`,"","me",self.avatar_local?"data/"+self.avatar_local:"")}</span><span class="r">${L0===ACCOUNTS?"全部":PN[self.platform]} ${L.length} 个在发的号里<span class="apnw">第 <b>${rk}</b></span></span>`;}
 
 function renderAcc(){
   setHH();  if(!state.acc||!BYKEY[state.acc])state.acc=apDefault();const k=state.acc;try{localStorage.setItem("matrix_acc",k);}catch(e){}
