@@ -1504,6 +1504,7 @@ body:not(.pg-home) main>section>h2{background:var(--bg);box-shadow:0 0 0 1px var
 /* 海外热榜：译文一行、原文灰色小字一行；股票附上榜原因，展开后看全 */
 .gl .it{align-items:flex-start}.gl .it .md{align-self:flex-start;margin-top:1px}.gl .it>.ih{padding-top:3px;line-height:1.5}.gl .itt a{margin-right:8px}.go{display:block;font-size:12.5px;line-height:1.55;color:var(--mute);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gl .xd{-webkit-line-clamp:3}.gl .fold.open .xd{-webkit-line-clamp:unset}.gl .fold.open .go{white-space:normal}.gl .itag{margin-right:6px}.itag.cn{background:#f4ebea;color:#9c4a43}
-.gl .ih{text-align:right}.gl .ih i{display:block;font:500 12px/1.4 var(--num);color:var(--mute)}
+.gl.one{grid-template-columns:minmax(0,1fr)}@media (min-width:900px){.gl.one .sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px;align-content:start}.gl.one .sheet .more-btn{grid-column:1/-1}.gl.one .sheet .it:nth-child(2){background:none}}
+.gl .ih{text-align:right}.gl .ih i.hit{display:table;margin:2px 0 0 auto;padding:1px 7px;border-radius:6px;background:var(--gdb);color:var(--gd);font-weight:700}.gl .ih i{display:block;font:500 12px/1.4 var(--num);color:var(--mute)}
 @media (max-width:760px){.go{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
 @media (max-width:760px){.xgrid{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:20px}}
