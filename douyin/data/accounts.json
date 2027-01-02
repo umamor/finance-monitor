@@ -57,7 +57,7 @@
   "videos_from": null,
   "info_src": "平台",
   "series_days": 470,
-  "v7": 0
+  "v7": null
  },
  {
   "key": "sph--九方首席说",
@@ -77,7 +77,7 @@
   "videos_from": null,
   "info_src": "平台",
   "series_days": 290,
-  "v7": 0
+  "v7": null
  },
  {
   "key": "sph--九方首席陈凯文",
@@ -336,8 +336,8 @@
   "videos_asof": "2026-12-28",
   "videos_from": null,
   "info_src": "平台",
-  "series_days": 59,
-  "v7": 31
+  "series_days": 60,
+  "v7": 29
  },
  {
   "key": "dy--A股张盟主",
@@ -356,7 +356,7 @@
   "videos_asof": "2026-12-28",
   "videos_from": null,
   "info_src": "平台",
-  "series_days": 348,
+  "series_days": 349,
   "v7": null
  },
  {
@@ -376,8 +376,8 @@
   "videos_asof": "2026-12-28",
   "videos_from": null,
   "info_src": "平台",
-  "series_days": 505,
-  "v7": 14
+  "series_days": 506,
+  "v7": 0
  },
  {
   "key": "dy--九方张盟主张志丹",
@@ -396,8 +396,8 @@
   "videos_asof": "2026-12-28",
   "videos_from": null,
   "info_src": "平台",
-  "series_days": 655,
-  "v7": 8
+  "series_days": 656,
+  "v7": 2
  },
  {
   "key": "dy--九方智投投资有道",
@@ -416,7 +416,7 @@
   "videos_asof": "2026-12-28",
   "videos_from": null,
   "info_src": "平台",
-  "series_days": 172,
+  "series_days": 173,
   "v7": 157
  },
  {
@@ -436,8 +436,8 @@
   "videos_asof": "2026-12-28",
   "videos_from": null,
   "info_src": "平台",
-  "series_days": 959,
-  "v7": 5
+  "series_days": 960,
+  "v7": null
  },
  {
   "key": "dy--九方财经",
@@ -456,7 +456,7 @@
   "videos_asof": "2026-12-28",
   "videos_from": null,
   "info_src": "平台",
-  "series_days": 339,
+  "series_days": 340,
   "v7": 0
  },
  {
@@ -476,7 +476,7 @@
   "videos_asof": "2026-12-28",
   "videos_from": null,
   "info_src": "平台",
-  "series_days": 169,
+  "series_days": 170,
   "v7": null
  },
  {
@@ -496,8 +496,8 @@
   "videos_asof": "2026-12-28",
   "videos_from": null,
   "info_src": "平台",
-  "series_days": 195,
-  "v7": 2
+  "series_days": 196,
+  "v7": null
  },
  {
   "key": "dy--凯文股道",
@@ -516,7 +516,7 @@
   "videos_asof": "2026-12-28",
   "videos_from": null,
   "info_src": "平台",
-  "series_days": 72,
+  "series_days": 73,
   "v7": null
  },
  {
@@ -536,7 +536,7 @@
   "videos_asof": "2026-12-28",
   "videos_from": null,
   "info_src": "平台",
-  "series_days": 34,
+  "series_days": 35,
   "v7": null
  },
  {
@@ -556,7 +556,7 @@
   "videos_asof": "2026-12-28",
   "videos_from": null,
   "info_src": "平台",
-  "series_days": 36,
+  "series_days": 37,
   "v7": null
  },
  {
@@ -576,8 +576,8 @@
   "videos_asof": "2026-12-28",
   "videos_from": null,
   "info_src": "平台",
-  "series_days": 75,
-  "v7": 0
+  "series_days": 76,
+  "v7": null
  },
  {
   "key": "dy--湖北经典音乐广播",
@@ -596,8 +596,8 @@
   "videos_asof": "2026-12-28",
   "videos_from": null,
   "info_src": "平台",
-  "series_days": 74,
-  "v7": 0
+  "series_days": 75,
+  "v7": null
  },
  {
   "key": "dy--舟道财经-九方",
@@ -616,8 +616,8 @@
   "videos_asof": "2026-12-28",
   "videos_from": null,
   "info_src": "平台",
-  "series_days": 215,
-  "v7": 0
+  "series_days": 216,
+  "v7": null
  },
  {
   "key": "dy--财经小杨哥",
@@ -636,8 +636,8 @@
   "videos_asof": "2026-12-28",
   "videos_from": null,
   "info_src": "平台",
-  "series_days": 210,
-  "v7": 0
+  "series_days": 211,
+  "v7": null
  },
  {
   "key": "xhs--九方云证券投资说",
@@ -677,7 +677,7 @@
   "videos_from": "2026-11-04",
   "info_src": "明细推算",
   "series_days": 29,
-  "v7": 6
+  "v7": 0
  },
  {
   "key": "xhs--九方陈凯文",
@@ -757,7 +757,7 @@
   "videos_from": "2026-10-27",
   "info_src": "明细推算",
   "series_days": 61,
-  "v7": 6
+  "v7": null
  },
  {
   "key": "xhs--财经小杨哥",
@@ -787,7 +787,7 @@
   "fans": 325211,
   "fans_source": "xhh日快照",
   "works": 131,
-  "plays_total": 638021,
+  "plays_total": 638997,
   "latest": "2026-12-27 17:31:00",
   "n_videos": 131,
   "link": "https://www.kuaishou.com/profile/3x53bmg6bjp5fag",
@@ -797,7 +797,7 @@
   "videos_from": null,
   "info_src": "明细推算",
   "series_days": 72,
-  "v7": 1
+  "v7": 0
  },
  {
   "key": "ks--张盟主张志丹",
@@ -806,10 +806,10 @@
   "ip": "张盟主张志丹",
   "fans": 52891,
   "fans_source": "xhh日快照",
-  "works": 120,
-  "plays_total": 224394,
+  "works": 121,
+  "plays_total": 224838,
   "latest": "2026-12-27 12:54:13",
-  "n_videos": 120,
+  "n_videos": 121,
   "link": "https://www.kuaishou.com/profile/3xgrhc2m27bd3ns",
   "avatar": "",
   "avatar_local": "avatars/ks--张盟主张志丹.jpg",
@@ -817,7 +817,7 @@
   "videos_from": null,
   "info_src": "明细推算",
   "series_days": 79,
-  "v7": 4
+  "v7": 3
  },
  {
   "key": "ks--经伟论",
@@ -827,7 +827,7 @@
   "fans": 71446,
   "fans_source": "xhh日快照",
   "works": 50,
-  "plays_total": 343615,
+  "plays_total": 343944,
   "latest": "2026-12-25 16:41:25",
   "n_videos": 50,
   "link": "https://www.kuaishou.com/profile/3xjqgie8heij6k4",
@@ -837,7 +837,7 @@
   "videos_from": null,
   "info_src": "明细推算",
   "series_days": 50,
-  "v7": 0
+  "v7": null
  },
  {
   "key": "ks--财经小杨哥",
@@ -847,7 +847,7 @@
   "fans": 3097,
   "fans_source": "xhh日快照",
   "works": 60,
-  "plays_total": 693315,
+  "plays_total": 698160,
   "latest": "2026-12-18 16:07:16",
   "n_videos": 60,
   "link": "https://www.kuaishou.com/profile/3xgevbam3uy28ys",
@@ -867,7 +867,7 @@
   "fans": 1498,
   "fans_source": "xhh日快照",
   "works": 90,
-  "plays_total": 831778,
+  "plays_total": 834568,
   "latest": "2026-12-18 16:53:49",
   "n_videos": 90,
   "link": "https://www.kuaishou.com/profile/3x67syxug8ejvna",
